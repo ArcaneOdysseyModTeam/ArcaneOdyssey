@@ -106,7 +106,7 @@ namespace ArcaneOdyssey
 
 				foreach (var subworld in ModContent.GetContent<AOSubworld>())
 				{
-					if (subworld.MenuStyle.HasValue)
+					if (subworld.RegisterMenuStyle && subworld.MenuStyle.HasValue)
 						ArcaneOdysseyMainMenu.Titles.Add(subworld.MenuStyle.Value);
 				}
 			}
@@ -486,8 +486,9 @@ namespace ArcaneOdyssey
 
 	public abstract class AONetSystem : ModSystem
 	{
-		public override void Load()
+		protected sealed override void Register()
 		{
+			base.Register();
 			ArcaneOdysseyMod.HandleExtraPacket += HandlePacket;
 			Packet = ArcaneOdysseyMod.PacketID.ExtraHandle++;
 		}

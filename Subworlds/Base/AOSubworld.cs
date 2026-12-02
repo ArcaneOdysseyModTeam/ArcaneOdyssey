@@ -113,6 +113,8 @@ namespace ArcaneOdyssey.Subworlds.Base
 
 		public abstract bool MetConditions { get; }
 
+		public virtual bool RegisterMenuStyle => true;
+
 		public static AOSubworld[] UnlockedSubworlds => [.. AOSubworldSystem.AllSubworlds.Where(e => e.MetConditions)];
 
 		/// <summary>
@@ -130,7 +132,6 @@ namespace ArcaneOdyssey.Subworlds.Base
 		public override void SetStaticDefaults()
 		{
 			AOSubworldSystem.AllSubworlds[OrderNum] = this;
-			DownedBossesInfo = typeof(DownedBosses).GetProperties(BindingFlags.Static | BindingFlags.Public).Where(e => e.GetValue(null) is bool).ToArray();
 			_ = DisplayName; // forces these to generate if they don't exist
 			_ = Description;
 			_ = UnlockCondition;
@@ -145,7 +146,7 @@ namespace ArcaneOdyssey.Subworlds.Base
 
 		public override string ToString()
 		{
-			return $"{{ {nameof(Name)}: {Name}, {nameof(Mod)}: {Mod.Name}, {nameof(Biome)}: {Biome.Name}, {nameof(ShowInUI)}: {ShowInUI}, {nameof(MenuStyle)}: {MenuStyle?.Name} }}";
+			return $"{{ {nameof(Name)}: {Name}, {nameof(Mod)}: {Mod.Name}, {nameof(Biome)}: {Biome.Name}, {nameof(ShowInUI)}: {ShowInUI}, {nameof(MenuStyle)}: {MenuStyle?.Name ?? "null"} }}";
 		}
 
 		/// <summary>
@@ -180,26 +181,26 @@ namespace ArcaneOdyssey.Subworlds.Base
 		public byte Before<T>() where T : AOSubworld
 		{
 			var inst = ModContent.GetInstance<T>();
-			if (!Ordered.ContainsKey(Name))
+			if (!Ordered.ContainsKey(FullName))
 			{
-				if (Ordered.TryGetValue(inst.Name, out var value))
+				if (Ordered.TryGetValue(inst.FullName, out var value))
 				{
-					Ordered[Name] = value;
+					Ordered[FullName] = value;
 				}
 				else
 				{
-					Ordered[Name] = inst.OrderNum;
+					Ordered[FullName] = inst.OrderNum;
 				}
 				var keys = Ordered.Keys;
 				foreach (var val in keys)
 				{
-					if (Ordered[val] >= Ordered[Name] && val != Name)
+					if (Ordered[val] >= Ordered[FullName] && val != FullName)
 					{
 						Ordered[val]++;
 					}
 				}
 			}
-			return Ordered[Name];
+			return Ordered[FullName];
 		}
 
 		/// <summary>
@@ -209,27 +210,27 @@ namespace ArcaneOdyssey.Subworlds.Base
 		/// <returns></returns>
 		public byte After<T>() where T : AOSubworld
 		{
-			if (!Ordered.ContainsKey(Name))
+			if (!Ordered.ContainsKey(FullName))
 			{
 				var inst = ModContent.GetInstance<T>();
-				if (Ordered.TryGetValue(inst.Name, out var value))
+				if (Ordered.TryGetValue(inst.FullName, out var value))
 				{
-					Ordered[Name] = (byte)(value + 1);
+					Ordered[FullName] = (byte)(value + 1);
 				}
 				else
 				{
-					Ordered[Name] = (byte)(inst.OrderNum + 1);
+					Ordered[FullName] = (byte)(inst.OrderNum + 1);
 				}
 				var keys = Ordered.Keys;
 				foreach (var val in keys)
 				{
-					if (Ordered[val] >= Ordered[Name] && val != Name)
+					if (Ordered[val] >= Ordered[FullName] && val != FullName)
 					{
 						Ordered[val]++;
 					}
 				}
 			}
-			return Ordered[Name];
+			return Ordered[FullName];
 		}
 	}
 
@@ -238,6 +239,11 @@ namespace ArcaneOdyssey.Subworlds.Base
 		public static int Count = 0;
 
 		internal static AOSubworld[] AllSubworlds = [];
+
+		public override void SetStaticDefaults()
+		{
+			AOSubworld.DownedBossesInfo = typeof(DownedBosses).GetProperties(BindingFlags.Static | BindingFlags.Public).Where(e => e.GetValue(null) is bool).ToArray();
+		}
 
 		public override void PostSetupContent()
 		{
