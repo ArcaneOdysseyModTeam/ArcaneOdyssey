@@ -50,7 +50,14 @@ namespace ArcaneOdyssey.Subworlds.Base
 
 		public override void OnEnter()
 		{
-			ArcaneOdysseyMainMenu.RandomSelect();
+			if (MenuStyle.HasValue)
+			{
+				ArcaneOdysseyMainMenu.SelectedTitle = MenuStyle.Value;
+			}
+			else
+			{
+				ArcaneOdysseyMainMenu.RandomSelect();
+			}
 			SubworldSystem.noReturn = true;
 			SubworldSystem.hideUnderworld = true;
 			message = ArcaneOdysseyMod.Instance.CustomLocalization($"{nameof(AOSubworld)}.EnterMessage", DisplayName.Value).Value;
