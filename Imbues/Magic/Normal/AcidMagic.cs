@@ -21,7 +21,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 			base.Load();
 			ID = ImbueID.Acid;
 		}
-		
+
 		public override float ScrollSpeed => 1f;
 		public override float ScrollSize => 1.05f;
 		public override float ScrollDamage => 0.875f;

@@ -167,7 +167,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 
 		private static IEnumerable<Item> AddSkillsToShimmerOutput(Imbuable imbue)
 		{
-			for (int i = 0; i < imbue.Skills.Length ; i++)
+			for (int i = 0; i < imbue.Skills.Length; i++)
 			{
 				var skill = imbue.Skills[i];
 				if (skill is not null)
@@ -188,7 +188,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 				}
 			}
 		}
-		
+
 		public override void Unload()
 		{
 			On_Item.GetShimmered -= ShimmerSkills;

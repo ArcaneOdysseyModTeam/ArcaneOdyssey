@@ -33,9 +33,9 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 		public override float KBMulti => 2f;
 		public override SoundStyle? ImbueSound => SoundID.Dig;
 		public override Color ImbueColour => new(232, 232, 232);
-		
-		
-		
+
+
+
 		public override float ScrollSpeed => 1.35f;
 		public override float ScrollSize => 1.2f;
 		public override float ScrollDamage => .825f;

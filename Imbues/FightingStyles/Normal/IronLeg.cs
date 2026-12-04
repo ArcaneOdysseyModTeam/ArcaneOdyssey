@@ -1,8 +1,8 @@
 ﻿using ArcaneOdyssey.Buffs.DOT;
 using ArcaneOdyssey.Buffs.MagicMarks;
 using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Skills.Attacks.Generic;
 using ArcaneOdyssey.Skills.Base;
-using ArcaneOdyssey.Skills.Generic;
 using Terraria.Audio;
 
 namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
@@ -15,7 +15,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		public override Color ImbueColour => Color.LightGray;
 		public override SoundStyle? ImbueSound => SoundID.Item99;
 
-		public override AttackSkill DefaultAttack => ModContent.GetInstance<ILegKick>();
+		public override AttackSkill DefaultAttack => ModContent.GetInstance<KickSkill>();
 
 		public override float ImbueDamage => 1.125f;
 		public override float ImbueSpeed => 0.75f;
@@ -70,17 +70,6 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		public override void AddRecipes()
 		{
 			CreateRecipe().AddIngredient<BasicCombat>().AddRecipeGroup(RecipeGroupID.IronBar, 15).AddOnCraftCallback(BasicCombat.ReuseSkills).Register();
-		}
-	}
-
-	public class ILegKick : StrikeSkill
-	{
-		public override int UseStyleID => ItemUseStyleID.HiddenAnimation;
-
-		public override void AttackStats(Player player, Imbuable imbue, ref Vector2 position, ref Vector2 velocity, ref int damage, ref float knockback)
-		{
-			base.AttackStats(player, imbue, ref position, ref velocity, ref damage, ref knockback);
-			position.Y += Player.defaultHeight / 2f;
 		}
 	}
 }

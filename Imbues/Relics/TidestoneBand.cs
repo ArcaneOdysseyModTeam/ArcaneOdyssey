@@ -2,6 +2,7 @@
 using ArcaneOdyssey.GodSouls;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Magic.Normal;
+using ArcaneOdyssey.Skills.Attacks.Generic;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.Audio;
 
@@ -27,7 +28,7 @@ namespace ArcaneOdyssey.Imbues.Relics
 		public override DashSkill DefaultDash => ModContent.GetInstance<ThakrousiSkill>();
 
 		public override void SetStaticDefaults()
-		{ 
+		{
 			base.SetStaticDefaults();
 			ArcaneOdysseyMod.Sets.cold[Type] = true;
 		}
@@ -65,19 +66,5 @@ namespace ArcaneOdyssey.Imbues.Relics
 	public class ThakrousiCooldown : DisplayedCooldown
 	{
 		public override string Texture => AOUtils.GetTexture<TidestoneBand>();
-	}
-
-	public class ThakrousiSkill : DashSkill
-	{
-		public override int Damage => 20;
-
-		public override float Knockback => 6.25f;
-
-		public override int Scroll => 0;
-
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Thakrousi(imbue));
-		}
 	}
 }

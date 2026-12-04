@@ -11,7 +11,7 @@ using ArcaneOdyssey.Buffs;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Base;
-using ArcaneOdyssey.Items.Scrolls.Attacks.Rare;
+using ArcaneOdyssey.Items.Scrolls.Passive.Rare;
 using ArcaneOdyssey.MainMenu;
 using ArcaneOdyssey.NPCs.Bosses;
 using ArcaneOdyssey.Subworlds.Base;
@@ -258,16 +258,6 @@ namespace ArcaneOdyssey
 				if (Main.dedServ)
 				{
 					ChatHelper.BroadcastChatMessage(ModContent.GetInstance<EnchantmentSpell>().GetLocalization("Message").ToNetworkText(Main.player[whoAmI].name), Color.AliceBlue);
-					var packet = GetPacket();
-					packet.Write(command);
-					packet.Send();
-				}
-				else
-				{
-					foreach (var player in Main.ActivePlayers)
-					{
-						player.AddBuff(ModContent.BuffType<Enchanted>(), 60 * 60 * 5); // 5 mins
-					}
 				}
 			}
 			else if (command == PacketID.EliusSpare)

@@ -69,7 +69,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 
 		public override void RegisterMutations()
 		{
-			
+
 		}
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Reminiscent;

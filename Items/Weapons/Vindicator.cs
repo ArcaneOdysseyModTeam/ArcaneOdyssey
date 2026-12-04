@@ -79,7 +79,7 @@ namespace ArcaneOdyssey.Items.Weapons
 			{
 				if (player.whoAmI == Main.myPlayer)
 				{
-					AOUtils.ShootProjectile(Source.GetSource_ItemUse(player), player.Bottom + new Vector2(TextureAssets.Item[player.PlayerItem().type].Size().Length() * .75f * player.direction,0), Vector2.Zero, ModContent.ProjectileType<DevastateShockwave>(), Damage * 2, Knockback, player.whoAmI, Imbue, SecondImbue);
+					AOUtils.ShootProjectile(Source.GetSource_ItemUse(player), player.Bottom + new Vector2(TextureAssets.Item[player.PlayerItem().type].Size().Length() * .75f * player.direction, 0), Vector2.Zero, ModContent.ProjectileType<DevastateShockwave>(), Damage * 2, Knockback, player.whoAmI, Imbue, SecondImbue);
 				}
 				SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -.25f }, player.Bottom);
 			}

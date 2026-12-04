@@ -68,7 +68,7 @@ namespace ArcaneOdyssey.Buffs.DOT
 			{
 
 				var posy = (length / 10f) * MathF.Sin((i / length) * MathF.PI) * MathF.Cos(((2 * (Main.GameUpdateCount % 400f)) / 400f) * MathF.PI);
-				Vector2 dustpos = player.MountedCenter + new Vector2(i, posy + Main.rand.NextFloat(length/-50f, length/50f)).RotatedBy(player.MountedCenter.AngleTo(npc.Center));
+				Vector2 dustpos = player.MountedCenter + new Vector2(i, posy + Main.rand.NextFloat(length / -50f, length / 50f)).RotatedBy(player.MountedCenter.AngleTo(npc.Center));
 
 				var dust = Dust.NewDustPerfect(dustpos, Main.rand.Next(new int[2] { DustID.BlueTorch, DustID.YellowTorch }));
 				dust.noGravity = true;

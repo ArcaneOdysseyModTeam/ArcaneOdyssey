@@ -444,10 +444,10 @@ namespace ArcaneOdyssey.GlobalTypes
 					scale *= Main.inventoryScale;
 				}
 				else if (frame.Width <= 32 || frame.Height <= 32)
-				{ 
+				{
 					scale = 32f / Math.Max(frame.Width, frame.Height) * Main.inventoryScale;
 				}
-				
+
 				var imbueScale = 52f / Math.Max(texture.Width(), texture.Height());
 				Vector2 dimensions = new(Math.Max(frame.Width, frame.Height));
 				Vector2 location = position + (dimensions * .5f * scale);
@@ -982,7 +982,7 @@ namespace ArcaneOdyssey.GlobalTypes
 					}
 				}
 			}
-			
+
 			bool addedScrap = false;
 
 			if (item.type == ItemID.WoodenCrateHard)

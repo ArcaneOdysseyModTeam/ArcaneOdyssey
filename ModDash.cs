@@ -68,7 +68,7 @@ namespace ArcaneOdyssey
 							if (imbue.Dash is not null)
 								return item.ArcaneOdyssey().owner.GetTotalKnockback(DamageType).ApplyTo(imbue.Dash.Knockback);
 						}
-						return  item.ArcaneOdyssey().owner.GetTotalKnockback(item.DamageType).ApplyTo(item.knockBack);
+						return item.ArcaneOdyssey().owner.GetTotalKnockback(item.DamageType).ApplyTo(item.knockBack);
 					}
 					return item.knockBack;
 				}

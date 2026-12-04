@@ -3,6 +3,7 @@ using ArcaneOdyssey.Gores;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Common;
 using ReLogic.Utilities;
 using Terraria.Audio;
 
@@ -16,18 +17,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 		public override ModSkill Skill => ModContent.GetInstance<CrashSkill>();
 
 		public const int Cooldown = 60 * 5;
-	}
-
-	public class CrashSkill : DashSkill
-	{
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Crash(imbue));
-		}
-
-		public override int Damage => 50;
-
-		public override int Scroll => ModContent.ItemType<CrashScroll>();
 	}
 
 	public class Crash(Imbuable scroll) : ModDash(scroll.Item)

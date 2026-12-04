@@ -4,11 +4,11 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Consumable;
 using ArcaneOdyssey.Items.Debug;
 using ArcaneOdyssey.Items.Scrolls;
-using ArcaneOdyssey.Items.Scrolls.Dashes.Common;
-using ArcaneOdyssey.Items.Scrolls.Passive.Common;
 using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Common;
+using ArcaneOdyssey.Skills.Passive.Common;
 using ArcaneOdyssey.UI;
 using Microsoft.Xna.Framework.Input;
 using System;
@@ -37,7 +37,7 @@ namespace ArcaneOdyssey.Imbues.Base
 			}
 
 			instance = this;
-			
+
 			ModTypeLookup<Imbuable>.Register(this);
 		}
 
@@ -66,9 +66,9 @@ namespace ArcaneOdyssey.Imbues.Base
 		}
 
 		private int _id = -1;
-		public int ID 
-		{ 
-			get 
+		public int ID
+		{
+			get
 			{
 				if (_id > -1)
 				{
@@ -105,7 +105,7 @@ namespace ArcaneOdyssey.Imbues.Base
 				Attacks.Item1 = value[0] as AttackSkill;
 				Attacks.Item2 = value[1] as AttackSkill;
 				Attacks.Item3 = value[2] as AttackSkill;
-				Passive =  value[3] as PassiveSkill;
+				Passive = value[3] as PassiveSkill;
 				Mobility = value[4];
 				Dash = value[5] as DashSkill;
 			}
@@ -134,7 +134,7 @@ namespace ArcaneOdyssey.Imbues.Base
 
 		public void CycleAttack()
 		{
-			
+
 			switch (selectedIndex)
 			{
 				case 0:
@@ -155,7 +155,7 @@ namespace ArcaneOdyssey.Imbues.Base
 			{
 				RemoveSkill(selectedIndex);
 			}
-			
+
 			if (selectedAttack is not null)
 			{
 				if (selectedAttack.DamageTypeOverride is not null && Item.DamageType != selectedAttack.DamageTypeOverride)
@@ -173,7 +173,7 @@ namespace ArcaneOdyssey.Imbues.Base
 				Item.useStyle = selectedAttack.UseStyleID;
 			}
 		}
-		
+
 		public override bool CanUseItem(Player player)
 		{
 			if (player.AltUse())
@@ -194,7 +194,7 @@ namespace ArcaneOdyssey.Imbues.Base
 				}
 
 				var attack = selectedAttack.UseStyleID;
-				
+
 				if (Item.staff[Type] && attack == ItemUseStyleID.Rapier)
 				{
 					attack = ItemUseStyleID.Shoot;
@@ -240,7 +240,7 @@ namespace ArcaneOdyssey.Imbues.Base
 					}
 				}
 				else
-				{ 
+				{
 					if (skill.Scroll != 0)
 						Main.LocalPlayer.QuickSpawnItem(Item.GetSource_FromThis(), skill.Scroll);
 				}
@@ -312,7 +312,7 @@ namespace ArcaneOdyssey.Imbues.Base
 			{
 				attackSpells[0] = Attacks.Item1.FullName;
 			}
-			else if (cachedSpells[0] != null) 
+			else if (cachedSpells[0] != null)
 			{
 				attackSpells[0] = cachedSpells[0];
 			}
@@ -488,7 +488,7 @@ namespace ArcaneOdyssey.Imbues.Base
 		{
 			for (int i = 0; i < Skills.Length; i++)
 			{
-				if (Skills[i] == null && string.IsNullOrWhiteSpace(cachedSpells[i]))
+				if (Skills[i] == null && cachedSpells[i].IsNullOrWhiteSpace())
 				{
 					SetSkill((byte)i, DefaultSkills[i], false);
 				}
@@ -788,7 +788,7 @@ namespace ArcaneOdyssey.Imbues.Base
 
 				}
 			}
-			else 
+			else
 			{
 				if (!Main.dedServ)
 				{

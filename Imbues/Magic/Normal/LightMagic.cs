@@ -27,9 +27,9 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 		public override bool ImmuneDash => true; // instant
 		public override SoundStyle? ImbueSound => SoundID.Item9;
 		public override Color ImbueColour => new(255, 255, 0, 255);
-		
-		
-		
+
+
+
 		public override float ScrollSpeed => 1.6f;
 		public override float ScrollSize => 1f;
 		public override float ScrollDamage => 0.87f;

@@ -11,7 +11,7 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 
 		public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
 		{
-			return !Main.expertMode 
+			return !Main.expertMode
 			&& Show
 			&& !Main.hideUI
 			&& drawInfo.drawPlayer.whoAmI == Main.myPlayer

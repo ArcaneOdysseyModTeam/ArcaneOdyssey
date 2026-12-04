@@ -2,6 +2,7 @@
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Mobility.Common;
 using Terraria.Audio;
 
 namespace ArcaneOdyssey.Items.Scrolls.Mobility.Common
@@ -13,18 +14,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Mobility.Common
 		public override bool CanHaveFS => true;
 
 		public override ModSkill Skill => ModContent.GetInstance<LeapSkill>();
-	}
-
-	public class LeapSkill : ModSkill
-	{
-		public override SkillType SkillSlot => SkillType.Mobility;
-
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.GetJumpState<LeapAirStep>().Enable();
-		}
-
-		public override int Scroll => ModContent.ItemType<LeapScroll>();
 	}
 
 	public class LeapAirStep : ExtraJump

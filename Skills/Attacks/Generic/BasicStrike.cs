@@ -1,9 +1,10 @@
-﻿using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey;
+using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Projectiles.Berserker;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.DataStructures;
 
-namespace ArcaneOdyssey.Skills.Generic
+namespace ArcaneOdyssey.Skills.Attacks.Generic
 {
 	public class StrikeSkill : AttackSkill
 	{

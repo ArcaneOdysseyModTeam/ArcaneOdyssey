@@ -47,7 +47,7 @@ namespace ArcaneOdyssey.Buffs.DOT
 			}
 			if (player.buffTime[buffIndex] == 2 || (totalTicks / 5) >= 250)
 			{
-				player.Hurt(PlayerDeathReason.ByCustomReason(Mod.CustomLocalization($"{LocalizationCategory}.{Name}.Death", player.name).ToNetworkText()), totalTicks/5, Main.rand.NextBool().ToDirectionInt(), quiet: true, dodgeable: false, scalingArmorPenetration: 1f, knockback: 0f);
+				player.Hurt(PlayerDeathReason.ByCustomReason(Mod.CustomLocalization($"{LocalizationCategory}.{Name}.Death", player.name).ToNetworkText()), totalTicks / 5, Main.rand.NextBool().ToDirectionInt(), quiet: true, dodgeable: false, scalingArmorPenetration: 1f, knockback: 0f);
 				for (int dustCountInt = 0; dustCountInt < 30; dustCountInt++)
 				{
 					Dust.NewDust(player.Center, 0, 0, DustID.Blood);

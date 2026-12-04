@@ -4,11 +4,11 @@ using ArcaneOdyssey.Buffs.Stuns;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Magic.Ancient;
 using ArcaneOdyssey.Imbues.Magic.Normal;
-using ArcaneOdyssey.Items.Accessories.Helpers;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Mobility.Generic;
 using Terraria.Audio;
 
-namespace ArcaneOdyssey.Imbues.Magic.Lost 
+namespace ArcaneOdyssey.Imbues.Magic.Lost
 {
 	public class PhoenixMagic : MagicType
 	{
@@ -130,20 +130,6 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			RegisterMutation<InfernoMagic>();
 		}
 
-		public override ModSkill DefaultMobility => ModContent.GetInstance<PhoenixFlight>();
-	}
-
-	public class PhoenixFlight : ModSkill
-	{
-		public override SkillType SkillSlot => SkillType.Mobility;
-
-		public override int Scroll => 0;
-
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			var item = new Item(ModContent.ItemType<PhoenixWings>());
-			item.active = false;
-			player.ApplyEquipFunctional(item, false);
-		}
+		public override ModSkill DefaultMobility => ModContent.GetInstance<PhoenixFlightSkill>();
 	}
 }

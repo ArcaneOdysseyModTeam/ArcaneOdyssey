@@ -17,9 +17,9 @@ Attack: {
 		Popup: Astrapikis
 	}
 
-	FlogSkill: {
+	FloganymaiSkill: {
 		DisplayName: Flog
-		Description: Mods.ArcaneOdyssey.Skills.Attack.FlogSkill.Description
+		Description: Mods.ArcaneOdyssey.Skills.Attack.FloganymaiSkill.Description
 		Popup: Flog
 	}
 
@@ -41,15 +41,15 @@ Attack: {
 		Popup: Barrage
 	}
 
-	BeamSkill: {
+	MagicBeamSkill: {
 		DisplayName: Beam
-		Description: Mods.ArcaneOdyssey.Skills.Attack.BeamSkill.Description
+		Description: Mods.ArcaneOdyssey.Skills.Attack.MagicBeamSkill.Description
 		Popup: Beam
 	}
 
-	BlastSkill: {
+	SpiritBlastSkill: {
 		DisplayName: Spirit Blast
-		Description: Mods.ArcaneOdyssey.Skills.Attack.BlastSkill.Description
+		Description: Mods.ArcaneOdyssey.Skills.Attack.SpiritBlastSkill.Description
 		Popup: Spirit Blast
 	}
 
@@ -161,17 +161,17 @@ Attack: {
 		Popup: Strike
 	}
 
-	ILegKick: {
+	KickSkill: {
 		DisplayName: Kick
-		Description: Mods.ArcaneOdyssey.Skills.Attack.ILegKick.Description
+		Description: Mods.ArcaneOdyssey.Skills.Attack.KickSkill.Description
 		Popup: Kick
 	}
 }
 
 Mobility: {
-	PhoenixFlight: {
+	PhoenixFlightSkill: {
 		DisplayName: Phoenix Flight
-		Description: Mods.ArcaneOdyssey.Skills.Mobility.PhoenixFlight.Description
+		Description: Mods.ArcaneOdyssey.Skills.Mobility.PhoenixFlightSkill.Description
 		Popup: Phoenix Flight
 	}
 
@@ -187,10 +187,10 @@ Mobility: {
 		Popup: Leap
 	}
 
-	BasicFlight: {
+	FlightSkill: {
 		DisplayName: Basic Flight
-		Description: Mods.ArcaneOdyssey.Skills.Mobility.BasicFlight.Description
-		Popup: Basic Flight
+		Description: Mods.ArcaneOdyssey.Skills.Mobility.FlightSkill.Description
+		Popup: Flight
 	}
 }
 
@@ -249,5 +249,7 @@ Passive: {
 		DisplayName: Enchantment
 		Description: Mods.ArcaneOdyssey.Skills.Passive.EnchantmentSkill.Description
 		Popup: Enchantment
+		Refresh: Spent {0} mana to refresh {1}'s enchantment!
+		FailedRefresh: You require {0} more mana to refresh {1}'s enchantment!
 	}
 }

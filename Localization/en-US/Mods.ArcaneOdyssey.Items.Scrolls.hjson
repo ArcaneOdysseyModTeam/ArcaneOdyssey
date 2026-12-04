@@ -82,12 +82,6 @@ Attacks: {
 			Tooltip: ""
 		}
 
-		EnchantmentSpell: {
-			DisplayName: Enchantment Spell
-			Tooltip: ""
-			Message: "{0} has buffed all players! [i:ArcaneOdyssey/EnchantmentSpell]"
-		}
-
 		JavelinSpell: {
 			DisplayName: Javelin Spell
 			Tooltip: ""
@@ -196,6 +190,13 @@ Passive: {
 	Common: {
 		AuraScroll: {
 			DisplayName: Aura Scroll
+			Tooltip: ""
+		}
+	}
+
+	Rare: {
+		EnchantmentSpell: {
+			DisplayName: Enchantment Spell
 			Tooltip: ""
 		}
 	}

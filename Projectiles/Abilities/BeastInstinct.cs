@@ -86,7 +86,7 @@ namespace ArcaneOdyssey.Projectiles.Abilities
 		public override void OnKill(int timeLeft)
 		{
 			Owner.Center = Projectile.Center;
-			
+
 			if (Main.myPlayer == Projectile.owner)
 			{
 				instance = null;

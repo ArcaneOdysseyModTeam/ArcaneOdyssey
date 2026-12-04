@@ -1,5 +1,5 @@
-﻿using ArcaneOdyssey.Skills.Base;
-using ArcaneOdyssey.Skills.Generic;
+﻿using ArcaneOdyssey.Skills.Attacks.Generic;
+using ArcaneOdyssey.Skills.Base;
 
 namespace ArcaneOdyssey.Imbues.Base
 {

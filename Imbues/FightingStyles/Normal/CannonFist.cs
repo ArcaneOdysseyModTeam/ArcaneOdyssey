@@ -2,8 +2,8 @@
 using ArcaneOdyssey.Buffs.MagicMarks;
 using ArcaneOdyssey.Gimmicks.FightingStyle;
 using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Skills.Attacks.Generic;
 using ArcaneOdyssey.Skills.Base;
-using ArcaneOdyssey.Skills.Generic;
 using Terraria.Audio;
 
 namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
@@ -18,7 +18,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		public override AttackSkill DefaultAttack => ModContent.GetInstance<CannonFistSkill>();
 
 		public override float ImbueDamage => 1.085f;
-		
+
 		public override float ImbueSize => 1.056f;
 		public override float ScrollDamage => 0.7f;
 		public override float ScrollSize => 1f;
@@ -77,27 +77,6 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		public override void AddRecipes()
 		{
 			CreateRecipe().AddIngredient<BasicCombat>().AddIngredient(ItemID.Bomb, 15).AddOnCraftCallback(BasicCombat.ReuseSkills).Register();
-		}
-	}
-
-	public class CannonFistSkill : StrikeSkill
-	{
-		public override int Shoot => ProjectileID.CannonballFriendly;
-
-		public override float Knockback => 2f;
-
-		public override float Speed => 8f;
-
-		public override int UseStyleID => ItemUseStyleID.Swing;
-
-		public override void AttackStats(Player player, Imbuable imbue, ref Vector2 position, ref Vector2 velocity, ref int damage, ref float knockback)
-		{
-			if (player.ConsumeItem(ItemID.Cannonball))
-			{
-				velocity *= 2;
-				damage *= 2;
-				knockback *= 2;
-			}
 		}
 	}
 }

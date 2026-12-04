@@ -1,6 +1,6 @@
 ﻿using ArcaneOdyssey.Imbues.Magic.Normal;
 using ArcaneOdyssey.Projectiles;
-using ArcaneOdyssey.Projectiles.Magic;
+using ArcaneOdyssey.Skills.Attacks.Generic;
 using ArcaneOdyssey.Skills.Base;
 using System.Linq;
 using Terraria.DataStructures;
@@ -156,7 +156,7 @@ namespace ArcaneOdyssey.Imbues.Base
 			ImbueID.Sets.Mutations[ID].Add(AOUtils.ImbuableID<T>());
 		}
 
-		public static void RegisterMutation<TMutate, TResult>() where TMutate: MagicType where TResult : MagicType
+		public static void RegisterMutation<TMutate, TResult>() where TMutate : MagicType where TResult : MagicType
 		{
 			ModContent.GetInstance<TMutate>().RegisterMutation<TResult>();
 		}
@@ -196,24 +196,5 @@ namespace ArcaneOdyssey.Imbues.Base
 	public abstract class MagicType<T> : MagicType where T : ImbueGimmick
 	{
 		public sealed override ImbueGimmick Gimmick => ModContent.GetInstance<T>();
-	}
-
-	public class MagicBlastSkill : AttackSkill
-	{
-		public override int Damage => 15;
-
-		public override int Shoot => ModContent.ProjectileType<BlastSpell>();
-
-		public override int Scroll => 0;
-
-		public override int ManaCost => 5;
-
-		public override float Speed => 7f;
-
-		public override bool Attack(Player player, Imbuable imbue, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int damage, float knockback)
-		{
-			imbue.CreateMagicCircle(player, MagicCircleMode.Basic, true, Shoot);
-			return false;
-		}
 	}
 }

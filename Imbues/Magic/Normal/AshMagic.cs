@@ -32,7 +32,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 		public override Color ImbueColour => new(235, 40, 0);
 
 		public override float DashSpeed => 1.2f; // burst
-		
+
 		public override float ScrollSpeed => 0.95f;
 		public override float ScrollSize => 1.25f;
 		public override float ScrollDamage => 0.875f;

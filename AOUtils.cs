@@ -452,22 +452,11 @@ namespace ArcaneOdyssey
 			}
 		}
 
-		public static int Normalize(this int i)
-		{
-			if (i > 0)
-				return 1;
-			if (i < 0)
-				return -1;
-			return 0;
-		}
-		public static float Normalize(this float i)
-		{
-			if (i > 0)
-				return 1;
-			if (i < 0)
-				return -1;
-			return 0;
-		}
+		/// <inheritdoc cref="Math.Sign(float)"/>
+		public static int Sign(this float i) => Math.Sign(i);
+
+		/// <inheritdoc cref="Math.Sign(int)"/>
+		public static int Sign(this int i) => Math.Sign(i);
 
 		public static byte GodSoulType<T>() where T : GodSoul => ModContent.GetInstance<T>().Type;
 
@@ -490,15 +479,11 @@ namespace ArcaneOdyssey
 
 		public static Rectangle Inflated(this Rectangle rect, Vector2 increase) => Utils.CenteredRectangle(rect.Center(), rect.Size() + increase);
 
-		public static SynergyEffects CopySynergiesFromImbue<T>() where T : Imbuable
-		{
-			return ModContent.GetInstance<T>().Effects;
-		}
+		public static Rectangle Inflated(this Rectangle rect, float increase) => Utils.CenteredRectangle(rect.Center(), rect.Size().Add(increase));
 
-		public static Combo[] CopyCombosFromImbue<T>() where T : Imbuable
-		{
-			return ModContent.GetInstance<T>().CombinedDebuffs;
-		}
+		public static SynergyEffects CopySynergiesFromImbue<T>() where T : Imbuable => ModContent.GetInstance<T>().Effects;
+
+		public static Combo[] CopyCombosFromImbue<T>() where T : Imbuable => ModContent.GetInstance<T>().CombinedDebuffs;
 
 		public static int[] ToIntArray(this Rectangle rect) => [rect.X, rect.Y, rect.Width, rect.Height];
 

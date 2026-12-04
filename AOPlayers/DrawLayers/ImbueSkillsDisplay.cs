@@ -179,7 +179,7 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 
 				var count = 0;
 				for (var i = Imbuable.SlotIndexID.Passive; i < imbue.Skills.Length; i++)
-				{ 
+				{
 					if (imbue.Skills[i] is not null || !imbue.cachedSpells[i].IsNullOrWhiteSpace())
 					{
 						count++;
@@ -191,7 +191,7 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 				if (imbue.Passive is not null)
 				{
 					var texture = backgroundSprites.Item1.Value;
-						
+
 					var colour = Color.White;
 					if (Main.LocalPlayer.ArcaneOdyssey()?.Imbue?.Type != imbue?.Type)
 					{
@@ -340,7 +340,7 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 
 						Asset<Texture2D> tex = TextureAssets.Item[ModContent.ItemType<UnloadedScroll>()];
 
-						DrawData d = new(tex.Value, pos - Main.screenPosition + (Main.ScreenSize.ToVector2() * ArcaneOdysseyClientConfig.Instance.ImbueSkillsDisplayLocationOffset) , tex.Frame(), colour, rotation, tex.Size() / 2f, MathHelper.Min(dimensions.Height, dimensions.Width) / MathHelper.Max(tex.Width(), tex.Height()), effects, 0);
+						DrawData d = new(tex.Value, pos - Main.screenPosition + (Main.ScreenSize.ToVector2() * ArcaneOdysseyClientConfig.Instance.ImbueSkillsDisplayLocationOffset), tex.Frame(), colour, rotation, tex.Size() / 2f, MathHelper.Min(dimensions.Height, dimensions.Width) / MathHelper.Max(tex.Width(), tex.Height()), effects, 0);
 						drawDatas.Add(d);
 					}
 				}

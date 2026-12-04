@@ -1,11 +1,9 @@
 ﻿using ArcaneOdyssey.Buffs.MagicMarks;
 using ArcaneOdyssey.Buffs.Stuns;
-using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Magic.Normal;
-using ArcaneOdyssey.Projectiles.Relics;
+using ArcaneOdyssey.Skills.Attacks.Generic;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 namespace ArcaneOdyssey.Imbues.Relics
 {
@@ -21,7 +19,7 @@ namespace ArcaneOdyssey.Imbues.Relics
 		public override Combo[] CombinedDebuffs => [Combo.Create<CharredEffect, Petrified>()];
 		public override SynergyEffects Effects => AOUtils.CopyDamageSynergiesFromImbue<FireMagic>();
 
-		public override AttackSkill DefaultAttack => ModContent.GetInstance<FlogSkill>();
+		public override AttackSkill DefaultAttack => ModContent.GetInstance<FloganymaiSkill>();
 
 		public override void SetStaticDefaults()
 		{
@@ -29,30 +27,5 @@ namespace ArcaneOdyssey.Imbues.Relics
 			Item.staff[Type] = true;
 			ArcaneOdysseyMod.Sets.cold[Type] = false;
 		}
-	}
-
-	public class FlogSkill : AttackSkill
-	{
-		public override int Damage => 120;
-
-		public override int Shoot => ModContent.ProjectileType<Floganymai>();
-
-		public override int Scroll => 0;
-
-		public override int UseStyleID => ItemUseStyleID.Shoot;
-
-		public override bool Attack(Player player, Imbuable imbue, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int damage, float knockback)
-		{
-			ActivateAbility(player, imbue);
-			return true;
-		}
-
-		public override void AttackStats(Player player, Imbuable imbue, ref Vector2 position, ref Vector2 velocity, ref int damage, ref float knockback)
-		{
-			position = Main.MouseWorld;
-			player.LimitPointToPlayerReachableArea(ref position);
-		}
-
-		public override bool PreActivate(Player player, Imbuable imbue) => player.ownedProjectileCounts[Shoot] < 1;
 	}
 }

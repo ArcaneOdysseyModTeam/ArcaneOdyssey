@@ -213,7 +213,7 @@ public class ModUISystem : ModSystem
 
 		string[] names = ["ImbueAcquireUI", "ImbueAcquireSequelUI", "ImbueChangeUI", "MutateThyFleshUI", "ReadingSimulatorUI", "SubWorldUI"];
 		bool[] canShows = [CanShowImbueAcquire(), CanShowImbueSequelAcquire(), CanShowImbueChange(), CanShowMutations(), CanShowReadingSimulator(), CanShowSubWorlds()];
-		
+
 
 		if (names.Length != canShows.Length || canShows.Length != GetUIs().Length)
 		{

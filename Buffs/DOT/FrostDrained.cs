@@ -11,7 +11,7 @@ namespace ArcaneOdyssey.Buffs.DOT
 				var dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Wraith);
 				dust.velocity *= 0.1f;
 				dust.noGravity = true;
-			}	
+			}
 		}
 
 		public override void SetStaticDefaults()
@@ -21,6 +21,6 @@ namespace ArcaneOdyssey.Buffs.DOT
 		}
 
 
-		
+
 	}
 }

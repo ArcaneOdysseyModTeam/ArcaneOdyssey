@@ -109,13 +109,13 @@ namespace ArcaneOdyssey.Projectiles.Magic
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			var explode = Vector2.Lerp(Projectile.Hitbox.ClosestPointInRect(target.Center), target.Hitbox.ClosestPointInRect(Projectile.Center), .5f);
-			if (!Main.dedServ) 
+			if (!Main.dedServ)
 			{
 				for (int i = 0; i < 10; i++)
 				{
 					Imbue?.ExplosionEffects(explode, Projectile.scale / Size);
 					SecondImbue?.ExplosionEffects(explode, Projectile.scale / Size);
-				} 
+				}
 			}
 			if (Main.netMode == NetmodeID.MultiplayerClient)
 			{

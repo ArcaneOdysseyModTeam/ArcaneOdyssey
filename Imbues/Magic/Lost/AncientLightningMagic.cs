@@ -85,7 +85,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			{
 				Dust.NewDust(area.TopLeft(), area.Width, area.Height, DustID.CrimsonTorch, 8f * area.RelativeScale() * (Main.rand.NextFloat() - 0.5f), 8f * area.RelativeScale() * (Main.rand.NextFloat() - 0.5f), Scale: 2.5f * area.RelativeScale());
 			}
-			Dust.NewDustPerfect(area.Center(), ModContent.DustType<LightningBurst>(), newColor: Colour, Scale: area.RelativeBurstScale()).customData = Main.rand.Next(3, 6); 
+			Dust.NewDustPerfect(area.Center(), ModContent.DustType<LightningBurst>(), newColor: Colour, Scale: area.RelativeBurstScale()).customData = Main.rand.Next(3, 6);
 			SoundEngine.PlaySound(ImbueSound, area.Center());
 		}
 

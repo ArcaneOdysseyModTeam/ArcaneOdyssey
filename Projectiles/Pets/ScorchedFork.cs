@@ -44,7 +44,7 @@ namespace ArcaneOdyssey.Projectiles.Pets
 			if (Projectile.Center.Distance(targetPosition) > 5f)
 			{
 				Projectile.velocity = Vector2.Zero;
-				Projectile.Center = Projectile.Center.MoveTowards(targetPosition+new Vector2(0f,(10f * MathF.Sin(Main.GameUpdateCount / 100f))), Projectile.Distance(targetPosition+new Vector2(0f,(10f * MathF.Sin(Main.GameUpdateCount / 100f)))) / 40f);
+				Projectile.Center = Projectile.Center.MoveTowards(targetPosition + new Vector2(0f, (10f * MathF.Sin(Main.GameUpdateCount / 100f))), Projectile.Distance(targetPosition + new Vector2(0f, (10f * MathF.Sin(Main.GameUpdateCount / 100f)))) / 40f);
 				var velocity = Projectile.SafeDirectionTo(targetPosition); // fake velocity
 				Projectile.spriteDirection = (velocity.X < 0).ToDirectionInt();
 				if (Projectile.Center.Distance(targetPosition) > 120f)
@@ -104,7 +104,7 @@ namespace ArcaneOdyssey.Projectiles.Pets
 			}
 			else
 			{
-				Projectile.Center = Projectile.Center.MoveTowards(targetPosition+new Vector2(0f,(10f * MathF.Sin(Main.GameUpdateCount / 100f))), Projectile.Distance(targetPosition+new Vector2(0f,(10f * MathF.Sin(Main.GameUpdateCount / 100f)))) / 40f);
+				Projectile.Center = Projectile.Center.MoveTowards(targetPosition + new Vector2(0f, (10f * MathF.Sin(Main.GameUpdateCount / 100f))), Projectile.Distance(targetPosition + new Vector2(0f, (10f * MathF.Sin(Main.GameUpdateCount / 100f)))) / 40f);
 				//Projectile.rotation = Projectile.rotation.AngleTowards(0f, (MathHelper.Pi / 6f) / 20f);
 				//Projectile.spriteDirection = Owner.direction;
 			}
