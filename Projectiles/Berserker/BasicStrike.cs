@@ -1,4 +1,4 @@
-﻿using ArcaneOdyssey.Gores;
+﻿using ArcaneOdyssey.Dusts;
 using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 using ArcaneOdyssey.Projectiles.Base;
 
@@ -39,6 +39,7 @@ namespace ArcaneOdyssey.Projectiles.Berserker
 			{
 				Projectile.ai[0] = 1;
 				Imbue?.SpawningEffects(Projectile.Hitbox, Projectile.velocity);
+				SecondImbue?.SpawningEffects(Projectile.Hitbox, Projectile.velocity);
 				Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 			}
 			if (Imbue is IronLeg)
@@ -60,7 +61,7 @@ namespace ArcaneOdyssey.Projectiles.Berserker
 
 		public override bool PreDraw(ref Color lightColor)
 		{
-			lightColor = Imbue?.Colour ?? lightColor;
+			lightColor = SecondImbue?.Colour ?? Imbue?.Colour ?? lightColor;
 			Main.EntitySpriteDraw(Sprite.Value, initPos.GetValueOrDefault(Projectile.Center) - Main.screenPosition, new(0, Sprite.Height() / Main.projFrames[Type] * Projectile.frame, Sprite.Width(), Sprite.Height() / Main.projFrames[Type]), Projectile.GetAlpha(lightColor), Projectile.rotation, new Vector2(Sprite.Width(), Sprite.Height() / Main.projFrames[Type]) / 2f, Projectile.scale, SpriteEffects.None);
 			return false;
 		}

@@ -130,7 +130,7 @@ public partial class MutateThyMagicUI : BaseImbueUI
 		for (int i = 0; i < mutations.Count; i++)
 		{
 			int id = mutations[i];
-			ModItem mutation = ContentSamples.ItemsByType[id].Clone().ModItem;
+			ModItem mutation = Imbuable.GetImbuable(id);
 			CustomProduct product = new(this, mutation);
 
 			product.BackGround.Width.Set(64, 0f);

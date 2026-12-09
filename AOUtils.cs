@@ -433,6 +433,8 @@ namespace ArcaneOdyssey
 			return val;
 		}
 
+		public static Color ToColour(this Vector3 vec) => new(vec.X, vec.Y, vec.Z);
+
 		public static Rectangle ReadRectangle(this BinaryReader reader) => new(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
 
 		/// <inheritdoc cref="BinaryWriter.Write(float)"/>
@@ -560,20 +562,11 @@ namespace ArcaneOdyssey
 			return false;
 		}
 
-		public static SynergyEffects CopyDamageSynergiesFromImbue<T>() where T : Imbuable
-		{
-			return ModContent.GetInstance<T>().Effects with { clearBuffs = [] };
-		}
+		public static SynergyEffects CopyDamageSynergiesFromImbue<T>() where T : Imbuable => ModContent.GetInstance<T>().Effects with { clearBuffs = [] };
 
-		public static float RelativeScale(this Rectangle rect, int scale = 64, float min = .5f, float max = 2.5f)
-		{
-			return MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale, min, max);
-		}
+		public static float RelativeScale(this Rectangle rect, int scale = 64, float min = .5f, float max = 2.5f) => MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale, min, max);
 
-		public static float RelativeBurstScale(this Rectangle rect, int scale = 200)
-		{
-			return MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale * 1.5f, MinDustScale, 10f);
-		}
+		public static float RelativeBurstScale(this Rectangle rect, int scale = 200) => MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale * 1.5f, MinDustScale, 10f);
 
 		public static Imbuable Imbue(this Player player) => player?.ArcaneOdyssey()?.Imbue;
 		public static Imbuable Imbue(this Projectile projectile) => projectile?.ArcaneOdyssey()?.Imbue;
@@ -1558,6 +1551,7 @@ namespace ArcaneOdyssey
 		/// <returns></returns>
 		public static LocalizedText CustomLocalization(this Mod mod, string key, params object[] formatting)
 		{
+			mod ??= ArcaneOdysseyMod.Instance;
 			if (!key.StartsWith("Mods."))
 			{
 				key = mod.GetLocalizationKey(key);

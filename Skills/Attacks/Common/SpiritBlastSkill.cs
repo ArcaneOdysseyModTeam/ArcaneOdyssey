@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 
 namespace ArcaneOdyssey.Skills.Attacks.Common
 {
-	[LegacyName("BlaskSkill")]
+	[LegacyName("BlastSkill")]
 	public class SpiritBlastSkill : AttackSkill
 	{
 		public override int Time => 67;
