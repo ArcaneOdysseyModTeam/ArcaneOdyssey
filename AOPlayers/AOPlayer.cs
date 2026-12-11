@@ -87,7 +87,7 @@ namespace ArcaneOdyssey.AOPlayers
 		private static Item NoMounts(On_Player.orig_QuickMount_GetItemToUse orig, Player self)
 		{
 			var item = orig(self);
-			if (AOUtils.InAOSubworld && item.type != ModContent.ItemType<WoodenPaddle>())
+			if (AOUtils.InAOSubworld && item is not null && item.type != ModContent.ItemType<WoodenPaddle>())
 			{
 				return null;
 			}
