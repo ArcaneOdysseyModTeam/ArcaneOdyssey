@@ -14,6 +14,7 @@ namespace ArcaneOdyssey.Items.Pickups
 			base.SetStaticDefaults();
 			ItemID.Sets.IgnoresEncumberingStone[Type] = true;
 			ItemID.Sets.ItemsThatShouldNotBeInInventory[Type] = true;
+			Item.ResearchUnlockCount = 0;
 		}
 
 		public override bool OnPickup(Player player)

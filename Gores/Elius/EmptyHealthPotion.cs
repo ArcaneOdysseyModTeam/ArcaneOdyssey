@@ -1,7 +1,7 @@
 using Terraria.DataStructures;
 using Terraria.GameContent;
 
-namespace ArcaneOdyssey.Gores
+namespace ArcaneOdyssey.Gores.Elius
 {
 	public class EmptyHealthPotion : ModGore
 	{

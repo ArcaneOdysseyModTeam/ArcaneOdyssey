@@ -324,7 +324,7 @@ Materials: {
 
 	BronzeBar: {
 		DisplayName: Bronze Bar
-		Tooltip: ""
+		Tooltip: This material doesn't seem to be native to this land, you will have to travel abroad to obtain it
 	}
 
 	SunkenScrap: {

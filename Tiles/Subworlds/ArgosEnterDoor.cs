@@ -1,4 +1,5 @@
-﻿using ArcaneOdyssey.NPCs.Bosses;
+﻿using ArcaneOdyssey.Items.Pickups;
+using ArcaneOdyssey.NPCs.Bosses;
 using Terraria.ObjectData;
 
 namespace ArcaneOdyssey.Tiles.Subworlds
@@ -27,6 +28,8 @@ namespace ArcaneOdyssey.Tiles.Subworlds
 			TileObjectData.addTile(Type);
 
 			AddMapEntry(Color.DarkGray);
+
+			this.GetLocalization("HoverText", () => "A guard has the key");
 		}
 
 		public override string Texture => AOUtils.GetTexture<ArgosExitDoor>();
@@ -58,6 +61,15 @@ namespace ArcaneOdyssey.Tiles.Subworlds
 					}
 				}
 			}
+		}
+
+		public override void MouseOverFar(int i, int j)
+		{
+			Player player = Main.LocalPlayer;
+			player.noThrow = 2;
+			player.cursorItemIconText = this.GetLocalizedValue("HoverText");
+			player.cursorItemIconID = ModContent.ItemType<ArgosKey>();
+			player.cursorItemIconEnabled = true;
 		}
 	}
 }

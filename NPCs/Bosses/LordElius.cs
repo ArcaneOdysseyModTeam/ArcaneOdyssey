@@ -1,5 +1,4 @@
 ﻿using ArcaneOdyssey.Biomes;
-using ArcaneOdyssey.Gores;
 using ArcaneOdyssey.Gores.Elius;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Magic.Lost;
