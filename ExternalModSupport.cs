@@ -4,18 +4,21 @@ using ArcaneOdyssey.Items.BossRelics;
 using ArcaneOdyssey.Items.BossTrophies;
 using ArcaneOdyssey.Items.Consumable;
 using ArcaneOdyssey.Items.Equipment.Pets;
+using ArcaneOdyssey.Items.Scrolls.Attacks.Rare;
 using ArcaneOdyssey.Items.Weapons;
 using ArcaneOdyssey.Items.Weapons.Sunken;
 using ArcaneOdyssey.NPCs.Bosses;
 using ArcaneOdyssey.NPCs.Minibosses;
 using ArcaneOdyssey.NPCs.Town;
 using ArcaneOdysseyMusic.MusicBoxes;
-using FargosMod = Fargowiltas.Fargowiltas;
+using Fargowiltas.Common.Configs;
+using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.UI;
 using System;
 using System.Collections.Generic;
 using Terraria.GameContent.ItemDropRules;
-using ArcaneOdyssey.Items.Scrolls.Attacks.Rare;
 using Terraria.ModLoader.IO;
+using FargosMod = Fargowiltas.Fargowiltas;
 
 namespace ArcaneOdyssey
 {
@@ -119,6 +122,27 @@ namespace ArcaneOdyssey
 			if (ModLoader.TryGetMod("ShieldSlot", out Mod shieldSlot))
 			{
 				//shieldSlot.Call(ModContent.ItemType<ReflexScroll>());
+			}
+		}
+
+		public static void AddToDebuffDisplayBlacklist(int buffID)
+		{
+			Fargos.Call("AddToDebuffDisplayBlacklist", buffID);
+		}
+
+		[JITWhenModsEnabled("Fargowiltas")]
+		public static ref bool[] FargosIgnoredDebuffs => ref FargoBuffSets.BuffDisplayBlacklist;
+
+		[JITWhenModsEnabled("Fargowiltas")]
+		public static bool FargosBuffDisplayActive(Player player)
+		{
+			try
+			{
+				return FargoClientConfig.Instance.DebuffDisplayPosition == DebuffDisplayPosition.Top && FargoBuffOverlay.ShouldDraw(player);
+			}
+			catch
+			{
+				return false;
 			}
 		}
 
