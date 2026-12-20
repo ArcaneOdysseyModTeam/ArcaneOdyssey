@@ -1,9 +1,9 @@
 displayName = [c/327DFF:Arcane Odyssey Mod]
 author = Guard Boi
-version = 1.5.4
+version = 1.5.5
 modReferences = ArcaneOdysseyMusic@1.5.4, StructureHelper@3.1.0, SubworldLibrary@2.3.0.1
 homepage = https://discord.gg/D9NpuGdZsY
-weakReferences = MagicStorage@0.7.0.11, Fargowiltas@3.3.6.7
+weakReferences = MagicStorage@0.7.0.11, Fargowiltas@3.4.0.1
 buildIgnore = references/*
 sortBefore = BTitles
 hideResources = true

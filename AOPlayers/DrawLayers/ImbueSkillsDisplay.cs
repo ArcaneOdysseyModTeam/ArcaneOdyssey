@@ -1,7 +1,6 @@
 ﻿using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Scrolls;
-using Fargowiltas;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria.DataStructures;
@@ -37,24 +36,6 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 			&& !Main.gameMenu;
 		}
 
-		[JITWhenModsEnabled("Fargowiltas")]
-		public static bool FargosBuffDisplayActive(PlayerDrawSet drawInfo) => ModContent.GetInstance<FargoPlayerBuffDrawLayer>().GetDefaultVisibility(drawInfo);
-
-		public static readonly int[] FargosIgnoredDebuffs = [
-			BuffID.Campfire,
-			BuffID.HeartLamp,
-			BuffID.Sunflower,
-			BuffID.PeaceCandle,
-			BuffID.StarInBottle,
-			BuffID.Tipsy,
-			BuffID.MonsterBanner,
-			BuffID.Werewolf,
-			BuffID.Merfolk,
-			BuffID.CatBast,
-			BuffID.BrainOfConfusionBuff,
-			BuffID.NeutralHunger
-		];
-
 		public override bool IsHeadLayer => false;
 
 		protected override void Draw(ref PlayerDrawSet drawInfo)
@@ -64,9 +45,13 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 			if (player.PlayerItem().ModItem is ArcaniumWeapon weapon)
 			{
 				int yOffset = 0;
-				if (ExternalModSupport.HasFargos && ArcaneOdysseyClientConfig.Instance.ImbueSkillsDisplayLocationOffset != default && FargosBuffDisplayActive(drawInfo))
+				if (ExternalModSupport.HasFargos && ArcaneOdysseyClientConfig.Instance.ImbueSkillsDisplayLocationOffset == default && ExternalModSupport.FargosBuffDisplayActive(player))
 				{
-					yOffset += ((player.buffType.Where(d => Main.debuff[d]).Except(FargosIgnoredDebuffs).Count() / 10) + 1) * 32;
+					yOffset += 32 + ((player.buffType.Count(d => Main.debuff[d] && !ExternalModSupport.FargosIgnoredDebuffs[d]) / 10) + 1) * 32;
+				}
+				if (player.breath != player.breathMax && !Main.playerInventory)
+				{
+					yOffset += 56;
 				}
 
 				Vector2 drawPos;
@@ -149,9 +134,13 @@ namespace ArcaneOdyssey.AOPlayers.DrawLayers
 			else if (player.PlayerItem().ModItem is Imbuable imbue)
 			{
 				int yOffset = 0;
-				if (ExternalModSupport.HasFargos && FargosBuffDisplayActive(drawInfo))
+				if (ExternalModSupport.HasFargos && ArcaneOdysseyClientConfig.Instance.ImbueSkillsDisplayLocationOffset == default && ExternalModSupport.FargosBuffDisplayActive(player))
 				{
-					yOffset += ((player.buffType.Where(d => Main.debuff[d]).Except(FargosIgnoredDebuffs).Count() / 10) + 1) * 32;
+					yOffset += 32 + ((player.buffType.Count(d => Main.debuff[d] && !ExternalModSupport.FargosIgnoredDebuffs[d]) / 10) + 1) * 32;
+				}
+				if (player.breath != player.breathMax && !Main.playerInventory)
+				{
+					yOffset += 56;
 				}
 
 				Vector2 drawPos;
