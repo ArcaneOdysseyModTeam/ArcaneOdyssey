@@ -46,7 +46,6 @@ public abstract partial class BaseImbueUI : UIState
 			BackGround = new(ModContent.Request<Texture2D>($"{TexturePath}Neutral"));
 		}
 
-		protected int EdgeCounter = 0;
 		public virtual void Update()
 		{
 			Color color = new(80, 80, 80, 80);
@@ -142,29 +141,21 @@ public abstract partial class BaseImbueUI : UIState
 			}
 			#endregion
 
-			#region Edge Case
-			EdgeCounter++;
-			if (EdgeCounter >= 5)
-			{
-				EdgeCounter = 0;
-				EdgeCase();
-			}
+		}
 
-			void EdgeCase()
+		public void EdgeCase()
+		{
+			if (MagicTypesToImbueID(CurrentType).HasValue && ImbueID.Sets.HasVariants[MagicTypesToImbueID(CurrentType).Value] && !ImbueID.Sets.VariantsUseSprites[MagicTypesToImbueID(CurrentType).Value])
 			{
-				if (MagicTypesToImbueID(CurrentType).HasValue && ImbueID.Sets.HasVariants[MagicTypesToImbueID(CurrentType).Value] && !ImbueID.Sets.VariantsUseSprites[MagicTypesToImbueID(CurrentType).Value])
-				{
-					if (CurrentVariant is not null)
-						Icon.Color = CurrentVariant.AnimatedColour;
-					else
-						Icon.Color = Imbuable.GetImbuable(MagicTypesToImbueID(CurrentType).Value).Colour;
-				}
+				if (CurrentVariant is not null)
+					Icon.Color = CurrentVariant.AnimatedColour;
 				else
-				{
-					Icon.Color = Color.White;
-				}
+					Icon.Color = Imbuable.GetImbuable(MagicTypesToImbueID(CurrentType).Value).Colour;
 			}
-			#endregion
+			else
+			{
+				Icon.Color = Color.White;
+			}
 		}
 	}
 
@@ -369,6 +360,30 @@ public abstract partial class BaseImbueUI : UIState
 				}
 			}
 			#endregion
+		}
+	}
+
+	/// <summary>
+	/// Used exclusively for <see cref="MagicVariant"/>
+	/// </summary>
+	protected class VariantProduct
+	{
+		protected BaseImbueUI MainUI;
+
+		protected readonly string TexturePath;
+		public MagicVariant Variant;
+
+		public UIImage BackGround;
+		public UIImage Icon;
+
+		public VariantProduct(BaseImbueUI mainUI, Asset<Texture2D> texture, MagicVariant variant)
+		{
+			MainUI = mainUI;
+			TexturePath = $"{mainUI.TexturePath}Product/";
+			Variant = variant;
+
+			BackGround = new(ModContent.Request<Texture2D>($"{TexturePath}Neutral"));
+			Icon = new(texture) { ScaleToFit = true };
 		}
 	}
 }

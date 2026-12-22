@@ -2,7 +2,6 @@
 
 namespace ArcaneOdyssey.UI._BaseImbueUI;
 
-// Spoky (2026 Feb 08): If this isn't deleted after the UI is done, then I forgot to delete this
 public abstract partial class BaseImbueUI : UIState
 {
 	public sealed override void Update(GameTime gameTime)
@@ -26,6 +25,16 @@ public abstract partial class BaseImbueUI : UIState
 			foreach (var p in TheShop) p.Update();
 			ProductSpotLight?.Update();
 			_VisualUpdateExtras();
+
+			EdgeCounter++;
+			if (EdgeCounter >= 5)
+			{
+				foreach (MagicProduct p in TheShop)
+				{
+					if (p is MagicProduct magic) magic.EdgeCase();
+				}
+				EdgeCounter = 0;
+			}
 		}
 		#endregion
 	}

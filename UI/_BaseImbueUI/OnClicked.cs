@@ -1,4 +1,8 @@
-﻿using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey.Imbues;
+using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.MagicVariants.Base;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria.Audio;
 using Terraria.UI;
 
@@ -21,43 +25,56 @@ public abstract partial class BaseImbueUI : UIState
 		var item = MagicTypeToItem(p.CurrentType).Clone();
 
 		SpotTitle.SetText(item.Name, 1, true);
-		if (item.ModItem is Imbuable magic)
+		if (item.ModItem is Imbuable imbue)
 		{
 			// Spoky (2026 Feb 05): Doesn't work? Maybe it does?
-			string prefix = magic.ImbueDebuffs.Length switch
+			string prefix = imbue.ImbueDebuffs.Length switch
 			{
 				> 1 => "Status Effects:",
 				1 => "Status Effect:",
 				_ => "",
 			},
 			text = "";
-			if (magic.ImbueDebuffs.Length > 1)
+			if (imbue.ImbueDebuffs.Length > 1)
 			{
-				for (int i = 0; i < magic.ImbueDebuffs.Length; i++)
+				for (int i = 0; i < imbue.ImbueDebuffs.Length; i++)
 				{
-					string imbue = Lang.GetBuffName(magic.ImbueDebuffs[i].debuffID);
-					text += i < magic.ImbueDebuffs.Length - 1 ? $"{imbue}, " : $"{imbue}";
+					string debuff = Lang.GetBuffName(imbue.ImbueDebuffs[i].debuffID);
+					text += i < imbue.ImbueDebuffs.Length - 1 ? $"{debuff}, " : $"{debuff}";
 				}
 			}
-			else if (magic.ImbueDebuffs.Length == 1) text = $"{Lang.GetBuffName(magic.ImbueDebuffs[0].debuffID)}";
+			else if (imbue.ImbueDebuffs.Length == 1) text = $"{Lang.GetBuffName(imbue.ImbueDebuffs[0].debuffID)}";
 
 			var abiliytext = "";
 
-			if (magic.Gimmick is not null)
+			if (imbue.Gimmick is not null)
 			{
-				abiliytext += $"{magic.Gimmick.DisplayName.Value}: {magic.Gimmick.Description.Value}\n";
+				abiliytext += $"{imbue.Gimmick.DisplayName.Value}: {imbue.Gimmick.Description.Value}\n";
 			}
 
-			if (magic.Property.HasValue)
+			if (imbue.Property.HasValue)
 			{
-				abiliytext += magic.Property.Value.Name + "\n";
+				abiliytext += imbue.Property.Value.Name + "\n";
 			}
 
 			SpotStats.SetText(abiliytext +
-				$"Size: {magic.ScrollSize} \n" +
-				$"Speed: {magic.ScrollSpeed} \n" +
-				$"Damage: {magic.ScrollDamage} \n" +
+				$"Size: {imbue.ScrollSize} \n" +
+				$"Speed: {imbue.ScrollSpeed} \n" +
+				$"Damage: {imbue.ScrollDamage} \n" +
 				$"{prefix} {text}");
+
+			if (imbue is MagicType magic)
+			{
+				MagicVariants = magic.Variants.ToList();
+				UsesSprites = ImbueID.Sets.VariantsUseSprites[magic.ID];
+			}
+			else
+			{
+				MagicVariants = [];
+				UsesSprites = false;
+			}
+
+			SetUpVariantsPanel();
 		}
 		else
 		{

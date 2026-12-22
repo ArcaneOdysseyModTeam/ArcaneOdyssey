@@ -3,6 +3,8 @@ using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 using ArcaneOdyssey.Imbues.Magic.Normal;
 using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Consumable;
+using ArcaneOdyssey.MagicVariants.Base;
+using MagicStorage;
 using System.Collections.Generic;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -231,6 +233,8 @@ public abstract partial class BaseImbueUI : UIState
 	}
 
 	protected List<MagicProduct> TheShop = [];
+	protected List<VariantProduct> TheVariants = [];
+
 	protected DisplayProduct ProductSpotLight;
 	#region Product SpotLight addons, hmm, come to think of it, these ones should've probably been inside of ProductSpotLight, whoops
 	/// <summary>
@@ -243,7 +247,14 @@ public abstract partial class BaseImbueUI : UIState
 	/// The <see cref="UIText"/> that will state which imbuable is being swapped
 	/// </summary>
 	protected UIText TitleText = new("");
+
+	public UIPanel VariantsPanel = new();
 	#endregion
+
+	protected List<MagicVariant> MagicVariants = [];
+	protected bool UsesSprites = false;
+
+	protected int EdgeCounter = 0;
 
 	protected virtual int ProductsPerRow => 11;
 	/// <summary>
@@ -296,6 +307,13 @@ public abstract partial class BaseImbueUI : UIState
 		//main.Left.Set(((64 + separation) * ProductsPerRow + separation) / -4, 0f);
 		//Main.NewText($"(64 + {separation}) * {TotalRows} = {(64 + separation) * TotalRows} \n" +
 		//	$"first: {HowManyAreWeDoing / ProductsPerRow}, second: {(HowManyAreWeDoing % ProductsPerRow > 0 ? +1 : 0)} ({HowManyAreWeDoing % ProductsPerRow})");
+		#endregion
+
+		#region Variants Panel
+		VariantsPanel.SetPadding(0);
+		VariantsPanel.BackgroundColor = main.BackgroundColor;
+
+		Append(VariantsPanel);
 		#endregion
 
 		#region Close Button
@@ -445,6 +463,114 @@ public abstract partial class BaseImbueUI : UIState
 		_OnInitializeExtras();
 	}
 	protected virtual void _OnInitializeExtras() { }
+
+	/// <summary>
+	/// Sets up <see cref="VariantsPanel"/> size based on <see cref="MagicVariants"/>, note that this also sends <see cref="VariantsPanel"/> to Brazil if <see cref="MagicVariants"/> is empty, so don't call it in only MagicSpecific places
+	/// </summary>
+	protected void SetUpVariantsPanel()
+	{
+		if (MagicVariants.Count > 1)
+		{
+			#region Setting up the space and location of the Panel
+			VariantsPanel.HAlign = main.HAlign;
+			VariantsPanel.VAlign = main.VAlign;
+
+			int columms = (MagicVariants.Count / TotalRows) + (MagicVariants.Count % TotalRows > 0 ? +1 : 0);
+
+			VariantsPanel.Height.Set(main.Height.Pixels, 0f);
+			VariantsPanel.Width.Set((float)((64 + Separation) * columms) + Separation, 0f);
+
+			VariantsPanel.Left.Set((main.Width.Pixels + VariantsPanel.Width.Pixels) / 2 + Separation, 0f);
+			#endregion
+
+			#region Becoming one with the cheese
+			VariantsPanel.RemoveAllChildren();
+			TheVariants = [];
+
+			int counting = 0, offsetX = 0;
+			for (int i = 0; i < MagicVariants.Count; i++)
+			{
+				MagicVariant mType = MagicVariants[i];
+				VariantProduct product;
+				if (UsesSprites) product = new(this, mType.Icon, mType);
+				else
+				{
+					//try { product = new(this, TextureAssets.Item[mType.ID]); }
+					if (ProductSpotLight.CurrentType is not MagicTypes.None)
+					{
+						product = new(this, MagicTypeToMagicTexture(ProductSpotLight.CurrentType), mType);
+						product.Icon.Color = mType.AnimatedColour;
+					}
+					else break;
+				}
+
+				product.BackGround.Width.Set(64, 0f);
+				product.BackGround.Height.Set(64, 0f);
+
+				//float left = (Separation * (offsetX + 1)) + (offsetX * product.BackGround.Width.Pixels),
+				//	top = (Separation * (counting + 1)) + (counting * product.BackGround.Height.Pixels);
+
+				float left = (Separation * (counting + 1)) + (counting * product.BackGround.Width.Pixels),
+					top = (Separation * (offsetX + 1)) + (offsetX * product.BackGround.Height.Pixels);
+				product.BackGround.Left.Set(left, 0f);
+				product.BackGround.Top.Set(top, 0f);
+
+				#region Mathing math to make the images not squished whilst being increased in size if needed
+				float maxLength = (64 - (Separation * 2));
+				float ratio = product.Icon.Width.Pixels / product.Icon.Height.Pixels;
+
+				if (ratio >= 1f) // Fat and Short; Tragedy
+				{
+					float height = (int)(maxLength / ratio), topReal = (maxLength - height) / 2;
+					//Main.NewText($"On est gros; height: {height}, expected: {topReal}");
+					product.Icon.Width.Set(maxLength, 0f);
+					product.Icon.Left.Set(left + Separation, 0f);
+
+					product.Icon.Height.Set(height, 0f);
+					product.Icon.Top.Set(top + topReal + Separation, 0f);
+				}
+				else // Paper Straw build
+				{
+					float width = (int)(maxLength * ratio), leftReal = (maxLength - width) / 2;
+					//Main.NewText($"On est grand; width: {width}, expected: {leftReal}");
+
+					product.Icon.Height.Set(maxLength, 0f);
+					product.Icon.Top.Set(top + Separation, 0f);
+
+					product.Icon.Width.Set((int)(maxLength * ratio), 0f);
+					product.Icon.Left.Set(left + leftReal + Separation, 0f);
+				}
+
+				//Main.NewText($"\tNew, width{product.Icon.Width.Pixels}, height: {product.Icon.Height.Pixels}");
+				//product.Icon.Left.Set(left + Separation, 0f);
+				//product.Icon.Top.Set(top + Separation, 0f);
+				#endregion
+
+				//product.BackGround.OnLeftClick += OptionSelected;
+				product.Icon.IgnoresMouseInteraction = true;
+
+				VariantsPanel.Append(product.BackGround);
+				VariantsPanel.Append(product.Icon);
+
+				counting++;
+				if (counting >= columms)
+				{
+					offsetX++;
+					counting = 0;
+				}
+
+				TheVariants.Add(product);
+			}
+			#endregion
+
+			VariantsPanel.IgnoresMouseInteraction = false;
+		}
+		else
+		{
+			VariantsPanel.IgnoresMouseInteraction = true;
+			VariantsPanel.Left.Set(float.MaxValue - 1, 0f);
+		}
+	}
 	#endregion
 
 }
