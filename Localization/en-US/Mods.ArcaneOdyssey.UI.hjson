@@ -25,7 +25,9 @@ ImbueChange: {
 	SwappingImbue: {
 		AnnouncingHeWhoFellOff: Swapping {0}
 		BetrayalAmogstUs: Swapping {0} to {1}
-		PleaseDontTellMeThisGuyIsAboutToWasteTheirAcrimony: Swapping {0} to {1}; wait, are you sure about this?
+		OoohShiny: Swapping {0} to {2} {1}
+		PleaseDontTellMeThisGuyIsAboutToWasteTheirAcrimony: Simply wasting an acrimony for. . . no reason?
+		NewYearNewMe: Chaning variant {0} to {1}
 	}
 }
 

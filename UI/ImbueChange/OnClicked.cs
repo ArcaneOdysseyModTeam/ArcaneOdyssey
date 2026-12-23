@@ -11,13 +11,34 @@ public partial class ImbueChangeUI : BaseImbueUI
 	protected override void OptionChosen(MagicProduct p)
 	{
 		base.OptionChosen(p);
-
-		//Main.NewText($"Check, felloff: {TheGuyThatFellOff.Item.Name}, spot: {SpotTitle.Text}, hmm: {string.Equals(TheGuyThatFellOff.Item.Name.ToLower(), SpotTitle.Text.ToLower())}");
-		string suffix = string.Equals(TheGuyThatFellOff.Item.Name.ToLower(), SpotTitle.Text.ToLower()) ?
-			"PleaseDontTellMeThisGuyIsAboutToWasteTheirAcrimony" :
-			"BetrayalAmogstUs";
-		TitleText.SetText(Language.GetTextValue($"{LocalizationPath}SwappingImbue.{suffix}", TheGuyThatFellOff.Item.Name, SpotTitle.Text));
+		UpdateTitle();
 	}
+	protected override void VariantChosen(VariantProduct v)
+	{
+		base.VariantChosen(v);
+		UpdateTitle();
+	}
+
+	protected void UpdateTitle()
+	{
+		var heWhoFellOff = TheGuyThatFellOff.Item;
+		//Main.NewText($"Check, felloff: {TheGuyThatFellOff.Item.Name}, spot: {SpotTitle.Text}, hmm: {string.Equals(TheGuyThatFellOff.Item.Name.ToLower(), SpotTitle.Text.ToLower())}");
+		if (string.Equals(heWhoFellOff.Name.ToLower(), SpotTitle.Text.ToLower()))
+		{
+			if (ProductSpotLight.CurrentVariant is null || heWhoFellOff.ModItem is not MagicType magic) TitleText.SetText(Language.GetTextValue($"{LocalizationPath}SwappingImbue.PleaseDontTellMeThisGuyIsAboutToWasteTheirAcrimony"));
+			else
+			{
+				if (magic.magicVariant == ProductSpotLight.CurrentVariant) TitleText.SetText(Language.GetTextValue($"{LocalizationPath}SwappingImbue.PleaseDontTellMeThisGuyIsAboutToWasteTheirAcrimony"));
+				else TitleText.SetText(Language.GetTextValue($"{LocalizationPath}SwappingImbue.NewYearNewMe", magic.magicVariant.DisplayName, ProductSpotLight.CurrentVariant.DisplayName));
+			}
+		}
+		else
+		{
+			if (ProductSpotLight.CurrentVariant is null) TitleText.SetText(Language.GetTextValue($"{LocalizationPath}SwappingImbue.BetrayalAmogstUs", heWhoFellOff.Name, SpotTitle.Text));
+			else TitleText.SetText(Language.GetTextValue($"{LocalizationPath}SwappingImbue.OoohShiny", heWhoFellOff.Name, SpotTitle.Text, ProductSpotLight.CurrentVariant.DisplayName));
+		}
+	}
+
 
 	protected override void ChosenButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
 	{
@@ -33,6 +54,8 @@ public partial class ImbueChangeUI : BaseImbueUI
 			{
 				var og = player.inventory[imbuIndex].ModItem as Imbuable;
 				player.inventory[imbuIndex].SetDefaults(Imbuable.GenerateDynamicImbuable(MagicTypesToImbueID(ProductSpotLight.CurrentType).Value, ProductSpotLight.CurrentVariant).Type);
+				if (player.inventory[imbuIndex].ModItem is MagicType thierry && ProductSpotLight.CurrentVariant is not null) thierry.SetMagicVariant(ProductSpotLight.CurrentVariant);
+
 				player.inventory[acrIndex].TurnToAir();
 
 
@@ -54,12 +77,12 @@ public partial class ImbueChangeUI : BaseImbueUI
 			else if (acrIndex <= 0)
 			{
 				SoundEngine.PlaySound(SoundID.Tink);
-				Main.NewText($"Did you drop the acrimony? Pick it up before choosing an option");
+				Main.NewText($"Did you drop the acrimony? Pick it up before choosing an option!");
 			}
 			else if (imbuIndex <= 0)
 			{
 				SoundEngine.PlaySound(SoundID.Tink);
-				Main.NewText($"Have you already managed to lose your [i:{TheGuyThatFellOff.Type}]{TheGuyThatFellOff.Item.Name}, I'm actually impressed! At your incompetence");
+				Main.NewText($"Have you already managed to lose your [i:{TheGuyThatFellOff.Type}]{TheGuyThatFellOff.Item.Name}!? I'm actually impressed! At your incompetence");
 			}
 		}
 		else

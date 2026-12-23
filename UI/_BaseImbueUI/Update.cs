@@ -9,7 +9,7 @@ public abstract partial class BaseImbueUI : UIState
 		if (Main.gameMenu || Main.dedServ) YoungMan_KillYourself();
 
 		// Spoky (2026 Jan 28): Made an oopise, thought I could just set Main.LocalPlayer.mouseInterface to = main.IsMouseHovering, but that breaks every other UI 
-		if (main.IsMouseHovering || CloseButton.IsMouseHovering || ChooseButton.IsMouseHovering) Main.LocalPlayer.mouseInterface = true;
+		if (main.IsMouseHovering || CloseButton.IsMouseHovering || ChooseButton.IsMouseHovering || VariantsPanel.IsMouseHovering) Main.LocalPlayer.mouseInterface = true;
 
 		_UpdateExtras();
 
@@ -22,17 +22,19 @@ public abstract partial class BaseImbueUI : UIState
 			//if (VisualUpdateCounter < 2) return;
 			//VisualUpdateCounter = 0;
 
-			foreach (var p in TheShop) p.Update();
+			foreach (var p in TheShop.Values) p.Update();
+			foreach (var v in TheVariants) v.Update();
 			ProductSpotLight?.Update();
 			_VisualUpdateExtras();
 
 			EdgeCounter++;
 			if (EdgeCounter >= 5)
 			{
-				foreach (MagicProduct p in TheShop)
+				foreach (MagicProduct p in TheShop.Values)
 				{
 					if (p is MagicProduct magic) magic.EdgeCase();
 				}
+				ProductSpotLight?.EdgeCase();
 				EdgeCounter = 0;
 			}
 		}

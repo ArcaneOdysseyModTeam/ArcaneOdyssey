@@ -232,7 +232,7 @@ public abstract partial class BaseImbueUI : UIState
 		public static readonly Asset<Texture2D> Evil = ArcaneOdysseyMod.Instance.Assets.Request<Texture2D>("UI/_BaseImbueUI/Textures/Button/Evil", AssetRequestMode.ImmediateLoad);
 	}
 
-	protected List<MagicProduct> TheShop = [];
+	protected Dictionary<MagicTypes, MagicProduct> TheShop = [];
 	protected List<VariantProduct> TheVariants = [];
 
 	protected DisplayProduct ProductSpotLight;
@@ -252,6 +252,8 @@ public abstract partial class BaseImbueUI : UIState
 	#endregion
 
 	protected List<MagicVariant> MagicVariants = [];
+	protected MagicVariant? CurrentVariant;
+
 	protected bool UsesSprites = false;
 
 	protected int EdgeCounter = 0;
@@ -433,7 +435,7 @@ public abstract partial class BaseImbueUI : UIState
 				counting = 0;
 			}
 
-			TheShop.Add(product);
+			TheShop.Add(mType, product);
 		}
 		#endregion
 
@@ -467,7 +469,7 @@ public abstract partial class BaseImbueUI : UIState
 	/// <summary>
 	/// Sets up <see cref="VariantsPanel"/> size based on <see cref="MagicVariants"/>, note that this also sends <see cref="VariantsPanel"/> to Brazil if <see cref="MagicVariants"/> is empty, so don't call it in only MagicSpecific places
 	/// </summary>
-	protected void SetUpVariantsPanel()
+	protected void SetUpVariantsPanel(MagicTypes mType)
 	{
 		if (MagicVariants.Count > 1)
 		{
@@ -490,16 +492,16 @@ public abstract partial class BaseImbueUI : UIState
 			int counting = 0, offsetX = 0;
 			for (int i = 0; i < MagicVariants.Count; i++)
 			{
-				MagicVariant mType = MagicVariants[i];
+				MagicVariant mVar = MagicVariants[i];
 				VariantProduct product;
-				if (UsesSprites) product = new(this, mType.Icon, mType);
+				if (UsesSprites) product = new(this, mVar.Icon, mVar, mType);
 				else
 				{
 					//try { product = new(this, TextureAssets.Item[mType.ID]); }
 					if (ProductSpotLight.CurrentType is not MagicTypes.None)
 					{
-						product = new(this, MagicTypeToMagicTexture(ProductSpotLight.CurrentType), mType);
-						product.Icon.Color = mType.AnimatedColour;
+						product = new(this, MagicTypeToMagicTexture(ProductSpotLight.CurrentType), mVar, mType);
+						product.Icon.Color = mVar.AnimatedColour;
 					}
 					else break;
 				}
@@ -546,7 +548,7 @@ public abstract partial class BaseImbueUI : UIState
 				//product.Icon.Top.Set(top + Separation, 0f);
 				#endregion
 
-				//product.BackGround.OnLeftClick += OptionSelected;
+				product.BackGround.OnLeftClick += VariantSelected;
 				product.Icon.IgnoresMouseInteraction = true;
 
 				VariantsPanel.Append(product.BackGround);
@@ -560,6 +562,7 @@ public abstract partial class BaseImbueUI : UIState
 				}
 
 				TheVariants.Add(product);
+				//Main.NewText($"Added variant product {product.Variant.Name}, type: {product.MagicType} of {mType}");
 			}
 			#endregion
 

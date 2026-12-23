@@ -67,14 +67,19 @@ public abstract partial class BaseImbueUI : UIState
 			{
 				MagicVariants = magic.Variants.ToList();
 				UsesSprites = ImbueID.Sets.VariantsUseSprites[magic.ID];
+				CurrentVariant = p.CurrentVariant;
+				SetUpVariantsPanel(TypeToMagicType(magic.Type));
+				ProductSpotLight.CurrentVariant = CurrentVariant;
+				//Main.NewText($"Chose {p.CurrentType}, var: {p.CurrentVariant}");
 			}
 			else
 			{
 				MagicVariants = [];
 				UsesSprites = false;
+				CurrentVariant = null;
+				SetUpVariantsPanel(MagicTypes.None);
 			}
 
-			SetUpVariantsPanel();
 		}
 		else
 		{
@@ -84,7 +89,7 @@ public abstract partial class BaseImbueUI : UIState
 	protected virtual void OptionSelected(UIMouseEvent evt, UIElement listeningElement)
 	{
 		bool changed = false;
-		foreach (MagicProduct p in TheShop) if (p.BackGround.IsMouseHovering || p.Icon.IsMouseHovering)
+		foreach (MagicProduct p in TheShop.Values) if (p.BackGround.IsMouseHovering || p.Icon.IsMouseHovering)
 		{
 			OptionChosen(p);
 
@@ -96,6 +101,31 @@ public abstract partial class BaseImbueUI : UIState
 			ProductSpotLight.ChangeType(MagicTypes.None);
 			SpotTitle.SetText("");
 			SpotStats.SetText("");
+		}
+	}
+
+	protected virtual void VariantChosen(VariantProduct v)
+	{
+		CurrentVariant = v.Variant;
+		if (v.MagicType is not null)
+		{
+			if (v.MagicType is not MagicTypes.None)
+			{
+				MagicProduct the = TheShop[(MagicTypes)v.MagicType];
+
+				the.CurrentVariant = CurrentVariant;
+				ProductSpotLight.CurrentVariant = CurrentVariant;
+			}
+			else Main.NewText($"Type is none {v.MagicType}");
+		}
+		else Main.NewText($"Magic type is null");
+	}
+	protected virtual void VariantSelected(UIMouseEvent evt, UIElement listeningElement)
+	{
+		foreach (VariantProduct v in TheVariants) if (v.BackGround.IsMouseHovering || v.Icon.IsMouseHovering)
+		{
+			VariantChosen(v);
+			break;
 		}
 	}
 }
