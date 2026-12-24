@@ -1,4 +1,5 @@
-﻿using Terraria.UI;
+﻿using ArcaneOdyssey.UI.MutateThyMagic;
+using Terraria.UI;
 
 namespace ArcaneOdyssey.UI._BaseImbueUI;
 
@@ -34,6 +35,7 @@ public abstract partial class BaseImbueUI : UIState
 				{
 					if (p is MagicProduct magic) magic.EdgeCase();
 				}
+				_EdgeCase();
 				ProductSpotLight?.EdgeCase();
 				EdgeCounter = 0;
 			}
@@ -42,6 +44,7 @@ public abstract partial class BaseImbueUI : UIState
 	}
 	protected virtual void _VisualUpdateExtras() { }
 	protected virtual void _UpdateExtras() { }
+	protected virtual void _EdgeCase() { }
 
 	//private int VisualUpdateCounter = 0;
 }

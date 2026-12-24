@@ -212,6 +212,18 @@ public abstract partial class BaseImbueUI : UIState
 		{
 			Item = item;
 			Icon = new(TextureAssets.Item[Item.Type]) { ScaleToFit = true };
+
+			if (Item is MagicType magic)
+			{
+				if (ImbueID.Sets.HasVariants[magic.ID])
+				{
+					CurrentVariant = MagicVariant.GetFromID(ImbueID.Sets.DefaultVariant[magic.ID]);
+				}
+				else
+				{
+					CurrentVariant = null;
+				}
+			}
 		}
 
 		public override void Update()
@@ -242,6 +254,67 @@ public abstract partial class BaseImbueUI : UIState
 			else HasPlayedSound = false;
 
 			BackGround.Color = color;
+		}
+
+		public void EdgeCase()
+		{
+			if (Item is not MagicType magic) return;
+			bool hasVariants = ImbueID.Sets.HasVariants[magic.ID];
+			if (hasVariants)
+			{
+				if (ImbueID.Sets.VariantsUseSprites[magic.ID])
+				{
+					var guh = CurrentVariant.Icon.Value;
+					Icon.SetImage(CurrentVariant.Icon.Value);
+
+					#region Mathing math to make the images not squished whilst being increased in size if needed
+					float maxLength = (64 - (Separation * 2));
+					float ratio = Icon.Width.Pixels / Icon.Height.Pixels;
+
+					//Main.NewText($"Product: {mType}, ratio: {ratio}, width{Icon.Width.Pixels}, height: {Icon.Height.Pixels}");
+
+					if (ratio >= 1f) // Fat and Short; Tragedy
+					{
+						float height = (int)(maxLength / ratio), topReal = (maxLength - height) / 2;
+						//Main.NewText($"On est gros; height: {height}, expected: {topReal}");
+						Icon.Width.Set(maxLength, 0f);
+						Icon.Left.Set(BackGround.Left.Pixels + Separation, 0f);
+
+						Icon.Height.Set(height, 0f);
+						Icon.Top.Set(BackGround.Top.Pixels + topReal + Separation, 0f);
+					}
+					else // Paper Straw build
+					{
+						float width = (int)(maxLength * ratio), leftReal = (maxLength - width) / 2;
+						//Main.NewText($"On est grand; width: {width}, expected: {leftReal}");
+
+						Icon.Height.Set(maxLength, 0f);
+						Icon.Top.Set(BackGround.Top.Pixels + Separation, 0f);
+
+						Icon.Width.Set((int)(maxLength * ratio), 0f);
+						Icon.Left.Set(BackGround.Left.Pixels + leftReal + Separation, 0f);
+					}
+
+					//Main.NewText($"\tNew, width{Icon.Width.Pixels}, height: {Icon.Height.Pixels}");
+					//Icon.Left.Set(left + Separation, 0f);
+					//Icon.Top.Set(top + Separation, 0f);
+					#endregion
+				}
+				else if (CurrentVariant is not null)
+				{
+					//Main.NewText($"I'm {Item.Name}, got cur: {CurrentVariant.Name}, {CurrentVariant.Colour}");
+					Icon.Color = CurrentVariant.AnimatedColour;
+				}
+				else if (MainUI is MutateThyMagicUI ui && ui.CurrentMutation is not null)
+				{
+					//Main.NewText($"I'm {Item.Name}, got cur: {ui.CurrentMagic.Name}, {ui.CurrentMagic.ImbueColour}");
+					Icon.Color = ui.CurrentMutation.VariantColour;
+				}
+			}
+			else
+			{
+				Icon.Color = Color.White;
+			}
 		}
 	}
 
@@ -324,6 +397,16 @@ public abstract partial class BaseImbueUI : UIState
 				else
 					Icon.Color = Imbuable.GetImbuable(MagicTypesToImbueID(CurrentType).Value).Colour;
 			}
+			else if (Mutation is MagicType mutation)
+			{
+				if (ImbueID.Sets.HasVariants[mutation.ID] && !ImbueID.Sets.VariantsUseSprites[mutation.ID])
+				{
+					if (CurrentVariant is not null)
+						Icon.Color = CurrentVariant.AnimatedColour;
+					else
+						Icon.Color = Imbuable.GetImbuable(mutation.ID).Colour;
+				}
+			}
 			else
 			{
 				Icon.Color = Color.White;
@@ -389,26 +472,33 @@ public abstract partial class BaseImbueUI : UIState
 			try
 			{
 				int? imbueID = MagicTypesToImbueID(CurrentType);
+				if (imbueID is null && Mutation is MagicType mutation) imbueID = mutation.ID;
 				bool hasValue = imbueID is not null && imbueID.HasValue,
 					hasVariants = imbueID is not null && ImbueID.Sets.HasVariants[imbueID.Value];
 				if (hasValue && hasVariants)
 				{
 					if (ImbueID.Sets.VariantsUseSprites[imbueID.Value])
 					{
+						var guh = CurrentVariant.Icon.Value;
 						Icon.SetImage(CurrentVariant.Icon.Value);
+						if (Icon.Color == Color.Transparent) Icon.Color = Color.White;
+						//Main.NewText($"Uses sprites of {guh.Height}, {guh.Width}, size {Icon.Height.Pixels}, {Icon.Width.Pixels}; offset {Icon.Top.Pixels}, {Icon.Left.Pixels}, color: {Icon.Color}");
 						RecalculateIcon();
 					}
 					else if (CurrentVariant is not null)
 					{
+						//Main.NewText($"CurrentVariant {CurrentVariant.Name}");
 						Icon.Color = CurrentVariant.AnimatedColour;
 					}
 					else
 					{
+						//Main.NewText($"else");
 						Icon.Color = Imbuable.GetImbuable(imbueID.Value).Colour;
 					}
 				}
 				else
 				{
+					//Main.NewText($"No sir val: {hasValue}, var: {hasVariants}");
 					Icon.Color = Color.White;
 				}
 			}

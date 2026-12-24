@@ -6,7 +6,7 @@ public partial class MutateThyMagicUI : BaseImbueUI
 {
 	protected override void _VisualUpdateExtras()
 	{
-		foreach (CustomProduct e in TodaysOffers) e.Update();
+		foreach (CustomProduct e in TodaysOffers.Values) e.Update();
 	}
 
 	protected override void _UpdateExtras()

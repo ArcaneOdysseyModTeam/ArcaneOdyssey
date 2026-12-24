@@ -3,6 +3,7 @@ using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Consumable;
 using ArcaneOdyssey.UI._BaseImbueUI;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria.Audio;
 using Terraria.UI;
 
@@ -21,6 +22,8 @@ public partial class MutateThyMagicUI : BaseImbueUI
 			{
 				var og = player.inventory[normieIndex].ModItem as Imbuable;
 				player.inventory[normieIndex].SetDefaults(ProductSpotLight.Mutation.Type);
+				if (player.inventory[normieIndex].ModItem is MagicType thierry && ProductSpotLight.CurrentVariant is not null) thierry.SetMagicVariant(ProductSpotLight.CurrentVariant);
+
 				player.inventory[hecateIndex].TurnToAir();
 
 				var newItem = player.inventory[normieIndex];
@@ -79,7 +82,7 @@ public partial class MutateThyMagicUI : BaseImbueUI
 		SpotTitle.SetText($"");
 		SpotStats.SetText($"");
 
-		bool doingASilly = Main.rand.NextBool(100);
+		bool doingASilly = Main.rand.NextBool(100) && false;
 
 		#region Title Handling
 		string suffix;
@@ -108,11 +111,12 @@ public partial class MutateThyMagicUI : BaseImbueUI
 
 		#region Clearing Previous Offers
 		// Spoky (2026 March 07): Hope removing them fixes problems
-		foreach (var i in TodaysOffers)
-		{
-			i.BackGround.Remove();
-			i.Icon.Remove();
-		}
+		//foreach (var i in TodaysOffers)
+		//{
+		//	i.BackGround.Remove();
+		//	i.Icon.Remove();
+		//}
+		AuxPanel.RemoveAllChildren();
 		// Spoky (2026 March 07): Should use Clear(), but last time I used it deleted things outside the list itself; so call it PTSD
 		TodaysOffers = [];
 		#endregion
@@ -188,7 +192,7 @@ public partial class MutateThyMagicUI : BaseImbueUI
 				counting = 0;
 			}
 
-			TodaysOffers.Add(product);
+			TodaysOffers.Add(Imbuable.GetImbuable(id).ID, product);
 		}
 		#endregion
 
@@ -203,43 +207,61 @@ public partial class MutateThyMagicUI : BaseImbueUI
 		ProductSpotLight.ChangeType(product.Item);
 
 		SpotTitle.SetText(product.Item.Item.Name);
-		if (product.Item is Imbuable magic)
+		if (product.Item is Imbuable imbue)
 		{
 			// Spoky (2026 Feb 05): Doesn't work? Maybe it does?
-			string prefix = magic.ImbueDebuffs.Length switch
+			string prefix = imbue.ImbueDebuffs.Length switch
 			{
 				> 1 => "Status Effects:",
 				1 => "Status Effect:",
 				_ => "",
 			},
 			text = "";
-			if (magic.ImbueDebuffs.Length > 1)
+			if (imbue.ImbueDebuffs.Length > 1)
 			{
-				for (int i = 0; i < magic.ImbueDebuffs.Length; i++)
+				for (int i = 0; i < imbue.ImbueDebuffs.Length; i++)
 				{
-					string imbue = Lang.GetBuffName(magic.ImbueDebuffs[i].debuffID);
-					text += i < magic.ImbueDebuffs.Length - 1 ? $"{imbue}, " : $"{imbue}";
+					string debuff = Lang.GetBuffName(imbue.ImbueDebuffs[i].debuffID);
+					text += i < imbue.ImbueDebuffs.Length - 1 ? $"{debuff}, " : $"{debuff}";
 				}
 			}
-			else if (magic.ImbueDebuffs.Length == 1) text = $"{Lang.GetBuffName(magic.ImbueDebuffs[0].debuffID)}";
+			else if (imbue.ImbueDebuffs.Length == 1) text = $"{Lang.GetBuffName(imbue.ImbueDebuffs[0].debuffID)}";
 
 			var abiliytext = "";
 
-			if (magic.Gimmick is not null)
+			if (imbue.Gimmick is not null)
 			{
-				abiliytext += $"{magic.Gimmick.DisplayName.Value}: {magic.Gimmick.Description.Value}\n";
+				abiliytext += $"{imbue.Gimmick.DisplayName.Value}: {imbue.Gimmick.Description.Value}\n";
 			}
 
-			if (magic.Property.HasValue)
+			if (imbue.Property.HasValue)
 			{
-				abiliytext += magic.Property.Value.Name + "\n";
+				abiliytext += imbue.Property.Value.Name + "\n";
+			}
+
+			if (imbue is MagicType magic)
+			{
+				MagicVariants = magic.Variants.ToList();
+				UsesSprites = ImbueID.Sets.VariantsUseSprites[magic.ID];
+				CurrentVariant = product.CurrentVariant;
+				CurrentMutation = magic;
+				SetUpVariantsPanel();
+				ProductSpotLight.CurrentVariant = CurrentVariant;
+				//Main.NewText($"Chose {p.CurrentType}, var: {p.CurrentVariant}");
+			}
+			else
+			{
+				MagicVariants = [];
+				UsesSprites = false;
+				CurrentVariant = null;
+				SetUpVariantsPanel(MagicTypes.None);
 			}
 
 			SpotStats.SetText(
 				abiliytext +
-				$"Size: {magic.ScrollSize} \n" +
-				$"Speed: {magic.ScrollSpeed} \n" +
-				$"Damage: {magic.ScrollDamage} \n" +
+				$"Size: {imbue.ScrollSize} \n" +
+				$"Speed: {imbue.ScrollSpeed} \n" +
+				$"Damage: {imbue.ScrollDamage} \n" +
 				$"{prefix} {text}");
 		}
 	}
@@ -247,7 +269,7 @@ public partial class MutateThyMagicUI : BaseImbueUI
 	protected void MutationSelected(UIMouseEvent evt, UIElement listeningElement)
 	{
 		bool changed = false;
-		foreach (CustomProduct p in TodaysOffers) if (p.BackGround.IsMouseHovering || p.Icon.IsMouseHovering)
+		foreach (CustomProduct p in TodaysOffers.Values) if (p.BackGround.IsMouseHovering || p.Icon.IsMouseHovering)
 		{
 			MutationChosen(p);
 
@@ -260,5 +282,21 @@ public partial class MutateThyMagicUI : BaseImbueUI
 			SpotTitle.SetText("");
 			SpotStats.SetText("");
 		}
+	}
+
+	protected override void VariantChosen(VariantProduct v)
+	{
+		CurrentVariant = v.Variant;
+
+		TodaysOffers[CurrentMutation.ID].CurrentVariant = CurrentVariant;
+
+		if (ImbueID.Sets.VariantsUseSprites[CurrentMutation.ID])
+		{
+			//Main.NewText($"No cheese, colr {}");
+			//ProductSpotLight.Icon.Color;
+		}
+
+		ProductSpotLight.Mutation = CurrentMutation;
+		ProductSpotLight.CurrentVariant = CurrentVariant;
 	}
 }

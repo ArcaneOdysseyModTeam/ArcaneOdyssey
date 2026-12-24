@@ -116,9 +116,9 @@ public abstract partial class BaseImbueUI : UIState
 				the.CurrentVariant = CurrentVariant;
 				ProductSpotLight.CurrentVariant = CurrentVariant;
 			}
-			else Main.NewText($"Type is none {v.MagicType}");
+			//else Main.NewText($"Type is none {v.MagicType}");
 		}
-		else Main.NewText($"Magic type is null");
+		//else Main.NewText($"Magic type is null");
 	}
 	protected virtual void VariantSelected(UIMouseEvent evt, UIElement listeningElement)
 	{
