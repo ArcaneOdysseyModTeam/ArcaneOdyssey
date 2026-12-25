@@ -77,23 +77,6 @@ namespace ArcaneOdyssey.AOPlayers
 			}
 		}
 
-		public override void Load()
-		{
-			On_Player.ApplyDamageToNPC += AoEHelper;
-			On_Player.ItemCheck_UseTeleportRod += DarkSeaNoTeleport;
-			On_Player.QuickMount_GetItemToUse += NoMounts;
-		}
-
-		private static Item NoMounts(On_Player.orig_QuickMount_GetItemToUse orig, Player self)
-		{
-			var item = orig(self);
-			if (AOUtils.InAOSubworld && item is not null && item.type != ModContent.ItemType<WoodenPaddle>())
-			{
-				return null;
-			}
-			return item;
-		}
-
 		public int jumpCount;
 
 		public override void OnExtraJumpStarted(ExtraJump jump, ref bool playSound)
@@ -104,20 +87,6 @@ namespace ArcaneOdyssey.AOPlayers
 		public override void OnExtraJumpRefreshed(ExtraJump jump)
 		{
 			jumpCount = 0;
-		}
-
-		private static void AoEHelper(On_Player.orig_ApplyDamageToNPC orig, Player self, NPC npc, int damage, float knockback, int direction, bool crit, DamageClass damageType, bool damageVariation)
-		{
-			Imbuable imbue = null;
-			imbue ??= AOUtils.Safe<Imbuable>(self.PlayerItem()?.ModItem);
-			imbue ??= self.PlayerItem().Imbue();
-			imbue ??= self.Imbue();
-			imbue?.Gimmick?.OnHitNPC(imbue, self, npc, npc.CalculateHitInfo(damage, direction, crit, knockback, damageType, damageVariation), damage);
-			if (imbue is SpiritEnergy)
-				if (!npc.immortal)
-					self.ArcaneOdyssey()?.TrySpiritLifesteal(damage);
-			self.ArcaneOdyssey()?.UpdateDebuffHelpers(damage, npc, imbue, false);
-			orig(self, npc, damage, knockback, direction, crit, damageType, damageVariation);
 		}
 
 		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)

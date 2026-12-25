@@ -201,8 +201,3 @@ Passive: {
 		}
 	}
 }
-
-VariantSwapper: {
-	DisplayName: Variant Swapper
-	Tooltip: ""
-}

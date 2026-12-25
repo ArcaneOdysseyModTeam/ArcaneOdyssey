@@ -54,7 +54,7 @@ namespace ArcaneOdyssey.GlobalTypes
 
 		public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
 		{
-			if (player.InModBiome<EliusArena>() || AOUtils.InAOSubworld)
+			if (player.InModBiome<EliusArena>())
 			{
 				maxSpawns = 0;
 			}

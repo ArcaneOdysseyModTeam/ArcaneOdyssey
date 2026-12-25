@@ -211,8 +211,7 @@ namespace ArcaneOdyssey.AOPlayers
 		{
 			FreezeMovement();
 			dashing |= Player.solarDashing || Player.eocDash > 0;
-			HandleBlocking();
-			dashing &= !(Immobile || HeavySkillActive || Player.CCed || Blocking);
+			dashing &= !(Immobile || HeavySkillActive || Player.CCed);
 
 			if (OmniDash is not null)
 			{
@@ -316,9 +315,6 @@ namespace ArcaneOdyssey.AOPlayers
 
 		public override void PostUpdateMiscEffects()
 		{
-			if (AOUtils.InAOSubworld)
-				SubworldEffects();
-
 			if (CurrentDash is not null)
 			{
 				if (dashing)

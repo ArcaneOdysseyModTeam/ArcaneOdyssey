@@ -3,7 +3,6 @@ using ArcaneOdyssey.UI.ImbueAcquiringSequel;
 using ArcaneOdyssey.UI.ImbueChange;
 using ArcaneOdyssey.UI.MutateThyMagic;
 using ArcaneOdyssey.UI.ReadingSimulator;
-using ArcaneOdyssey.UI.SubWorld;
 using System.Collections.Generic;
 using Terraria.UI;
 
@@ -32,11 +31,6 @@ public class ModUISystem : ModSystem
 	#region Guide Book
 	private UserInterface _ReadingSimulator;
 	internal ReadingSimulatorUI readingSimulatorUI;
-	#endregion
-
-	#region SubWorld
-	private UserInterface _SubWorld;
-	internal SubWorldUI subWorldUI;
 	#endregion
 
 	private GameTime _prevTime;
@@ -92,17 +86,6 @@ public class ModUISystem : ModSystem
 	}
 	#endregion
 
-	#region SubWorld
-	public void ShowSubWorlds()
-	{
-		subWorldUI = new();
-		subWorldUI.Initialize();
-		_SubWorld = new();
-		_SubWorld?.SetState(subWorldUI);
-		subWorldUI.Activate();
-	}
-	#endregion
-
 	#endregion
 
 	#region Hide
@@ -135,14 +118,6 @@ public class ModUISystem : ModSystem
 	{
 		_ReadingSimulator?.SetState(null);
 		readingSimulatorUI.Deactivate();
-	}
-	#endregion
-
-	#region SubWorld
-	public void HideSubWorld()
-	{
-		_SubWorld?.SetState(null);
-		subWorldUI.Deactivate();
 	}
 	#endregion
 
@@ -197,22 +172,18 @@ public class ModUISystem : ModSystem
 	public bool CanShowReadingSimulator() => _prevTime is not null && _ReadingSimulator?.CurrentState is not null;
 	#endregion
 
-	#region Subworlds
-	public bool CanShowSubWorlds() => _prevTime is not null && _SubWorld?.CurrentState is not null;
-	#endregion
-
 	#endregion
 
 	// Spoky 2026 Oct 25: Reason I changed this to a method instead of creating variables inside the methods was because I lost half an hour figuring out why Subworld wasn't running update, only to realize that I forgot to add it to update aswell when I added it to ModifyInterfaceLayers; fun
-	protected UserInterface[] GetUIs() => [_ImbueAcquire, _ImbueAcquireSequel, _ImbueChange, _MutateThyMagic, _ReadingSimulator, _SubWorld];
+	protected UserInterface[] GetUIs() => [_ImbueAcquire, _ImbueAcquireSequel, _ImbueChange, _MutateThyMagic, _ReadingSimulator];
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
 	{
 		int index = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
 
 		if (index is -1) return;
 
-		string[] names = ["ImbueAcquireUI", "ImbueAcquireSequelUI", "ImbueChangeUI", "MutateThyFleshUI", "ReadingSimulatorUI", "SubWorldUI"];
-		bool[] canShows = [CanShowImbueAcquire(), CanShowImbueSequelAcquire(), CanShowImbueChange(), CanShowMutations(), CanShowReadingSimulator(), CanShowSubWorlds()];
+		string[] names = ["ImbueAcquireUI", "ImbueAcquireSequelUI", "ImbueChangeUI", "MutateThyFleshUI", "ReadingSimulatorUI"];
+		bool[] canShows = [CanShowImbueAcquire(), CanShowImbueSequelAcquire(), CanShowImbueChange(), CanShowMutations(), CanShowReadingSimulator()];
 
 
 		if (names.Length != canShows.Length || canShows.Length != GetUIs().Length)

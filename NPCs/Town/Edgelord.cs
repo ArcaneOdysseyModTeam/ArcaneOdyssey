@@ -4,7 +4,6 @@ using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.NPCs.Base;
 using ArcaneOdyssey.Projectiles;
-using ArcaneOdyssey.Projectiles.TownNPC;
 using ArcaneOdyssey.UI;
 using System.Collections.Generic;
 using Terraria.Audio;
@@ -49,38 +48,11 @@ namespace ArcaneOdyssey.NPCs.Town
 				SetNPCAffection(NPCID.Wizard, AffectionLevel.Like).
 				SetNPCAffection(NPCID.Clothier, AffectionLevel.Love);
 			NPCID.Sets.AttackFrameCount[Type] = 4;
-			NPCID.Sets.DangerDetectRange[Type] = 700;
-			NPCID.Sets.AttackTime[Type] = 30;
-			NPCID.Sets.AttackAverageChance[Type] = 120;
 			NPCID.Sets.ShimmerTownTransform[Type] = false;
 			NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
-			NPCID.Sets.AttackType[Type] = 2;
-			NPCID.Sets.MagicAuraColor[Type] = Imbue.ImbueColour;
 		}
 
 		public Imbuable Imbue => ModContent.GetInstance<DeathMagic>();
-
-		public override void TownNPCAttackProj(ref int projType, ref int attackDelay)
-		{
-			projType = ModContent.ProjectileType<DeathBlast>();
-			attackDelay = 1;
-		}
-
-		public override void TownNPCAttackMagic(ref float auraLightMultiplier)
-		{
-			base.TownNPCAttackMagic(ref auraLightMultiplier);
-		}
-
-		public override void TownNPCAttackProjSpeed(ref float multiplier, ref float gravityCorrection, ref float randomOffset)
-		{
-			multiplier = 7f * Imbue.ScrollSpeed;
-		}
-
-		public override void TownNPCAttackStrength(ref int damage, ref float knockback)
-		{
-			damage = 20;
-			knockback = 5f;
-		}
 
 		public override List<string> SetNPCNameList() => ["Morden"];
 

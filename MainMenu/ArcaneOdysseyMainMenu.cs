@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using Terraria.GameContent.Events;
-using static ArcaneOdyssey.MainMenu.ArcaneOdysseyMainMenu;
 
 namespace ArcaneOdyssey.MainMenu
 {
@@ -79,7 +78,7 @@ namespace ArcaneOdyssey.MainMenu
 
 		public override int Music => SelectedTitle.Track.MusicSlot;
 
-		public override bool IsAvailable => ArcaneOdysseyClientConfig.Instance.RandomMenuStyle && Titles.Count > 0;
+		public override bool IsAvailable => Titles.Count > 0;
 
 		public override void Update(bool isOnTitleScreen)
 		{
@@ -158,7 +157,7 @@ namespace ArcaneOdyssey.MainMenu
 		internal static MainMenuStyle SelectedTitle;
 
 		/// <summary>
-		/// Must be added to *IN* <seealso cref="Mod.Load"/>
+		/// Must be added to *IN* <seealso cref="Mod.Load"/>, NOT in <seealso cref="ModSystem.OnModLoad"/>
 		/// </summary>
 		public static List<MainMenuStyle> Titles = [];
 
@@ -178,96 +177,5 @@ namespace ArcaneOdyssey.MainMenu
 		}
 
 		public override bool IsLoadingEnabled(Mod mod) => !Main.dedServ;
-	}
-
-	public class MainMenuLoader : ModSystem
-	{
-		public override void OnModLoad()
-		{
-			if (!Main.dedServ)
-			{
-				foreach (var title in Titles)
-				{
-					title.Mod.AddContent(new NonRandomMenu(title));
-				}
-			}
-		}
-	}
-
-	[Autoload(false)]
-	public class NonRandomMenu(MainMenuStyle Style) : ModMenu
-	{
-		private MainMenuStyle SelectedTitle = Style;
-		public override string Name => SelectedTitle.Name;
-		public override string DisplayName => ArcaneOdysseyMod.Instance.CustomLocalization("MenuStyle", SelectedTitle.DisplayName.Value).Value;
-		public override bool IsLoadingEnabled(Mod mod) => !(Main.dedServ || SelectedTitle.Name.IsNullOrWhiteSpace());
-
-		public override bool IsAvailable => !ArcaneOdysseyClientConfig.Instance.RandomMenuStyle && (SelectedTitle.Requirement is null || SelectedTitle.Requirement());
-		public override Asset<Texture2D> Logo => AOUtils.Request(Mod.Name + "/Assets/TitleLogo", ref cachedLogo);
-
-		private void DrawAOBackground(SpriteBatch spriteBatch)
-		{
-			if (!CreditsRollEvent.IsEventOngoing)
-			{
-				Vector2 drawOffset = Vector2.Zero;
-				float xScale = (float)Main.screenWidth / SelectedTitle.BackgroundTexture.Width();
-				float yScale = (float)Main.screenHeight / SelectedTitle.BackgroundTexture.Height();
-				float scale = xScale;
-
-				if (xScale != yScale)
-				{
-					if (yScale > xScale)
-					{
-						scale = yScale;
-						drawOffset.X -= (SelectedTitle.BackgroundTexture.Width() * scale - Main.screenWidth) * 0.5f;
-					}
-					else
-						drawOffset.Y -= (SelectedTitle.BackgroundTexture.Height() * scale - Main.screenHeight) * 0.5f;
-				}
-
-				spriteBatch.Draw(SelectedTitle.BackgroundTexture.Value, drawOffset, null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-			}
-
-			if (SelectedTitle.Colour != Color.Transparent)
-			{
-
-				spriteBatch.End();
-
-				if (Raindrops.Count <= 800)
-				{
-					Raindrops.Add(new(SelectedTitle));
-				}
-
-				spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, null, Main.UIScaleMatrix);
-
-				Raindrops.RemoveAll(e => e.lifevalue >= e.maxlife);
-
-				foreach (Raindrop drop in Raindrops)
-				{
-					drop.Update();
-					drop.Draw();
-				}
-			}
-		}
-
-		public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
-		{
-			DrawAOBackground(spriteBatch);
-			spriteBatch.End();
-
-			logoRotation = 0f;
-			logoScale = .85f;
-			drawColor = Color.White;
-			logoDrawCenter.Y = Logo.Height() / 2f * logoScale;
-			spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, null, Main.UIScaleMatrix);
-			return true;
-		}
-
-		public override void Update(bool isOnTitleScreen)
-		{
-			Main.time = 27000.0;
-			Main.dayTime = true;
-		}
-		public override int Music => SelectedTitle.Track.MusicSlot;
 	}
 }

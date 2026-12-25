@@ -240,11 +240,6 @@ Blocks: {
 				DisplayName: Bronze Slab
 				Tooltip: ""
 			}
-
-			BronzeBrazier: {
-				DisplayName: Bronze Brazier
-				Tooltip: ""
-			}
 		}
 	}
 
@@ -324,7 +319,7 @@ Materials: {
 
 	BronzeBar: {
 		DisplayName: Bronze Bar
-		Tooltip: This material doesn't seem to be native to this land, you will have to travel abroad to obtain it
+		Tooltip: ""
 	}
 
 	SunkenScrap: {
@@ -412,33 +407,6 @@ Debug: {
 		DisplayName: Tester Goggles
 		Tooltip: DEBUG - Allows you to see hidden item data and hitboxes
 	}
-
-	TilePlacer: {
-		TalosBarrierPlacer: {
-			DisplayName: Talos Barrier Placer
-			Tooltip: ""
-		}
-
-		TalosCaughtPlacer: {
-			DisplayName: Talos Caught Placer
-			Tooltip: ""
-		}
-
-		RowboatSpawnerPlacer: {
-			DisplayName: Rowboat Spawner Placer
-			Tooltip: ""
-		}
-
-		SpawnSetterPlacer: {
-			DisplayName: Spawn Setter Placer
-			Tooltip: ""
-		}
-
-		GuardSpawnerPlacer: {
-			DisplayName: Guard Spawner Placer
-			Tooltip: ""
-		}
-	}
 }
 
 EmptyScrolls: {
@@ -475,28 +443,4 @@ BossRelics: {
 Edgelord: {
 	DisplayName: Curse Thief
 	Tooltip: ""
-}
-
-Pickups: {
-	ArgosKey: {
-		DisplayName: General's Key
-		Tooltip: A door opens somewhere inside the fortress...
-	}
-
-	SealedChests: {
-		BronzeSealedChest: {
-			DisplayName: Bronze Sealed Chest
-			Tooltip: ""
-		}
-
-		DarkSealedChest: {
-			DisplayName: Dark Sealed Chest
-			Tooltip: ""
-		}
-
-		NimbusSealedChest: {
-			DisplayName: Nimbus Sealed Chest
-			Tooltip: ""
-		}
-	}
 }

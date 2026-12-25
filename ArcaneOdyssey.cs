@@ -14,7 +14,6 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Scrolls.Passive.Rare;
 using ArcaneOdyssey.MainMenu;
 using ArcaneOdyssey.NPCs.Bosses;
-using ArcaneOdyssey.Subworlds.Base;
 using ArcaneOdysseyMusic;
 using System;
 using System.Collections.Generic;
@@ -103,12 +102,6 @@ namespace ArcaneOdyssey
 					new(MusicTrack.DarkSea, Color.Gray, "Dragon"));
 
 				ArcaneOdysseyMainMenu.Titles.Add(new(MusicTrack.Djin, Color.Gray, "Djin", GlobalData.IsDefeated<LordElius>));
-
-				foreach (var subworld in ModContent.GetContent<AOSubworld>())
-				{
-					if (subworld.RegisterMenuStyle && subworld.MenuStyle.HasValue)
-						ArcaneOdysseyMainMenu.Titles.Add(subworld.MenuStyle.Value);
-				}
 			}
 #if VSDEBUGMODE
 			NoticeQueue.Add("Project has been built in Debug mode (rather than Release), do not release publicly until this has been amended.");
@@ -129,9 +122,6 @@ namespace ArcaneOdyssey
 			if (player.InModBiome<EliusArena>())
 				return "EliusArena";
 
-			if (player.InModBiome<TalosBiome>())
-				return "TalosBiome";
-
 			return "";
 		}
 
@@ -145,16 +135,6 @@ namespace ArcaneOdyssey
 				SubTitle = DisplayNameClean,
 				TitleColor = Color.LightGray,
 				TitleStroke = Color.MediumPurple,
-				Icon = icon.Value,
-			};
-			icon = ModContent.Request<Texture2D>(AOUtils.GetTexture<TalosBiome>() + "_Icon", AssetRequestMode.ImmediateLoad);
-			yield return new
-			{
-				Key = "TalosBiome",
-				Title = "Fort Talos",
-				SubTitle = DisplayNameClean,
-				TitleColor = Color.LightGray,
-				TitleStroke = Color.OrangeRed,
 				Icon = icon.Value,
 			};
 		}

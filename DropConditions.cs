@@ -118,15 +118,6 @@ namespace ArcaneOdyssey
 		public string GetConditionDescription() => Language.GetOrRegister($"Mods.{ArcaneOdysseyMod.InternalName}.DropConditions.KilledABossDescription", () => "Defeated at least one strong foe").Value;
 	}
 
-	public class ArgosKeyDrop : IItemDropRuleCondition
-	{
-		public bool CanDrop(DropAttemptInfo info) => !ArgosSpawningSystem.hasArgosKey;
-
-		public bool CanShowItemDropInUI() => true;
-
-		public string GetConditionDescription() => Language.GetOrRegister($"Mods.{ArcaneOdysseyMod.InternalName}.DropConditions.ArgosKeyDropDescription", () => "Does not already have a key").Value;
-	}
-
 	public class ArgosDownedCondition : IItemDropRuleCondition
 	{
 		public bool CanDrop(DropAttemptInfo info) => DownedBosses.DownedArgos;

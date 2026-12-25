@@ -252,7 +252,7 @@ public abstract partial class BaseImbueUI : UIState
 	#endregion
 
 	protected List<MagicVariant> MagicVariants = [];
-	protected MagicVariant? CurrentVariant;
+	protected MagicVariant CurrentVariant;
 
 	protected bool UsesSprites = false;
 

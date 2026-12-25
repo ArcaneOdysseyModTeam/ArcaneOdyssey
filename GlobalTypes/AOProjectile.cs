@@ -487,16 +487,9 @@ namespace ArcaneOdyssey.GlobalTypes
 			On_Player.DropTombstone += EliusArenaNoTombstones;
 		}
 
-		public override bool? CanUseGrapple(int type, Player player)
-		{
-			if (AOUtils.InAOSubworld)
-				return false;
-			return base.CanUseGrapple(type, player);
-		}
-
 		private static void EliusArenaNoTombstones(On_Player.orig_DropTombstone orig, Player self, long coinsOwned, NetworkText deathText, int hitDirection)
 		{
-			if (self.Hitbox.Intersects(EliusArenaLoader.eliusArena.ToWorldRect()) || AOUtils.InAOSubworld)
+			if (self.Hitbox.Intersects(EliusArenaLoader.eliusArena.ToWorldRect()))
 			{
 				return;
 			}
@@ -506,19 +499,19 @@ namespace ArcaneOdyssey.GlobalTypes
 
 		public override bool? CanCutTiles(Projectile projectile)
 		{
-			if (AOUtils.InAOSubworld)
+			if (projectile.Hitbox.Intersects(EliusArenaLoader.eliusArena.ToWorldRect()))
 			{
 				// maybe add pots exception here later?
 				return false;
 			}
-			return base.CanCutTiles(projectile);
+			return null;
 		}
 
 		private static bool EliusWallCheck(On_Projectile.orig_ShouldWallExplode orig, Projectile self, Vector2 compareSpot, int radius, int minI, int maxI, int minJ, int maxJ)
 		{
 			if (orig(self, compareSpot, radius, minI, maxI, minJ, maxJ) && !EliusArenaLoader.eliusArena.Intersects(Utils.CenteredRectangle(compareSpot.ToTileCoordinates().ToVector2(), new(radius))))
 			{
-				return !AOUtils.InAOSubworld;
+				return true;
 			}
 			return false;
 		}
@@ -527,7 +520,7 @@ namespace ArcaneOdyssey.GlobalTypes
 		{
 			if (orig(self, x, y) && !EliusArenaLoader.eliusArena.Contains(x, y))
 			{
-				return !AOUtils.InAOSubworld;
+				return true;
 			}
 			return false;
 		}

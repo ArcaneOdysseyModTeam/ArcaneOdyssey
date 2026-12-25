@@ -24,12 +24,16 @@ namespace ArcaneOdyssey.Items.Materials
 
 		public override int Value => 30;
 
-		public override void ModifyTooltips(List<TooltipLine> tooltips)
+		public override void AddRecipes()
 		{
-			if (DownedBosses.DownedArgos)
-			{
-				tooltips.Find(e => e.Name.StartsWith("Tooltip") && e.Mod == "Terraria")?.Hide();
-			}
+			RecipeGroup coppergroup = new(() => Language.GetTextValue("LegacyMisc.37") + Lang.GetItemNameValue(ItemID.CopperOre), ItemID.CopperOre, ItemID.TinOre);
+			var cop = RecipeGroup.RegisterGroup("AnyCopperOre", coppergroup);
+			RecipeGroup goldgroup = new(() => Language.GetTextValue("LegacyMisc.37") + Lang.GetItemNameValue(ItemID.GoldOre), ItemID.GoldOre, ItemID.PlatinumOre);
+			var gold = RecipeGroup.RegisterGroup("AnyGoldOre", goldgroup);
+			RecipeGroup evilgroup = new(() => Language.GetTextValue("LegacyMisc.37") + Lang.GetItemNameValue(ItemID.ShadowScale), ItemID.ShadowScale, ItemID.TissueSample);
+			var evil = RecipeGroup.RegisterGroup("AnyShadowScale", evilgroup);
+			CreateRecipe(10).AddRecipeGroup(cop, 4).AddRecipeGroup(gold, 4).
+				AddRecipeGroup(evil).AddTile(TileID.Hellforge).Register();
 		}
 	}
 }

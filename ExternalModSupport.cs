@@ -14,14 +14,12 @@ using ArcaneOdysseyMusic.MusicBoxes;
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.UI;
-using SubworldLibrary;
 using System;
 using System.Collections.Generic;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader.IO;
 using FargosMod = Fargowiltas.Fargowiltas;
 using StructureHelperMod = StructureHelper.StructureHelper;
-using SubworldMod = SubworldLibrary.SubworldLibrary;
 
 namespace ArcaneOdyssey
 {
@@ -229,9 +227,9 @@ namespace ArcaneOdyssey
 		public static Mod MagicStorage => HasMagicStorage ? ModLoader.GetMod("MagicStorage") : null;
 
 		public static StructureHelperMod StructureHelper => StructureHelperMod.Instance;
-		public static SubworldMod SubworldLibrary => (SubworldMod)ModLoader.GetMod("SubworldLibrary");
+		public static Mod SubworldLibrary => ModLoader.GetMod("SubworldLibrary");
 
-		public static bool NotInSubworld => !SubworldSystem.AnyActive();
+		public static bool NotInSubworld => (bool)SubworldLibrary.Call("AnyActive", null);
 
 		private void AddBossChecklist()
 		{
@@ -336,33 +334,10 @@ namespace ArcaneOdyssey
 				});
 			}
 
-			void ArgoStuff()
-			{
-				string internalName = nameof(GeneralArgos);
-				float weight = 3.5f; // before queen bee
-				Func<bool> downed = () => DownedBosses.DownedArgos;
-				int bossType = ModContent.NPCType<GeneralArgos>();
-				LocalizedText spawnInfo = Mod.CoolCustomLocalization($"NPCs.Bosses.{internalName}.SpawnInfo");
-
-				bossChecklist.Call(
-				"LogBoss",
-				Mod,
-				internalName,
-				weight,
-				downed,
-				bossType,
-				new Dictionary<string, object>()
-				{
-					["collectibles"] = new List<int> { },
-					["spawnInfo"] = spawnInfo
-				});
-			}
-
 			EvanderStuff();
 			DuskStuff();
 			LaelusStuff();
 			EliusStuff();
-			ArgoStuff();
 
 			bossChecklist.Call("SubmitEntryCollectibles", Mod, new Dictionary<string, object>()
 			{

@@ -240,9 +240,9 @@ Dash: {
 
 Passive: {
 	AuraSkill: {
-		DisplayName: ImbueID.Sets.AuraPower[ID]
+		DisplayName: Aura
 		Description: Mods.ArcaneOdyssey.Skills.Passive.AuraSkill.Description
-		Popup: ImbueID.Sets.AuraPower[ID]
+		Popup: Aura
 	}
 
 	EnchantmentSkill: {
