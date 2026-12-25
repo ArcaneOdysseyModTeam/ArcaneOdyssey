@@ -229,7 +229,7 @@ namespace ArcaneOdyssey
 		public static StructureHelperMod StructureHelper => StructureHelperMod.Instance;
 		public static Mod SubworldLibrary => ModLoader.GetMod("SubworldLibrary");
 
-		public static bool NotInSubworld => (bool)SubworldLibrary.Call("AnyActive", null);
+		public static bool NotInSubworld => !ModLoader.HasMod("SubworldLibrary") || (bool)SubworldLibrary.Call("AnyActive", null);
 
 		private void AddBossChecklist()
 		{
