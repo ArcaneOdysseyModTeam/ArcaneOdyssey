@@ -1,4 +1,4 @@
-﻿using ArcaneOdyssey.Gores;
+﻿using ArcaneOdyssey.Dusts;
 using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 using ArcaneOdyssey.Projectiles.Base;
 
@@ -39,6 +39,7 @@ namespace ArcaneOdyssey.Projectiles.Berserker
 			{
 				Projectile.ai[0] = 1;
 				Imbue?.SpawningEffects(Projectile.Hitbox, Projectile.velocity);
+				SecondImbue?.SpawningEffects(Projectile.Hitbox, Projectile.velocity);
 				Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 			}
 			if (Imbue is IronLeg)

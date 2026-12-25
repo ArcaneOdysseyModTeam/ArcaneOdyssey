@@ -452,7 +452,7 @@ namespace ArcaneOdyssey.GlobalTypes
 					scale *= Main.inventoryScale;
 				}
 				else if (frame.Width <= 32 || frame.Height <= 32)
-				{ 
+				{
 					scale = 32f / Math.Max(frame.Width, frame.Height) * Main.inventoryScale;
 				}
 
@@ -995,7 +995,7 @@ namespace ArcaneOdyssey.GlobalTypes
 					}
 				}
 			}
-			
+
 			bool addedScrap = false;
 
 			if (item.type == ItemID.WoodenCrateHard)

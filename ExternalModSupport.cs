@@ -11,6 +11,9 @@ using ArcaneOdyssey.NPCs.Bosses;
 using ArcaneOdyssey.NPCs.Minibosses;
 using ArcaneOdyssey.NPCs.Town;
 using ArcaneOdysseyMusic.MusicBoxes;
+using Fargowiltas.Common.Configs;
+using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.UI;
 using SubworldLibrary;
 using System;
 using System.Collections.Generic;
@@ -123,6 +126,27 @@ namespace ArcaneOdyssey
 			//{
 			//	shieldSlot.Call(ModContent.ItemType<ReflexScroll>());
 			//}
+		}
+
+		public static void AddToDebuffDisplayBlacklist(int buffID)
+		{
+			Fargos.Call("AddToDebuffDisplayBlacklist", buffID);
+		}
+
+		[JITWhenModsEnabled("Fargowiltas")]
+		public static ref bool[] FargosIgnoredDebuffs => ref FargoBuffSets.BuffDisplayBlacklist;
+
+		[JITWhenModsEnabled("Fargowiltas")]
+		public static bool FargosBuffDisplayActive(Player player)
+		{
+			try
+			{
+				return FargoClientConfig.Instance.DebuffDisplayPosition == DebuffDisplayPosition.Top && FargoBuffOverlay.ShouldDraw(player);
+			}
+			catch
+			{
+				return false;
+			}
 		}
 
 		public static bool CanDoubleTapDash()

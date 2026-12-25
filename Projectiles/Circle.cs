@@ -106,7 +106,7 @@ namespace ArcaneOdyssey.Projectiles
 			{
 				dir = Projectile.rotation.ToRotationVector2();
 			}
-			
+
 			if (Projectile.ai[0] == 0)
 			{
 				NetUpdate();

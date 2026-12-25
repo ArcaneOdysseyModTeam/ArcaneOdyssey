@@ -11,6 +11,7 @@ namespace ArcaneOdyssey.Items.Pickups.SealedChests
 			base.SetStaticDefaults();
 			ItemID.Sets.IsAPickup[Type] = true;
 			ItemID.Sets.ItemsThatShouldNotBeInInventory[Type] = true;
+			Item.ResearchUnlockCount = 0;
 		}
 
 		public override void SetDefaults()

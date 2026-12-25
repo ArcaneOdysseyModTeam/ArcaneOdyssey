@@ -1,9 +1,7 @@
-﻿using ArcaneOdyssey.Imbues.Base;
-using ArcaneOdyssey.Imbues.Magic.Normal;
-using ArcaneOdyssey.Projectiles.Relics;
+﻿using ArcaneOdyssey.Imbues.Magic.Normal;
+using ArcaneOdyssey.Skills.Attacks.Generic;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.Audio;
-using Terraria.DataStructures;
 
 
 namespace ArcaneOdyssey.Imbues.Relics
@@ -26,25 +24,6 @@ namespace ArcaneOdyssey.Imbues.Relics
 		{
 			base.SetStaticDefaults();
 			Item.staff[Type] = true;
-		}
-	}
-
-	public class SpiritBeamSkill : AttackSkill
-	{
-		public override int Damage => 30;
-
-		public override int Shoot => ModContent.ProjectileType<Nichtetheis>();
-
-		public override int Scroll => 0;
-
-		public override float Speed => 7f;
-
-		public override int UseStyleID => ItemUseStyleID.Shoot;
-
-		public override bool Attack(Player player, Imbuable imbue, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int damage, float knockback)
-		{
-			ActivateAbility(player, imbue);
-			return true;
 		}
 	}
 }

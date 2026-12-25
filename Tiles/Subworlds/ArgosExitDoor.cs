@@ -1,4 +1,5 @@
-﻿using Terraria.ObjectData;
+﻿using ArcaneOdyssey.Items.Pickups;
+using Terraria.ObjectData;
 
 namespace ArcaneOdyssey.Tiles.Subworlds
 {
@@ -26,6 +27,8 @@ namespace ArcaneOdyssey.Tiles.Subworlds
 			TileObjectData.addTile(Type);
 
 			AddMapEntry(Color.DarkGray);
+
+			this.GetLocalization("HoverText", () => "The general has the key");
 		}
 
 		public override bool CanExplode(int i, int j) => false;
@@ -55,6 +58,15 @@ namespace ArcaneOdyssey.Tiles.Subworlds
 					}
 				}
 			}
+		}
+
+		public override void MouseOverFar(int i, int j)
+		{
+			Player player = Main.LocalPlayer;
+			player.noThrow = 2;
+			player.cursorItemIconText = this.GetLocalizedValue("HoverText");
+			player.cursorItemIconID = ItemID.GoldenKey;
+			player.cursorItemIconEnabled = true;
 		}
 	}
 }

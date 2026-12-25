@@ -55,7 +55,7 @@ namespace ArcaneOdyssey.Projectiles.Relics
 			{
 				Projectile.velocity = Vector2.Zero;
 				if (AOUtils.ServerOrSingleplayer)
-				AOUtils.ShootProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new(Main.rand.NextFloat(-10f, 10f), Main.rand.NextFloat(2f)), ModContent.ProjectileType<SpiritRaindrop>(), Projectile.damage / 10, 0f, Projectile.owner, Imbue, SecondImbue, true);
+					AOUtils.ShootProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new(Main.rand.NextFloat(-10f, 10f), Main.rand.NextFloat(2f)), ModContent.ProjectileType<SpiritRaindrop>(), Projectile.damage / 10, 0f, Projectile.owner, Imbue, SecondImbue, true);
 			}
 
 

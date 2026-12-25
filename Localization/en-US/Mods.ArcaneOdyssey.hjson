@@ -437,7 +437,11 @@ Subworlds: {
 	}
 }
 
-Tiles.TalosCaughtTile.Death: "{0} was caught by the guards."
+Tiles: {
+	TalosCaughtTile.Death: "{0} was caught by the guards."
+	ArgosEnterDoor.HoverText: A guard has the key
+	ArgosExitDoor.HoverText: The general has the key
+}
 
 AOSubworld: {
 	EnterMessage: Traveling to {0}...

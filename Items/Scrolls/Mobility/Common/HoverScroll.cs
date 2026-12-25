@@ -1,6 +1,6 @@
-﻿using ArcaneOdyssey.Imbues.Base;
-using ArcaneOdyssey.Items.Base;
+﻿using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Mobility.Common;
 using Terraria.GameContent;
 
 namespace ArcaneOdyssey.Items.Scrolls.Mobility.Common
@@ -10,26 +10,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Mobility.Common
 		public override bool CanHaveMagic => true;
 
 		public override ModSkill Skill => ModContent.GetInstance<HoverSkill>();
-	}
-
-	public class HoverSkill : ModSkill
-	{
-		public override SkillType SkillSlot => SkillType.Mobility;
-
-		public override void Activate(Player player, Imbuable Imbue)
-		{
-			player.carpet = true;
-			player.GetModPlayer<HoverPlayer>().hasHoverEquipped = true;
-			if (player.carpetTime > 0 && player.controlJump)
-			{
-				player.moveSpeed += Imbue.ScrollSpeed.MultiToPercent();
-				Imbuable.RequestMobilityCircle(Imbue.Item, player, Projectiles.MobilityCircleMode.Hover, false);
-			}
-			else
-				player.carpetTime = (player.carpetTime * Imbue.ScrollDamage).Round();
-		}
-
-		public override int Scroll => ModContent.ItemType<HoverScroll>();
 	}
 
 	public class HoverPlayer : ModPlayer

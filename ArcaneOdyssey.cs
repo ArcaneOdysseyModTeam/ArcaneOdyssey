@@ -11,7 +11,7 @@ using ArcaneOdyssey.Buffs;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Base;
-using ArcaneOdyssey.Items.Scrolls.Attacks.Rare;
+using ArcaneOdyssey.Items.Scrolls.Passive.Rare;
 using ArcaneOdyssey.MainMenu;
 using ArcaneOdyssey.NPCs.Bosses;
 using ArcaneOdyssey.Subworlds.Base;
@@ -106,7 +106,7 @@ namespace ArcaneOdyssey
 
 				foreach (var subworld in ModContent.GetContent<AOSubworld>())
 				{
-					if (subworld.MenuStyle.HasValue)
+					if (subworld.RegisterMenuStyle && subworld.MenuStyle.HasValue)
 						ArcaneOdysseyMainMenu.Titles.Add(subworld.MenuStyle.Value);
 				}
 			}
@@ -258,16 +258,6 @@ namespace ArcaneOdyssey
 				if (Main.dedServ)
 				{
 					ChatHelper.BroadcastChatMessage(ModContent.GetInstance<EnchantmentSpell>().GetLocalization("Message").ToNetworkText(Main.player[whoAmI].name), Color.AliceBlue);
-					var packet = GetPacket();
-					packet.Write(command);
-					packet.Send();
-				}
-				else
-				{
-					foreach (var player in Main.ActivePlayers)
-					{
-						player.AddBuff(ModContent.BuffType<Enchanted>(), 60 * 60 * 5); // 5 mins
-					}
 				}
 			}
 			else if (command == PacketID.EliusSpare)
@@ -486,8 +476,9 @@ namespace ArcaneOdyssey
 
 	public abstract class AONetSystem : ModSystem
 	{
-		public override void Load()
+		protected sealed override void Register()
 		{
+			base.Register();
 			ArcaneOdysseyMod.HandleExtraPacket += HandlePacket;
 			Packet = ArcaneOdysseyMod.PacketID.ExtraHandle++;
 		}

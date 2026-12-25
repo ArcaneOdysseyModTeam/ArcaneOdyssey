@@ -11,6 +11,8 @@ using ArcaneOdyssey.MagicVariants.Base;
 using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Common;
+using ArcaneOdyssey.Skills.Passive.Common;
 using ArcaneOdyssey.UI;
 using Microsoft.Xna.Framework.Input;
 using System;
@@ -533,7 +535,7 @@ namespace ArcaneOdyssey.Imbues.Base
 		{
 			for (int i = 0; i < Skills.Length; i++)
 			{
-				if (Skills[i] == null && string.IsNullOrWhiteSpace(cachedSpells[i]))
+				if (Skills[i] == null && cachedSpells[i].IsNullOrWhiteSpace())
 				{
 					SetSkill((byte)i, DefaultSkills[i], false);
 				}

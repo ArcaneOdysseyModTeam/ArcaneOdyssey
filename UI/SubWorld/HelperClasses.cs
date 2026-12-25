@@ -6,7 +6,7 @@ using Terraria.UI;
 namespace ArcaneOdyssey.UI.SubWorld;
 
 public partial class SubWorldUI : UIState
-{ 
+{
 	protected class SubworldPicker : UIPanel
 	{
 
@@ -18,8 +18,8 @@ public partial class SubWorldUI : UIState
 				return;
 			}
 
-			main.AtEaseWithTheHarmonyIAm(Subworld, Subworld.DisplayName, Subworld.MenuStyle?.BackgroundTexture ?? ModContent.Request<Texture2D>($"{Subworld.Biome.BackgroundPath}", AssetRequestMode.ImmediateLoad), Subworld.Description.Value);
-	}
+			main.AtEaseWithTheHarmonyIAm(Subworld, Subworld.DisplayName, Subworld.MenuStyle?.BackgroundTexture ?? (ModContent.HasAsset(Subworld.Biome.BackgroundPath) ? ModContent.Request<Texture2D>(Subworld.Biome.BackgroundPath, AssetRequestMode.ImmediateLoad) : Asset<Texture2D>.Empty), Subworld.Description.Value);
+		}
 
 		public SubWorldUI main { get; protected set; }
 

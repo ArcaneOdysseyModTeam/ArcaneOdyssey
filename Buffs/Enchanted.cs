@@ -9,6 +9,7 @@ namespace ArcaneOdyssey.Buffs
 			base.SetStaticDefaults();
 			Main.pvpBuff[Type] = true;
 			Main.buffNoSave[Type] = true;
+			Main.buffNoTimeDisplay[Type] = true;
 			Main.persistentBuff[Type] = true;
 		}
 

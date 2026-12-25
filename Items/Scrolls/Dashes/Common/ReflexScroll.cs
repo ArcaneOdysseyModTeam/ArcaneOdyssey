@@ -2,6 +2,7 @@
 using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Common;
 using Terraria.Audio;
 
 namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
@@ -14,16 +15,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 		public override bool CanHaveMagic => true;
 
 		public override ModSkill Skill => ModContent.GetInstance<ReflexSkill>();
-	}
-
-	public class ReflexSkill : DashSkill
-	{
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Reflex(imbue.Item));
-		}
-
-		public override int Scroll => ModContent.ItemType<ReflexScroll>();
 	}
 
 	public class Reflex(Entity source) : ModDash(source)

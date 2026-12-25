@@ -205,7 +205,7 @@ namespace ArcaneOdyssey.Projectiles.Weapons
 					{
 						Vector2 drawPos = Projectile.oldPos[k] + (Projectile.Size / 2f) + new Vector2(0f, Projectile.gfxOffY);
 						var colour2 = Projectile.GetAlpha(colour) * ((Projectile.oldPos.Length - k) / (float)Projectile.oldPos.Length);
-						Main.EntitySpriteDraw(Afterimages, drawPos + (Projectile.velocity.SafeNormalize() * (Projectile.width / 3f)) - Main.screenPosition, Afterimages.Frame(1, Main.projFrames[AfterimagesType]), colour2 * .5f, Projectile.rotation - (MathHelper.PiOver4 * Projectile.direction), new Vector2(Afterimages.Width, Afterimages.Height / Main.projFrames[AfterimagesType]) / 2f, (Projectile.scale + (10-k) * (Projectile.scale * .05f)) * .5f, mode);
+						Main.EntitySpriteDraw(Afterimages, drawPos + (Projectile.velocity.SafeNormalize() * (Projectile.width / 3f)) - Main.screenPosition, Afterimages.Frame(1, Main.projFrames[AfterimagesType]), colour2 * .5f, Projectile.rotation - (MathHelper.PiOver4 * Projectile.direction), new Vector2(Afterimages.Width, Afterimages.Height / Main.projFrames[AfterimagesType]) / 2f, (Projectile.scale + (10 - k) * (Projectile.scale * .05f)) * .5f, mode);
 					}
 				}
 			}

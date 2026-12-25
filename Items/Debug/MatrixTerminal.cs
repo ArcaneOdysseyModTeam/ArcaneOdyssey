@@ -1,6 +1,6 @@
-﻿using System;
+﻿using ArcaneOdyssey.Imbues.Magic.Mythical;
 using ArcaneOdyssey.Items.Base;
-using ArcaneOdyssey.Imbues.Magic.Mythical;
+using System;
 
 namespace ArcaneOdyssey.Items.Debug
 {

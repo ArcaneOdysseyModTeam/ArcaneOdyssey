@@ -9,7 +9,7 @@ namespace ArcaneOdyssey.Projectiles.Enemies.Argos
 	public class ArgosShockwave : BlockableProjectile
 	{
 		public override string Texture => AOUtils.GetTexture<DevastateShockwave>();
-		
+
 		public override void SetStaticDefaults()
 		{
 			Main.projFrames[Type] = 12;

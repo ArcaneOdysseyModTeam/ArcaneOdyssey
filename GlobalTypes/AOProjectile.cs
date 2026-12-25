@@ -314,7 +314,7 @@ namespace ArcaneOdyssey.GlobalTypes
 						OriginWeaponType = proj.ArcaneOdyssey().OriginWeaponType;
 					}
 				}
-				else if (source is EntitySource_OnHit { Entity : Projectile proj2})
+				else if (source is EntitySource_OnHit { Entity: Projectile proj2 })
 				{
 					if (proj2.ArcaneOdyssey() is not null)
 					{

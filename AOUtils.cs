@@ -1,4 +1,5 @@
-﻿using ArcaneOdyssey.AOPlayers;
+﻿using ArcaneOdyssey;
+using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Biomes.Base;
 using ArcaneOdyssey.Buffs.Base;
 using ArcaneOdyssey.Buffs.MagicMarks;
@@ -14,7 +15,6 @@ using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Rarities;
 using ArcaneOdyssey.Subworlds.Base;
-using ArcaneOdyssey.UI.SubWorld;
 using SubworldLibrary;
 using System;
 using System.Collections.Generic;
@@ -433,6 +433,8 @@ namespace ArcaneOdyssey
 			return val;
 		}
 
+		public static Color ToColour(this Vector3 vec) => new(vec.X, vec.Y, vec.Z);
+
 		public static Rectangle ReadRectangle(this BinaryReader reader) => new(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
 
 		/// <inheritdoc cref="BinaryWriter.Write(float)"/>
@@ -452,22 +454,11 @@ namespace ArcaneOdyssey
 			}
 		}
 
-		public static int Normalize(this int i)
-		{
-			if (i > 0)
-				return 1;
-			if (i < 0)
-				return -1;
-			return 0;
-		}
-		public static float Normalize(this float i)
-		{
-			if (i > 0)
-				return 1;
-			if (i < 0)
-				return -1;
-			return 0;
-		}
+		/// <inheritdoc cref="Math.Sign(float)"/>
+		public static int Sign(this float i) => Math.Sign(i);
+
+		/// <inheritdoc cref="Math.Sign(int)"/>
+		public static int Sign(this int i) => Math.Sign(i);
 
 		public static byte GodSoulType<T>() where T : GodSoul => ModContent.GetInstance<T>().Type;
 
@@ -490,15 +481,11 @@ namespace ArcaneOdyssey
 
 		public static Rectangle Inflated(this Rectangle rect, Vector2 increase) => Utils.CenteredRectangle(rect.Center(), rect.Size() + increase);
 
-		public static SynergyEffects CopySynergiesFromImbue<T>() where T : Imbuable
-		{
-			return ModContent.GetInstance<T>().Effects;
-		}
+		public static Rectangle Inflated(this Rectangle rect, float increase) => Utils.CenteredRectangle(rect.Center(), rect.Size().Add(increase));
 
-		public static Combo[] CopyCombosFromImbue<T>() where T : Imbuable
-		{
-			return ModContent.GetInstance<T>().CombinedDebuffs;
-		}
+		public static SynergyEffects CopySynergiesFromImbue<T>() where T : Imbuable => ModContent.GetInstance<T>().Effects;
+
+		public static Combo[] CopyCombosFromImbue<T>() where T : Imbuable => ModContent.GetInstance<T>().CombinedDebuffs;
 
 		public static int[] ToIntArray(this Rectangle rect) => [rect.X, rect.Y, rect.Width, rect.Height];
 
@@ -575,20 +562,11 @@ namespace ArcaneOdyssey
 			return false;
 		}
 
-		public static SynergyEffects CopyDamageSynergiesFromImbue<T>() where T : Imbuable
-		{
-			return ModContent.GetInstance<T>().Effects with { clearBuffs = [] };
-		}
+		public static SynergyEffects CopyDamageSynergiesFromImbue<T>() where T : Imbuable => ModContent.GetInstance<T>().Effects with { clearBuffs = [] };
 
-		public static float RelativeScale(this Rectangle rect, int scale = 64, float min = .5f, float max = 2.5f)
-		{
-			return MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale, min, max);
-		}
+		public static float RelativeScale(this Rectangle rect, int scale = 64, float min = .5f, float max = 2.5f) => MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale, min, max);
 
-		public static float RelativeBurstScale(this Rectangle rect, int scale = 200)
-		{
-			return MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale * 1.5f, MinDustScale, 10f);
-		}
+		public static float RelativeBurstScale(this Rectangle rect, int scale = 200) => MathHelper.Clamp((rect.Width + rect.Height) / 2f / scale * 1.5f, MinDustScale, 10f);
 
 		public static Imbuable Imbue(this Player player) => player?.ArcaneOdyssey()?.Imbue;
 		public static Imbuable Imbue(this Projectile projectile) => projectile?.ArcaneOdyssey()?.Imbue;
@@ -1588,6 +1566,7 @@ namespace ArcaneOdyssey
 		/// <returns></returns>
 		public static LocalizedText CustomLocalization(this Mod mod, string key, params object[] formatting)
 		{
+			mod ??= ArcaneOdysseyMod.Instance;
 			if (!key.StartsWith("Mods."))
 			{
 				key = mod.GetLocalizationKey(key);

@@ -2,7 +2,7 @@
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Skills.Base;
-using System;
+using ArcaneOdyssey.Skills.Dashes.Rare;
 using Terraria.Audio;
 
 
@@ -15,16 +15,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Rare
 		public override ModSkill Skill => ModContent.GetInstance<WalkSkill>();
 
 		public const int Cooldown = 60 * 5;
-	}
-
-	public class WalkSkill : DashSkill
-	{
-		public override int Scroll => ModContent.ItemType<WalkRite>();
-
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Walk1(imbue), 3 * Math.Sign(player.velocity.X));
-		}
 	}
 
 	public class Walk1(Imbuable imbue) : ModDash(imbue.Item)

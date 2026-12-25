@@ -89,7 +89,7 @@ namespace ArcaneOdyssey.NPCs.Enemy
 			if (NPC.HasValidTarget)
 			{
 				var player = Main.player[NPC.target];
-				var targetX = (player.Center.X - NPC.Center.X).Normalize() * 1.5f;
+				var targetX = (player.Center.X - NPC.Center.X).Sign() * 1.5f;
 				if (MathF.Abs(player.Center.X - NPC.Center.X) < 16 && player.Bottom.Y + 16 < NPC.Bottom.Y && NPC.velocity.Y == 0)
 				{
 					NPC.velocity.Y -= 6;

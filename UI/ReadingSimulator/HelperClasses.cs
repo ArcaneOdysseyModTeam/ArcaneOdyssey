@@ -62,7 +62,7 @@ public partial class ReadingSimulatorUI : UIState
 		}
 	}
 
-	public class ImageButtonButWithAFewExtraThingsForVerySpecificPurposesInTheGuideBookThatShouldNotBeUsedForAnythingElseJeezThisIsALongNameWonderHowMuchCanIPadTheLengthOfThisClass: UIPanel
+	public class ImageButtonButWithAFewExtraThingsForVerySpecificPurposesInTheGuideBookThatShouldNotBeUsedForAnythingElseJeezThisIsALongNameWonderHowMuchCanIPadTheLengthOfThisClass : UIPanel
 	{
 		public readonly ReadingSimulatorUI main;
 		/// <summary>

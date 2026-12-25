@@ -43,7 +43,7 @@ namespace ArcaneOdyssey.Items.Consumable
 				ModUISystem instance = ModContent.GetInstance<ModUISystem>();
 
 				// Spoky (2026 May 23): I have no idea why this gives error, but I'll just put this failsafe just in case it catches an error
-				if (instance is null) 
+				if (instance is null)
 					return false;
 
 				if (instance.CanShowMutations())

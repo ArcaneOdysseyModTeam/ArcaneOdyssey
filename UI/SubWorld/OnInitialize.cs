@@ -51,7 +51,7 @@ public partial class SubWorldUI : UIState
 	/// <summary>
 	/// The text of <see cref="EnterButton"/>
 	/// </summary>
-	protected UIText EnterText = new("Enter", large: true) { IgnoresMouseInteraction = true, IsWrapped = true }; 
+	protected UIText EnterText = new("Enter", large: true) { IgnoresMouseInteraction = true, IsWrapped = true };
 	#endregion
 
 	public override void OnInitialize()

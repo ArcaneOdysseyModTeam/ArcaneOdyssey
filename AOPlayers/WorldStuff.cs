@@ -58,7 +58,7 @@ namespace ArcaneOdyssey.AOPlayers
 		public const byte MaxSealedChests = byte.MaxValue;
 
 		public void AddBronzeSealed(int amount)
-		{ 
+		{
 			var newval = BronzeSealed + amount;
 			if (newval >= MaxSealedChests)
 			{

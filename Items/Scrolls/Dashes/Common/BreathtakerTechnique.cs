@@ -4,6 +4,7 @@ using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles.Berserker;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Common;
 using Terraria.Audio;
 
 namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
@@ -16,17 +17,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 
 		public const int Cooldown = 60 * 10;
 		public override bool MetConditions() => NPC.downedBoss2;
-	}
-
-	public class BreathtakerSkill : DashSkill
-	{
-		public override int Scroll => ModContent.ItemType<BreathtakerTechnique>();
-		public override int Damage => 20;
-
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Breathtaker(imbue));
-		}
 	}
 
 	public class Breathtaker(Imbuable scroll) : ModDash(scroll.Item)

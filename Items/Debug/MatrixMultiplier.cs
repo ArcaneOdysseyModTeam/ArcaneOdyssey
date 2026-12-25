@@ -5,7 +5,7 @@ namespace ArcaneOdyssey.Items.Debug
 	public class MatrixMultiplier : BaseItem
 	{
 		public override ItemRarities Rarity => ItemRarities.Special;
-		
+
 
 		public override void SetDefaults()
 		{
@@ -21,19 +21,20 @@ namespace ArcaneOdyssey.Items.Debug
 		}
 		public override bool CanUseItem(Player player)
 		{
-			if(player.altFunctionUse == 2)
+			if (player.altFunctionUse == 2)
 			{
 				MatrixTerminal.statMult /= 10;
-				if(MatrixTerminal.statMult < 0.01f)
+				if (MatrixTerminal.statMult < 0.01f)
 				{
 					MatrixTerminal.statMult = 0.01f;
 				}
 				MatrixTerminal.RoundMatrixStats();
 				Main.NewText("Stat mult set to: " + MatrixTerminal.statMult);
-			} else
+			}
+			else
 			{
 				MatrixTerminal.statMult *= 10;
-				if(MatrixTerminal.statMult > 10f)
+				if (MatrixTerminal.statMult > 10f)
 				{
 					MatrixTerminal.statMult = 10;
 				}

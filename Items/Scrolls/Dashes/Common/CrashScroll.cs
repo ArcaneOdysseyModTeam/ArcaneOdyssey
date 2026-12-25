@@ -1,8 +1,9 @@
 ﻿using ArcaneOdyssey.AOPlayers;
-using ArcaneOdyssey.Gores;
+using ArcaneOdyssey.Dusts;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Common;
 using ReLogic.Utilities;
 using Terraria.Audio;
 
@@ -18,18 +19,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 		public const int Cooldown = 60 * 5;
 	}
 
-	public class CrashSkill : DashSkill
-	{
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Crash(imbue));
-		}
-
-		public override int Damage => 50;
-
-		public override int Scroll => ModContent.ItemType<CrashScroll>();
-	}
-
 	public class Crash(Imbuable scroll) : ModDash(scroll.Item)
 	{
 		public override DamageClass DamageType => DamageClass.MeleeNoSpeed;
@@ -39,8 +28,8 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 
 		public override bool OnHit(Player player, NPC target)
 		{
-			var gore = Gore.NewGorePerfect(player.GetSource_Misc("OmniDash"), target.Center, Vector2.Zero, ModContent.GoreType<Impact>());
-			gore.Centre(target.Center);
+			var pos = Vector2.Lerp(player.Hitbox.ClosestPointInRect(target.Center), target.Hitbox.ClosestPointInRect(player.Center), .5f);
+			Dust.NewDustPerfect(pos, ModContent.DustType<Impact>(), newColor: SecondImbue?.Colour ?? Imbue?.Colour ?? default);
 			return true;
 		}
 
@@ -58,9 +47,8 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 
 		public override void NaturalEnd(Player player)
 		{
-			var gore = Gore.NewGorePerfect(player.GetSource_Misc("OmniDash"), player.velocity + player.MountedCenter, Vector2.Zero, ModContent.GoreType<Impact>());
-			gore.Centre(player.MountedCenter + player.velocity);
-			player.ArcaneOdyssey()?.StartDash(new Smash(Source) { Imbue = Imbue, SecondImbue = SecondImbue }, 2);
+			Dust.NewDustPerfect(player.Bottom + player.velocity, ModContent.DustType<Impact>(), newColor: SecondImbue?.Colour ?? Imbue?.Colour ?? default);
+			player.ArcaneOdyssey()?.StartDash(new Smash(Source), 2, Imbue);
 		}
 
 		public override int DisplayedCooldownID => ModContent.BuffType<CrashCooldown>();
@@ -82,15 +70,14 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Common
 		public override bool ExtraCheck(Player player) => !player.wet;
 		public override bool OnHit(Player player, NPC target)
 		{
-			var gore = Gore.NewGorePerfect(player.GetSource_Misc("OmniDash"), player.velocity + player.Center, Vector2.Zero, ModContent.GoreType<Impact>(), player.Imbue().ImbueSize);
-			gore.Centre(target.Center);
+			var pos = Vector2.Lerp(player.Hitbox.ClosestPointInRect(target.Center), target.Hitbox.ClosestPointInRect(player.Center), .5f);
+			Dust.NewDustPerfect(pos, ModContent.DustType<Impact>(), newColor: SecondImbue?.Colour ?? Imbue?.Colour ?? default);
 			return false;
 		}
 
 		public override void OnEnd(Player player)
 		{
-			var gore = Gore.NewGorePerfect(player.GetSource_Misc("OmniDash"), player.velocity + player.MountedCenter, Vector2.Zero, ModContent.GoreType<Impact>(), player.Imbue().ImbueSize);
-			gore.Centre(player.Bottom);
+			Dust.NewDustPerfect(player.Bottom, ModContent.DustType<Impact>(), newColor: SecondImbue?.Colour ?? Imbue?.Colour ?? default);
 
 			AOUtils.SimulateAOE(Player.defaultHeight * 3, Damage, player.Bottom, Knockback, player, DamageType);
 			player.ArcaneOdyssey().timeTillNextMove += 15;

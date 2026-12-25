@@ -3,6 +3,7 @@ using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles.Berserker;
 using ArcaneOdyssey.Skills.Base;
+using ArcaneOdyssey.Skills.Dashes.Rare;
 
 namespace ArcaneOdyssey.Items.Scrolls.Dashes.Rare
 {
@@ -13,18 +14,6 @@ namespace ArcaneOdyssey.Items.Scrolls.Dashes.Rare
 		public override bool CanHaveFS => true;
 
 		public override ModSkill Skill => ModContent.GetInstance<SelinoSkill>();
-	}
-
-	public class SelinoSkill : DashSkill
-	{
-		public override int Damage => 50;
-		public override int Scroll => ModContent.ItemType<SelinoTechnique>();
-		public override float Knockback => 8f;
-
-		public override void Activate(Player player, Imbuable imbue)
-		{
-			player.ArcaneOdyssey()?.SetDash(new Selino1(imbue));
-		}
 	}
 
 	public class Selino1(Imbuable scroll) : ModDash(scroll.Item)
