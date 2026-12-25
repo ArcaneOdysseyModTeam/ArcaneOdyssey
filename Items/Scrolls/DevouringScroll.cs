@@ -5,6 +5,7 @@ using ArcaneOdyssey.Skills.Base;
 
 namespace ArcaneOdyssey.Items.Scrolls
 {
+	[LegacyName("VariantSwapper")]
 	public class DevouringScroll : Scroll
 	{
 		public override void SetStaticDefaults()
