@@ -6,7 +6,7 @@ namespace ArcaneOdyssey.MagicVariants.Normal.Water
 {
 	public class DesertVariant : MagicVariant<WaterMagic>
 	{
-		public override Color Colour => Color.Brown;
+		public override Color Colour => Color.SandyBrown;
 
 		public override bool SpawningEffects(Rectangle area, Vector2 direction)
 		{

@@ -45,7 +45,7 @@ public partial class ImbueChangeUI : BaseImbueUI
 		if (ProductSpotLight.CurrentType is not MagicTypes.None)
 		{
 			Player player = Main.LocalPlayer;
-			int acrIndex = player.FindItem(ModContent.ItemType<Acrimony>()), imbuIndex = player.FindItem(TheGuyThatFellOff.Type);
+			int acrIndex = player.FindItem(ModContent.ItemType<Acrimony>()), imbuIndex = player.BetterFindItem(TheGuyThatFellOff.Type);
 
 			//Main.NewText($"Player still has imbueable {player.HasItem(TheGuyThatFellOff.Type)} [i:{TheGuyThatFellOff.Type}], \n" +
 			//	$"Index: {imbuIndex}, Acrindex: {acrIndex}");
@@ -54,22 +54,16 @@ public partial class ImbueChangeUI : BaseImbueUI
 			{
 				var og = player.inventory[imbuIndex].ModItem as Imbuable;
 				player.inventory[imbuIndex].SetDefaults(Imbuable.GenerateDynamicImbuable(MagicTypesToImbueID(ProductSpotLight.CurrentType).Value, ProductSpotLight.CurrentVariant).Type);
-				if (player.inventory[imbuIndex].ModItem is MagicType thierry && ProductSpotLight.CurrentVariant is not null) thierry.SetMagicVariant(ProductSpotLight.CurrentVariant);
+
+				if (player.inventory[imbuIndex].ModItem is MagicType thierry && ProductSpotLight.CurrentVariant is not null) 
+					thierry.SetMagicVariant(ProductSpotLight.CurrentVariant);
 
 				player.inventory[acrIndex].TurnToAir();
 
 
 				var newItem = player.inventory[imbuIndex];
 
-				if (newItem.ModItem is MagicType magic && og is MagicType)
-				{
-					magic.Skills = og.Skills;
-					magic.selectedIndex = og.selectedIndex;
-				}
-				else
-				{
-					og.RemoveAllSkills();
-				}
+				og.RemoveAllSkills();
 
 				SoundEngine.PlaySound(SoundID.Unlock);
 				YoungMan_KillYourself();

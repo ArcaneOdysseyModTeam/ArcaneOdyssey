@@ -257,6 +257,17 @@ namespace ArcaneOdyssey
 
 		public static string LocalizationCategoryOf<T>() where T : class, ILocalizedModType => ModContent.GetInstance<T>().LocalizationCategory;
 
+		public static int BetterFindItem(this Player player, int NOTnetid)
+		{
+			for (int i = 0; i < player.inventory.Length; i++)
+			{
+				if (NOTnetid == player.inventory[i].type && player.inventory[i].stack > 0)
+					return i;
+			}
+
+			return -1;
+		}
+
 		/// <summary>
 		/// 
 		/// </summary>
