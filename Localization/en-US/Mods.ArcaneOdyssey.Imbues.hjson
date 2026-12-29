@@ -79,6 +79,14 @@ SteamImbue: {
 	SpellPrefix: Steam
 }
 
+WarriorSigil: {
+	DisplayName: Warrior's Sigil
+	Tooltip: ""
+	AttackPrefix: ""
+	SpellPrefix: ""
+	Ability: Empowers weapons with unique effects, but is incompatibile with other imbues
+}
+
 Enemies: {
 	DuskStaff: {
 		AttackPrefix: Spirit

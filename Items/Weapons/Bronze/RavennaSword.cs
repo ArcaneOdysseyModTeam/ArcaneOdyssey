@@ -27,6 +27,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.DamageType = DamageClass.Melee;
 			Item.useStyle = ItemUseStyleID.Thrust;
 		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
+		}
 
 		public override void AddRecipes()
 		{

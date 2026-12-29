@@ -18,6 +18,8 @@ namespace ArcaneOdyssey.Skills.Base
 		public virtual bool PreActivate(Player player, Imbuable imbue) => true;
 		public abstract void Activate(Player player, Imbuable imbue);
 
+		public virtual bool CanBeAppliedTo(ISkillCompatible imbue) => true;
+
 		protected sealed override void Register()
 		{
 			Type = ++count;

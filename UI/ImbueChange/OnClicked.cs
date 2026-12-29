@@ -55,7 +55,7 @@ public partial class ImbueChangeUI : BaseImbueUI
 				var og = player.inventory[imbuIndex].ModItem as Imbuable;
 				player.inventory[imbuIndex].SetDefaults(Imbuable.GenerateDynamicImbuable(MagicTypesToImbueID(ProductSpotLight.CurrentType).Value, ProductSpotLight.CurrentVariant).Type);
 
-				if (player.inventory[imbuIndex].ModItem is MagicType thierry && ProductSpotLight.CurrentVariant is not null) 
+				if (player.inventory[imbuIndex].ModItem is MagicType thierry && ProductSpotLight.CurrentVariant is not null)
 					thierry.SetMagicVariant(ProductSpotLight.CurrentVariant);
 
 				player.inventory[acrIndex].TurnToAir();
@@ -63,7 +63,25 @@ public partial class ImbueChangeUI : BaseImbueUI
 
 				var newItem = player.inventory[imbuIndex];
 
-				og.RemoveAllSkills();
+				if (newItem.ModItem is MagicType magic && og is MagicType)
+				{
+					for (byte i = 0; i < magic.Skills.Length; i++)
+					{
+						if (og.Skills[i].CanBeAppliedTo(magic))
+						{
+							magic.SetSkill(i, og.Skills[i], false);
+						}
+						else
+						{
+							og.RemoveSkill(i);
+						}
+					}
+					magic.selectedIndex = og.selectedIndex;
+				}
+				else
+				{
+					og.RemoveAllSkills();
+				}
 
 				SoundEngine.PlaySound(SoundID.Unlock);
 				YoungMan_KillYourself();

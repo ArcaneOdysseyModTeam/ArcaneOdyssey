@@ -29,7 +29,7 @@ namespace ArcaneOdyssey.Imbues.Base
 	/// Imbue values are applied as multipliers to imbued projectiles,
 	/// <para>Scroll values are applied as multipliers to projectiles created using spell scrolls</para>
 	/// </summary>
-	public abstract class Imbuable : BaseItem, IImbuable
+	public abstract class Imbuable : BaseItem, IImbuable, ISkillCompatible
 	{
 		internal static int count = ImbueID.Count;
 
@@ -308,6 +308,8 @@ namespace ArcaneOdyssey.Imbues.Base
 				RemoveSkill(i);
 			}
 		}
+
+		public virtual bool CanHaveSkill(ModSkill skill) => true;
 
 		public void SetSkill(byte slotIndex, ModSkill skill, bool refund = true)
 		{
@@ -840,7 +842,6 @@ namespace ArcaneOdyssey.Imbues.Base
 					player.ArcaneOdyssey().Imbue = null;
 					LocalizedText chatmessage = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.UnimbueText");
 					Main.NewText(chatmessage.Value, 13, 132, 168);
-
 				}
 			}
 			else
@@ -965,72 +966,75 @@ namespace ArcaneOdyssey.Imbues.Base
 			}
 			if (!tooltips.Contains(tooltips.Find(e => e.Name == "Social" && e.Mod == "Terraria")))
 			{
-				TooltipLine drawback = new(Mod, "Drawback", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Drawback", Drawback).Value);
-				if (Drawback < 1)
+				if (this is not WarriorSigil)
 				{
-					drawback.Hide();
-				}
-				tooltips.AddTooltip(drawback, Color.Red);
-
-				if (!Main.keyState.IsKeyDown(Keys.LeftShift))
-				{
-					tooltips.AddTooltip(new(Mod, "DisplayedAODamage", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ScrollDamage", MathF.Round(ScrollDamage, 3)).Value));
-					tooltips.AddTooltip(new(Mod, "DisplayedAOSpeed", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ScrollSpeed", MathF.Round(ScrollSpeed, 3)).Value));
-					tooltips.AddTooltip(new(Mod, "DisplayedAOSize", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ScrollSize", MathF.Round(ScrollSize, 3)).Value));
-
-					if (ImbueDebuffs.Length > 0)
+					TooltipLine drawback = new(Mod, "Drawback", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Drawback", Drawback).Value);
+					if (Drawback < 1)
 					{
-						string req = "";
-						if (ImbueDebuffs[0].debuffPercent > 0)
+						drawback.Hide();
+					}
+					tooltips.AddTooltip(drawback, Color.Red);
+
+					if (!Main.keyState.IsKeyDown(Keys.LeftShift))
+					{
+						tooltips.AddTooltip(new(Mod, "DisplayedAODamage", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ScrollDamage", MathF.Round(ScrollDamage, 3)).Value));
+						tooltips.AddTooltip(new(Mod, "DisplayedAOSpeed", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ScrollSpeed", MathF.Round(ScrollSpeed, 3)).Value));
+						tooltips.AddTooltip(new(Mod, "DisplayedAOSize", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ScrollSize", MathF.Round(ScrollSize, 3)).Value));
+
+						if (ImbueDebuffs.Length > 0)
 						{
-							req = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Requirement", (ImbueDebuffs[0].debuffPercent * 100f).Round()).Value;
-						}
-						var debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Debuffs", Lang.GetBuffName(ImbueDebuffs[0].debuffID) + req).Value;
-						foreach (var debuff in ImbueDebuffs)
-						{
-							req = "";
-							if (debuff.debuffID != ImbueDebuffs[0].debuffID)
+							string req = "";
+							if (ImbueDebuffs[0].debuffPercent > 0)
 							{
-								if (debuff.debuffPercent > 0)
+								req = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Requirement", (ImbueDebuffs[0].debuffPercent * 100f).Round()).Value;
+							}
+							var debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Debuffs", Lang.GetBuffName(ImbueDebuffs[0].debuffID) + req).Value;
+							foreach (var debuff in ImbueDebuffs)
+							{
+								req = "";
+								if (debuff.debuffID != ImbueDebuffs[0].debuffID)
 								{
-									req = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Requirement", (debuff.debuffPercent * 100f).Round()).Value;
+									if (debuff.debuffPercent > 0)
+									{
+										req = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Requirement", (debuff.debuffPercent * 100f).Round()).Value;
+									}
+									debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Conjoined", debufftext, Lang.GetBuffName(debuff.debuffID) + req).Value;
 								}
-								debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Conjoined", debufftext, Lang.GetBuffName(debuff.debuffID) + req).Value;
 							}
+							tooltips.AddTooltip(new(Mod, "DebuffInfo", debufftext));
 						}
-						tooltips.AddTooltip(new(Mod, "DebuffInfo", debufftext));
-					}
-					else
-					{
-						tooltips.AddTooltip(new(Mod, "DebuffInfo", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.NoDebuffs").Value));
-					}
-				}
-				else
-				{
-					tooltips.AddTooltip(new(Mod, "DisplayedAODamage", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ImbueDamage", MathF.Round(ImbueDamage, 3)).Value));
-					tooltips.AddTooltip(new(Mod, "DisplayedAOSpeed", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ImbueSpeed", MathF.Round(ImbueSpeed, 3)).Value));
-					tooltips.AddTooltip(new(Mod, "DisplayedAOSize", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ImbueSize", MathF.Round(ImbueSize, 3)).Value));
-
-					if (CombinedDebuffs.Length > 0)
-					{
-						var aaaaa = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Result", Lang.GetBuffName(CombinedDebuffs[0].requirement), Lang.GetBuffName(CombinedDebuffs[0].result));
-						var debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Combined", aaaaa).Value;
-						foreach (var debuff in CombinedDebuffs)
+						else
 						{
-							if (debuff.requirement != CombinedDebuffs[0].requirement)
-							{
-								aaaaa = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Result", Lang.GetBuffName(debuff.requirement), Lang.GetBuffName(debuff.result));
-								debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Conjoined", debufftext, aaaaa).Value;
-							}
+							tooltips.AddTooltip(new(Mod, "DebuffInfo", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.NoDebuffs").Value));
 						}
-						tooltips.AddTooltip(new(Mod, "DebuffInfo", debufftext));
 					}
 					else
 					{
-						tooltips.AddTooltip(new(Mod, "DebuffInfo", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.NoCombinedDebuffs").Value));
+						tooltips.AddTooltip(new(Mod, "DisplayedAODamage", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ImbueDamage", MathF.Round(ImbueDamage, 3)).Value));
+						tooltips.AddTooltip(new(Mod, "DisplayedAOSpeed", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ImbueSpeed", MathF.Round(ImbueSpeed, 3)).Value));
+						tooltips.AddTooltip(new(Mod, "DisplayedAOSize", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ImbueSize", MathF.Round(ImbueSize, 3)).Value));
+
+						if (CombinedDebuffs.Length > 0)
+						{
+							var aaaaa = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Result", Lang.GetBuffName(CombinedDebuffs[0].requirement), Lang.GetBuffName(CombinedDebuffs[0].result));
+							var debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Combined", aaaaa).Value;
+							foreach (var debuff in CombinedDebuffs)
+							{
+								if (debuff.requirement != CombinedDebuffs[0].requirement)
+								{
+									aaaaa = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Result", Lang.GetBuffName(debuff.requirement), Lang.GetBuffName(debuff.result));
+									debufftext = ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.Conjoined", debufftext, aaaaa).Value;
+								}
+							}
+							tooltips.AddTooltip(new(Mod, "DebuffInfo", debufftext));
+						}
+						else
+						{
+							tooltips.AddTooltip(new(Mod, "DebuffInfo", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.NoCombinedDebuffs").Value));
+						}
 					}
+					tooltips.AddTooltip(new(Mod, "ShiftNotice", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ShiftNotice").Value));
 				}
-				tooltips.AddTooltip(new(Mod, "ShiftNotice", ArcaneOdysseyMod.Instance.CustomLocalization("ImbueStuff.ShiftNotice").Value));
 
 				if (Property.HasValue)
 				{
@@ -1347,7 +1351,7 @@ namespace ArcaneOdyssey.Imbues.Base
 			{
 				Player player = Main.LocalPlayer;
 
-				if (!(Type == ModContent.ItemType<SpiritEnergy>() || this is EaglePatrimony or MagicType or FightingStyle && ImbuableTier == ImbuableTiers.Normal))
+				if (!(Type == ModContent.ItemType<SpiritEnergy>() || this is EaglePatrimony || (this is MagicType or FightingStyle or WarriorSigil && ImbuableTier == ImbuableTiers.Normal)))
 				{
 					//Main.NewText($"Item is not swappable");
 					return false;

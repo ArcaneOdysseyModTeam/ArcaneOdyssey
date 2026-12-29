@@ -16,5 +16,10 @@ namespace ArcaneOdyssey.Skills.Attacks.Generic
 		{
 			player.ArcaneOdyssey()?.SetDash(new Thakrousi(imbue));
 		}
+
+		public override bool CanBeAppliedTo(ISkillCompatible imbue)
+		{
+			return imbue is TidestoneBand;
+		}
 	}
 }

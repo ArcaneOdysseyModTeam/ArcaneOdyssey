@@ -1,4 +1,5 @@
 ﻿using ArcaneOdyssey.Items.Base;
+using ArcaneOdyssey.Items.Weapons.Bronze;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Projectiles.Weapons;
 
@@ -28,6 +29,11 @@ namespace ArcaneOdyssey.Items.Weapons.RavennaLion
 			Item.useStyle = ItemUseStyleID.Rapier;
 			Item.shoot = ModContent.ProjectileType<LanceofLoyaltyProjectile>();
 			Item.shootSpeed = BaseLanceProjectile.LanceSpeed;
+		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
 		}
 
 		public override void SetStaticDefaults()

@@ -28,6 +28,7 @@ public abstract partial class BaseImbueUI : UIState
 		if (item.ModItem is Imbuable imbue)
 		{
 			// Spoky (2026 Feb 05): Doesn't work? Maybe it does?
+
 			string prefix = imbue.ImbueDebuffs.Length switch
 			{
 				> 1 => "Status Effects:",
@@ -49,19 +50,25 @@ public abstract partial class BaseImbueUI : UIState
 
 			if (imbue.Gimmick is not null)
 			{
-				abiliytext += $"{imbue.Gimmick.DisplayName.Value}: {imbue.Gimmick.Description.Value}\n";
+				abiliytext += $"{imbue.Gimmick.DisplayName.Value}: {imbue.Gimmick.Description.Value}";
 			}
 
 			if (imbue.Property.HasValue)
 			{
-				abiliytext += imbue.Property.Value.Name + "\n";
+				abiliytext += imbue.Property.Value.Name;
 			}
 
-			SpotStats.SetText(abiliytext +
-				$"Size: {imbue.ScrollSize} \n" +
-				$"Speed: {imbue.ScrollSpeed} \n" +
-				$"Damage: {imbue.ScrollDamage} \n" +
-				$"{prefix} {text}");
+			var fulltext = abiliytext;
+			if (imbue is not WarriorSigil)
+			{
+				fulltext += "\n" + 
+					$"Size: {imbue.ScrollSize}\n" +
+					$"Speed: {imbue.ScrollSpeed}\n" +
+					$"Damage: {imbue.ScrollDamage}\n" +
+					$"{prefix} {text}";
+			}
+
+			SpotStats.SetText(fulltext);
 
 			if (imbue is MagicType magic)
 			{

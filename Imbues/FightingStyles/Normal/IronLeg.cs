@@ -15,6 +15,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		{
 			base.SetStaticDefaults();
 			ImbueID.Sets.AuraPower[ID] = 1.5f;
+			ImbueID.Sets.LegStyle[ID] = true;
 		}
 
 		public override Color ImbueColour => Color.LightGray;

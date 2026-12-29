@@ -1,4 +1,5 @@
-﻿using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey.Imbues;
+using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Scrolls;
 using ArcaneOdyssey.Skills.Base;
@@ -25,7 +26,7 @@ namespace ArcaneOdyssey.Items.Base
 
 		public override void RightClick(Player player)
 		{
-			if (Main.LocalPlayer.PlayerItem().ModItem is Imbuable imbue && CanBeAppliedTo(imbue))
+			if (Main.LocalPlayer.PlayerItem().ModItem is Imbuable imbue and (not WarriorSigil) && CanBeAppliedTo(imbue))
 			{
 				switch (Skill.SkillSlot)
 				{
@@ -49,9 +50,9 @@ namespace ArcaneOdyssey.Items.Base
 			}
 		}
 
-		public override bool CanRightClick() => ((Main.LocalPlayer.PlayerItem()?.ModItem is ArcaniumWeapon && Skill.SkillSlot == ModSkill.SkillType.Attack) || Main.LocalPlayer.PlayerItem()?.ModItem is Imbuable imbue) && CanBeAppliedTo(Main.LocalPlayer.PlayerItem()?.ModItem);
+		public override bool CanRightClick() => ((Main.LocalPlayer.PlayerItem()?.ModItem is ArcaniumWeapon && Skill.SkillSlot == ModSkill.SkillType.Attack) || Main.LocalPlayer.PlayerItem()?.ModItem is Imbuable) && CanBeAppliedTo(AOUtils.Safe<ISkillCompatible>(Main.LocalPlayer.PlayerItem()?.ModItem));
 
-		public bool CanBeAppliedTo(ModItem imbue) => (CanHaveMagic && imbue is MagicType or ArcaniumWeapon) || (CanHaveRelic && imbue is SpiritEnergy) || (CanHaveFS && imbue is FightingStyle);
+		public virtual bool CanBeAppliedTo(ISkillCompatible imbue) => ((CanHaveMagic && imbue is MagicType or ArcaniumWeapon) || (CanHaveRelic && imbue is SpiritEnergy) || (CanHaveFS && imbue is FightingStyle)) && imbue.CanHaveSkill(Skill) && (Skill?.CanBeAppliedTo(imbue) != false);
 
 		public virtual bool CanHaveMagic => false;
 		public virtual bool CanHaveRelic => false;

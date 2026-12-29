@@ -173,7 +173,7 @@ namespace ArcaneOdyssey.GlobalTypes
 			{
 				if (thisProjectile is not null)
 				{
-					if (OriginWeaponType == WeaponType.Artisinal)
+					if (OriginWeaponType == WeaponType.Artisinal && Imbue is not WarriorSigil)
 						return null;
 					if (thisProjectile.ModProjectile is null or BaseProjectile || ArcaneOdysseyConfig.Instance.AffectsOtherMods)
 						return thisProjectile.ModProjectile is IStrengthTechnique or IMagicSpell or ISpiritProjectile or Circle or MobilityCircle || OriginWeaponType != WeaponType.Normal;

@@ -1,5 +1,6 @@
 ﻿using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Items.Base;
+using ArcaneOdyssey.Items.Weapons.Bronze;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Projectiles.Weapons;
 using Terraria.DataStructures;
@@ -26,6 +27,11 @@ namespace ArcaneOdyssey.Items.Weapons.RavennaNoble
 		{
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
+		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
 		}
 
 		public override void SetDefaults()

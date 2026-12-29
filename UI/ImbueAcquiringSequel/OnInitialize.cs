@@ -1,4 +1,5 @@
-﻿using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey.Imbues;
+using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 using ArcaneOdyssey.UI._BaseImbueUI;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ public partial class ImbueAcquireSequelUI : BaseImbueUI
 	{
 		get
 		{
-			List<MagicTypes> exceptions = [MagicTypes.None, MagicTypes.MonkLife];
+			List<MagicTypes> exceptions = [MagicTypes.None, MagicTypes.MonkLife, MagicTypes.SigilForWarriors];
 
 			List<MagicTypes> list = AOUtils.GetEnumValues(exceptions);
 			// Spoky (2026 Apr 28): Failsafe, in case this ui somehow opens when a world is not open yet

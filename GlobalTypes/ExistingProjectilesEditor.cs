@@ -12,7 +12,7 @@ using Terraria.ModLoader.IO;
 
 namespace ArcaneOdyssey.GlobalTypes
 {
-	public partial class AOProjectile : GlobalProjectile, IImbuable
+	public partial class AOProjectile
 	{
 		public bool isPiercingShot;
 		public bool isStormOfArrows;

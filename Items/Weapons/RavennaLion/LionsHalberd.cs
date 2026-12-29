@@ -1,5 +1,6 @@
 using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Items.Base;
+using ArcaneOdyssey.Items.Weapons.Bronze;
 using ArcaneOdyssey.Projectiles.Abilities;
 using ReLogic.Utilities;
 using Terraria.Audio;
@@ -23,6 +24,11 @@ namespace ArcaneOdyssey.Items.Weapons.RavennaLion
 			ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<LanceofLoyalty>();
 			ArcaneOdysseyMod.Sets.weaponType[Type] = WeaponType.Strength;
 			ItemID.Sets.UsesBetterMeleeItemLocation[Type] = true;
+		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
 		}
 
 		public override void SetDefaults()

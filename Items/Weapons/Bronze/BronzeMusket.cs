@@ -15,6 +15,12 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 
 		public override Color Motif => Color.Orange;
 
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
+		}
+
 		public override ItemRarities Rarity => ItemRarities.Uncommon;
 		public override void SetDefaults()
 		{

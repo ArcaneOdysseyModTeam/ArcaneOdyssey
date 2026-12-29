@@ -373,7 +373,7 @@ namespace ArcaneOdyssey.GlobalTypes
 				{
 					if (thisItem.CanHaveImbue(Imbue))
 					{
-						if (WeaponsType == WeaponType.Artisinal)
+						if (WeaponsType == WeaponType.Artisinal && Imbue is not WarriorSigil)
 							return null;
 						return thisItem.ModItem is Scroll and not AuraScroll || WeaponsType != WeaponType.Normal;
 					}
@@ -442,10 +442,21 @@ namespace ArcaneOdyssey.GlobalTypes
 
 			if (Imbue.Type != item.type)
 			{
-				var ogtex = TextureAssets.Item[Imbue.Type];
-				TextureAssets.Item[Imbue.Type] = Imbue.Sprite;
-				Main.GetItemDrawFrame(Imbue.Type, out var texture, out var frame2);
-				TextureAssets.Item[Imbue.Type] = ogtex;
+				Texture2D texture;
+				Rectangle frame2;
+				if (Imbue is WarriorSigil && item.ModItem is Weapon weap && weap.TryGetSigilIcon(out var tex))
+				{
+					// certain items might have special icon sprites for sigil, like a ravenna shield for bronze items
+					texture = tex.Value;
+					frame2 = tex.Frame();
+				}
+				else
+				{
+					var ogtex = TextureAssets.Item[Imbue.Type];
+					TextureAssets.Item[Imbue.Type] = Imbue.Sprite;
+					Main.GetItemDrawFrame(Imbue.Type, out texture, out frame2);
+					TextureAssets.Item[Imbue.Type] = ogtex;
+				}
 				if (ItemID.Sets.ItemIconPulse[item.type])
 				{
 					scale = frame.Width > 32 || frame.Height > 32 ? 32f / Math.Max(frame.Width, frame.Height) : Math.Max(frame.Width, frame.Height) / 32f;
@@ -773,7 +784,7 @@ namespace ArcaneOdyssey.GlobalTypes
 					specificImbue = false;
 				}
 
-				if (options.Count > 0 && AOUtils.ImbueClassCheck(item))
+				if (options.Count > 0 && (AOUtils.ImbueClassCheck(item) || (item.ArcaneOdyssey().WeaponsType == WeaponType.Artisinal && Imbue is WarriorSigil)))
 				{
 					if (!specificImbue)
 					{
@@ -980,19 +991,15 @@ namespace ArcaneOdyssey.GlobalTypes
 			}
 		}
 
-		internal static List<int> oldWeapons = null;
+		internal static List<int> oldWeapons = [];
 
 		public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 		{
-			if (oldWeapons is null)
+			for (int i = 0; i < ArcaneOdysseyMod.Sets.OldWeapon.Length; i++)
 			{
-				oldWeapons = new List<int>(ArcaneOdysseyMod.Sets.OldWeapon.Length);
-				for (int i = 0; i < ArcaneOdysseyMod.Sets.OldWeapon.Length; i++)
+				if (ArcaneOdysseyMod.Sets.OldWeapon[i])
 				{
-					if (ArcaneOdysseyMod.Sets.OldWeapon[i])
-					{
-						oldWeapons.Add(i);
-					}
+					oldWeapons.Add(i);
 				}
 			}
 

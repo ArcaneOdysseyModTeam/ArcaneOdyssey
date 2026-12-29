@@ -28,6 +28,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.noUseGraphic = true;
 			Item.reuseDelay = 120;
 		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
+		}
 
 		public override void AddRecipes()
 		{

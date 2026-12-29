@@ -6,7 +6,7 @@ using Terraria.ModLoader.IO;
 
 namespace ArcaneOdyssey.Items.Base
 {
-	public abstract class ArcaniumWeapon : Weapon
+	public abstract class ArcaniumWeapon : Weapon, ISkillCompatible
 	{
 		public override void SetStaticDefaults()
 		{
@@ -177,5 +177,7 @@ namespace ArcaneOdyssey.Items.Base
 				Attack?.ModifyManaCost(player, ref reduce, ref mult);
 			}
 		}
+
+		public virtual bool CanHaveSkill(ModSkill skill) => true;
 	}
 }

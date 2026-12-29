@@ -1,4 +1,5 @@
 ﻿using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 
 namespace ArcaneOdyssey.Skills.Attacks.Generic
 {
@@ -20,6 +21,11 @@ namespace ArcaneOdyssey.Skills.Attacks.Generic
 				damage *= 2;
 				knockback *= 2;
 			}
+		}
+
+		public override bool CanBeAppliedTo(ISkillCompatible imbue)
+		{
+			return imbue is CannonFist;
 		}
 	}
 }

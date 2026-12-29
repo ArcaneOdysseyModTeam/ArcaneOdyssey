@@ -1,4 +1,5 @@
 ﻿using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Projectiles.Relics;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.DataStructures;
@@ -29,5 +30,10 @@ namespace ArcaneOdyssey.Skills.Attacks.Generic
 		}
 
 		public override bool PreActivate(Player player, Imbuable imbue) => player.ownedProjectileCounts[Shoot] < 1;
+
+		public override bool CanBeAppliedTo(ISkillCompatible imbue)
+		{
+			return imbue is EmberStaff;
+		}
 	}
 }

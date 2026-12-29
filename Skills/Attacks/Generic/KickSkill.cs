@@ -1,4 +1,6 @@
-﻿using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey.Imbues;
+using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 
 namespace ArcaneOdyssey.Skills.Attacks.Generic
 {
@@ -11,6 +13,11 @@ namespace ArcaneOdyssey.Skills.Attacks.Generic
 		{
 			base.AttackStats(player, imbue, ref position, ref velocity, ref damage, ref knockback);
 			position.Y += Player.defaultHeight / 2f;
+		}
+
+		public override bool CanBeAppliedTo(ISkillCompatible imbue)
+		{
+			return imbue is FightingStyle style && ImbueID.Sets.LegStyle[style.ID];
 		}
 	}
 }

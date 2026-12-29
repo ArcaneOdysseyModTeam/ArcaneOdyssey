@@ -1,4 +1,5 @@
 ﻿using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Projectiles.Relics;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.DataStructures;
@@ -22,6 +23,11 @@ namespace ArcaneOdyssey.Skills.Attacks.Generic
 		{
 			ActivateAbility(player, imbue);
 			return true;
+		}
+
+		public override bool CanBeAppliedTo(ISkillCompatible imbue)
+		{
+			return imbue is StaffofNight;
 		}
 	}
 }

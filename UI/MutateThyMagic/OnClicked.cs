@@ -39,7 +39,18 @@ public partial class MutateThyMagicUI : BaseImbueUI
 				if (newItem.ModItem is MagicType magic)
 				{
 					magic.OriginalImbue = og;
-					magic.Skills = og.Skills;
+
+					for (byte i = 0; i < magic.Skills.Length; i++)
+					{
+						if (og.Skills[i].CanBeAppliedTo(magic))
+						{
+							magic.SetSkill(i, og.Skills[i], false);
+						}
+						else
+						{
+							og.RemoveSkill(i);
+						}
+					}
 					magic.selectedIndex = og.selectedIndex;
 				}
 				else

@@ -31,6 +31,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.useStyle = ItemUseStyleID.Swing;
 			Item.autoReuse = true;
 		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
+		}
 
 		public override void AddRecipes()
 		{

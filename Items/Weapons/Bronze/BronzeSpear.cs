@@ -23,6 +23,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
 		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
+		}
 
 		public override void SetDefaults()
 		{

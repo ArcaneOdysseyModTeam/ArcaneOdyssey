@@ -25,6 +25,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.shoot = ModContent.ProjectileType<MountainWind>();
 			Item.shootSpeed = 5f * .9f;
 		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
+		}
 
 		public override void SetStaticDefaults()
 		{

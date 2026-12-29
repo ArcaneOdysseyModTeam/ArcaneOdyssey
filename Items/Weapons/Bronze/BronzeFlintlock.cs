@@ -18,6 +18,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 
 		public override ItemRarities Rarity => ItemRarities.Uncommon;
 
+		public override void Load()
+		{
+			sigilsprite = AOUtils.Request(AOUtils.BlockTexture, ref sigilsprite);
+		}
+
 		public override void SetDefaults()
 		{
 			base.SetDefaults();
@@ -37,6 +42,13 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		}
 
 		public override bool AltFunctionUse(Player player) => true;
+
+		public static Asset<Texture2D> sigilsprite = null;
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = sigilsprite;
+			return true;
+		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{

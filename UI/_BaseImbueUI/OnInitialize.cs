@@ -4,7 +4,6 @@ using ArcaneOdyssey.Imbues.Magic.Normal;
 using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Consumable;
 using ArcaneOdyssey.MagicVariants.Base;
-using MagicStorage;
 using System.Collections.Generic;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -40,6 +39,11 @@ public abstract partial class BaseImbueUI : UIState
 		/// Gives <see cref="SpiritEnergy"/>
 		/// </summary>
 		HeHasAcceptedChristInHisHeart,
+
+		/// <summary>
+		/// Gives <seealso cref="WarriorSigil"/>
+		/// </summary>
+		SigilForWarriors,
 
 		Acid,
 		Ash,
@@ -83,6 +87,8 @@ public abstract partial class BaseImbueUI : UIState
 		MagicTypes.MonkLife => ModContent.ItemType<EaglePatrimony>(),
 		MagicTypes.HeHasAcceptedChristInHisHeart => ModContent.ItemType<SpiritEnergy>(),
 
+		MagicTypes.SigilForWarriors => ModContent.ItemType<WarriorSigil>(),
+
 		MagicTypes.Acid => ModContent.ItemType<AcidMagic>(),
 		MagicTypes.Ash => ModContent.ItemType<AshMagic>(),
 
@@ -123,6 +129,8 @@ public abstract partial class BaseImbueUI : UIState
 
 		MagicTypes.MonkLife => AOUtils.ImbuableID<EaglePatrimony>(),
 		MagicTypes.HeHasAcceptedChristInHisHeart => ImbueID.Spirit,
+
+		MagicTypes.SigilForWarriors => AOUtils.ImbuableID<WarriorSigil>(),
 
 		MagicTypes.Acid => ImbueID.Acid,
 		MagicTypes.Ash => ImbueID.Ash,
@@ -171,6 +179,8 @@ public abstract partial class BaseImbueUI : UIState
 
 			ModContent.ItemType<EaglePatrimony>(),
 			ModContent.ItemType<SpiritEnergy>(),
+
+			ModContent.ItemType<WarriorSigil>(),
 
 			ModContent.ItemType<AcidMagic>(),
 			ModContent.ItemType<AshMagic>(),
@@ -252,13 +262,13 @@ public abstract partial class BaseImbueUI : UIState
 	#endregion
 
 	protected List<MagicVariant> MagicVariants = [];
-	protected MagicVariant? CurrentVariant;
+	protected MagicVariant CurrentVariant;
 
 	protected bool UsesSprites = false;
 
 	protected int EdgeCounter = 0;
 
-	protected virtual int ProductsPerRow => 11;
+	protected virtual int ProductsPerRow => 12;
 	/// <summary>
 	/// Used to tell all of the <see cref="MagicTypes"/> this <see cref="BaseImbueUI"/> is going to have as options
 	/// </summary>

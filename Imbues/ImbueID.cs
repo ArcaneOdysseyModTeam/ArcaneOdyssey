@@ -74,6 +74,8 @@ namespace ArcaneOdyssey.Imbues
 
 			public static int[] BlastFrames = Factory.CreateIntSet(1);
 
+			public static bool[] LegStyle = Factory.CreateBoolSet();
+
 			public static float[] AuraPower = Factory.CreateFloatSet(.7f,
 					Acid, .8f,
 					BasicCombat, 1f,

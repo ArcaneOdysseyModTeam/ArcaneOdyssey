@@ -1,5 +1,6 @@
 ﻿using ArcaneOdyssey.Buffs.Minions;
 using ArcaneOdyssey.Imbues.Base;
+using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Projectiles.Relics.Minions;
 using ArcaneOdyssey.Skills.Base;
 using Terraria.DataStructures;
@@ -27,6 +28,11 @@ namespace ArcaneOdyssey.Skills.Attacks.Generic
 		{
 			position = Main.MouseWorld;
 			player.LimitPointToPlayerReachableArea(ref position);
+		}
+
+		public override bool CanBeAppliedTo(ISkillCompatible imbue)
+		{
+			return imbue is CrystalOrb;
 		}
 	}
 }

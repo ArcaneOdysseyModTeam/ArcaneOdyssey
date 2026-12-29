@@ -14,6 +14,7 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Rarities;
+using ArcaneOdyssey.Skills.Base;
 using ArcaneOdyssey.Subworlds.Base;
 using SubworldLibrary;
 using System;
@@ -1241,6 +1242,10 @@ namespace ArcaneOdyssey
 				{
 					return CanHaveImbue(item, steam.Imbue);
 				}
+				if (imbue is WarriorSigil)
+				{
+					return item.DamageType.CountsAsClass(DamageClass.Melee);
+				}
 				if (imbue is null)
 				{
 					return true;
@@ -2359,7 +2364,7 @@ namespace ArcaneOdyssey
 		Demonic
 	}
 
-	public interface IBarrableImbue : IModType
+	public interface IBarrableImbue : ILocalizedModType
 	{
 		float BarValue { get; set; }
 		BarGimmick Bar { get; }
@@ -2367,5 +2372,10 @@ namespace ArcaneOdyssey
 
 		public const float BarMax = 100f;
 		public const float BarMin = 0f;
+	}
+
+	public interface ISkillCompatible : ILocalizedModType
+	{
+		public bool CanHaveSkill(ModSkill skill);
 	}
 }

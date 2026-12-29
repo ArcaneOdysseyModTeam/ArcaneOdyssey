@@ -1,5 +1,6 @@
 ﻿using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Items.Base;
+using ArcaneOdyssey.Items.Weapons.Bronze;
 using ArcaneOdyssey.Projectiles.Abilities;
 using Terraria.DataStructures;
 
@@ -32,6 +33,11 @@ namespace ArcaneOdyssey.Items.Weapons.RavennaNoble
 			Item.DamageType = DamageClass.Melee;
 			Item.shoot = ModContent.ProjectileType<TwinCrescent>();
 			Item.shootSpeed = 7f;
+		}
+		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		{
+			tex = BronzeFlintlock.sigilsprite;
+			return true;
 		}
 
 		public override bool CanShoot(Player player) => usingWithAbility;

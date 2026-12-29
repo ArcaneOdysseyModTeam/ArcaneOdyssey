@@ -1,4 +1,5 @@
-﻿using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey.Imbues;
+using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Consumable;
 using ArcaneOdyssey.UI._BaseImbueUI;
 using Terraria.Audio;
@@ -14,6 +15,14 @@ public partial class ImbueAcquireSequelUI : BaseImbueUI
 		{
 			Player player = Main.LocalPlayer;
 			int acrIndex = player.FindItem(ModContent.ItemType<PoseidonSpirit>());
+
+			if (player.HasTypeInInventory<WarriorSigil>(out var sigil))
+			{
+				Main.NewText($"You cannot have an imbue when you have [i:{sigil.Mod.Name}/{sigil.Name}]{sigil.DisplayName}");
+				player.inventory[acrIndex].TurnToAir();
+				YoungMan_KillYourself();
+				return;
+			}
 
 			if (acrIndex >= 0)
 			{
