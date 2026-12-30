@@ -19,7 +19,7 @@ namespace ArcaneOdyssey.Items.Weapons.Old
 			ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OldGreatsword>();
 			ArcaneOdysseyMod.Sets.greataxe[Type] = true;
 			ArcaneOdysseyMod.Sets.OldWeapon[Type] = true;
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<JaggedRust>();
+			Sigil = ModContent.GetInstance<JaggedRust>();
 		}
 
 		public override void SetDefaults()

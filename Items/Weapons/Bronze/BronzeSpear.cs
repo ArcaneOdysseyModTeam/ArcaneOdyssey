@@ -23,7 +23,7 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		{
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
+			Sigil = ModContent.GetInstance<BronzeLegion>();
 		}
 
 		public override void SetDefaults()

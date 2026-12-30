@@ -27,7 +27,7 @@ namespace ArcaneOdyssey.Items.Weapons.RavennaNoble
 		{
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeNoble>();
+			Sigil = ModContent.GetInstance<BronzeNoble>();
 		}
 
 		public override void SetDefaults()

@@ -1,6 +1,7 @@
 ﻿using ArcaneOdyssey.Buffs.DOT;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Debug;
+using ArcaneOdyssey.SigilEffects.Base;
 using System;
 using System.Collections.Generic;
 using Terraria.Audio;
@@ -19,6 +20,8 @@ namespace ArcaneOdyssey.Items.Base
 				}
 			}
 		}
+
+		public ref SigilEffect Sigil => ref ArcaneOdysseyMod.Sets.SigilEffect[Type];
 
 		public WeaponAbility? Ability
 		{

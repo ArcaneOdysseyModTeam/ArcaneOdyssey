@@ -67,14 +67,14 @@ namespace ArcaneOdyssey.Guidebook
 		}
 
 		/// <summary>
-		/// Gets a guidebook page by internal name
+		/// Gets a guidebook page by FullName
 		/// </summary>
 		/// <param name="page"></param>
 		/// <returns></returns>
 		public static GuidebookPage Get(string page)
 		{
 			var pages = ModContent.GetContent<GuidebookPage>();
-			return pages.ToList().Find(e => e.Name == page);
+			return pages.ToList().Find(e => e.FullName == page);
 		}
 
 		/// <summary>
@@ -85,26 +85,26 @@ namespace ArcaneOdyssey.Guidebook
 		public ushort Before<T>() where T : GuidebookPage
 		{
 			var inst = ModContent.GetInstance<T>();
-			if (!PagesOrdered.ContainsKey(Name))
+			if (!PagesOrdered.ContainsKey(FullName))
 			{
-				if (PagesOrdered.TryGetValue(inst.Name, out var value))
+				if (PagesOrdered.TryGetValue(inst.FullName, out var value))
 				{
-					PagesOrdered[Name] = value;
+					PagesOrdered[FullName] = value;
 				}
 				else
 				{
-					PagesOrdered[Name] = inst.PageNum;
+					PagesOrdered[FullName] = inst.PageNum;
 				}
 				var keys = PagesOrdered.Keys;
 				foreach (var val in keys)
 				{
-					if (PagesOrdered[val] >= PagesOrdered[Name] && val != Name)
+					if (PagesOrdered[val] >= PagesOrdered[FullName] && val != FullName)
 					{
 						PagesOrdered[val]++;
 					}
 				}
 			}
-			return PagesOrdered[Name];
+			return PagesOrdered[FullName];
 		}
 
 		/// <summary>
@@ -114,27 +114,27 @@ namespace ArcaneOdyssey.Guidebook
 		/// <returns></returns>
 		public ushort After<T>() where T : GuidebookPage
 		{
-			if (!PagesOrdered.ContainsKey(Name))
+			if (!PagesOrdered.ContainsKey(FullName))
 			{
 				var inst = ModContent.GetInstance<T>();
-				if (PagesOrdered.TryGetValue(inst.Name, out var value))
+				if (PagesOrdered.TryGetValue(inst.FullName, out var value))
 				{
-					PagesOrdered[Name] = (ushort)(value + 1);
+					PagesOrdered[FullName] = (ushort)(value + 1);
 				}
 				else
 				{
-					PagesOrdered[Name] = (ushort)(inst.PageNum + 1);
+					PagesOrdered[FullName] = (ushort)(inst.PageNum + 1);
 				}
 				var keys = PagesOrdered.Keys;
 				foreach (var val in keys)
 				{
-					if (PagesOrdered[val] >= PagesOrdered[Name] && val != Name)
+					if (PagesOrdered[val] >= PagesOrdered[FullName] && val != FullName)
 					{
 						PagesOrdered[val]++;
 					}
 				}
 			}
-			return PagesOrdered[Name];
+			return PagesOrdered[FullName];
 		}
 	}
 }

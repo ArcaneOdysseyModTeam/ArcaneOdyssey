@@ -14,6 +14,7 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Rarities;
+using ArcaneOdyssey.SigilEffects.Base;
 using ArcaneOdyssey.Skills.Base;
 using ArcaneOdyssey.Subworlds.Base;
 using SubworldLibrary;
@@ -297,7 +298,9 @@ namespace ArcaneOdyssey
 			return config is not null;
 		}
 
-		public static byte PlayerCount => (byte)Main.player.FindAll(e => e.active).Length;
+		public static byte PlayerCount => (byte)Main.player.Count(e => e.active);
+
+		public static ref SigilEffect GetSigilEffect(this Item item) => ref ArcaneOdysseyMod.Sets.SigilEffect[item.type];
 
 		public static T[] FindAll<T>(this T[] array, Predicate<T> match) => Array.FindAll(array, match);
 

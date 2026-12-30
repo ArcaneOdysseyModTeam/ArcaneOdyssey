@@ -438,14 +438,14 @@ namespace ArcaneOdyssey.GlobalTypes
 		{
 			thisItem = item;
 
-			Texture2D texture;
-			Rectangle frame2;
-
 			if (!CannotBeAffected)
 			{
+				Texture2D texture;
+				Rectangle frame2;
+
 				if (Main.LocalPlayer.HasSigil())
 				{
-					var sigil = ArcaneOdysseyMod.Sets.SigilEffect[item.type];
+					var sigil = item.GetSigilEffect();
 					if (sigil is not null)
 					{
 						frame2 = sigil.SigilSprite.Frame();
@@ -468,60 +468,56 @@ namespace ArcaneOdyssey.GlobalTypes
 						spriteBatch.Draw(texture, location, frame2, sigil.Colour, 0, frame2.Size() / 2f, Main.inventoryScale * .5f * imbueScale, SpriteEffects.None, 1f);
 					}
 				}
-			}
-
-			if (Imbue is null || CannotBeAffected)
-				return;
-
-			if (Imbue.Type != item.type)
-			{
-				var ogtex = TextureAssets.Item[Imbue.Type];
-				TextureAssets.Item[Imbue.Type] = Imbue.Sprite;
-				Main.GetItemDrawFrame(Imbue.Type, out texture, out frame2);
-				TextureAssets.Item[Imbue.Type] = ogtex;
-
-				if (ItemID.Sets.ItemIconPulse[item.type])
+				else if (Imbue is not null && Imbue.Type != item.type)
 				{
-					scale = frame.Width > 32 || frame.Height > 32 ? 32f / Math.Max(frame.Width, frame.Height) : Math.Max(frame.Width, frame.Height) / 32f;
-					scale *= Main.inventoryScale;
-				}
-				else if (frame.Width <= 32 || frame.Height <= 32)
-				{
-					scale = 32f / Math.Max(frame.Width, frame.Height) * Main.inventoryScale;
-				}
+					var ogtex = TextureAssets.Item[Imbue.Type];
+					TextureAssets.Item[Imbue.Type] = Imbue.Sprite;
+					Main.GetItemDrawFrame(Imbue.Type, out texture, out frame2);
+					TextureAssets.Item[Imbue.Type] = ogtex;
 
-				Color colour;
-				var imbueScale = 52f / Math.Max(frame2.Width, frame2.Height);
-				Vector2 dimensions = new(Math.Max(frame.Width, frame.Height));
-				Vector2 location = position + (dimensions * .5f * scale);
-
-				colour = Color.White;
-				if ((Imbue is MagicType magic && ImbueID.Sets.HasVariants[magic.ID] && !ImbueID.Sets.VariantsUseSprites[magic.ID]) || Imbue.ID == ImbueID.Spirit)
-				{
-					colour = Imbue.Colour;
-				}
-				spriteBatch.Draw(texture, location, frame2, colour, 0, frame2.Size() / 2f, Main.inventoryScale * .5f * imbueScale, SpriteEffects.None, 1f);
-
-				if (Imbue is IBarrableImbue fs)
-				{
-					var textScale = Main.inventoryScale * .75f;
-					colour = Imbue.Colour;
-					spriteBatch.DrawString(FontAssets.ItemStack.Value, $"{fs.BarValue.Round()}%", location, colour, 0f, FontAssets.ItemStack.Value.MeasureString($"{fs.BarValue.Round()}%") / 2f, textScale, SpriteEffects.None, 0f);
-				}
-
-				if (SecondImbue is not null)
-				{
-					Main.GetItemDrawFrame(SecondImbue.Type, out var texture2, out var frame3);
-					colour = Color.White;
-					if ((SecondImbue is MagicType magical && ImbueID.Sets.HasVariants[magical.ID] && !ImbueID.Sets.VariantsUseSprites[magical.ID]) || SecondImbue.ID == ImbueID.Spirit)
+					if (ItemID.Sets.ItemIconPulse[item.type])
 					{
-						colour = SecondImbue.Colour;
+						scale = frame.Width > 32 || frame.Height > 32 ? 32f / Math.Max(frame.Width, frame.Height) : Math.Max(frame.Width, frame.Height) / 32f;
+						scale *= Main.inventoryScale;
 					}
-					imbueScale = 52f / Math.Max(frame3.Width, frame3.Height);
-					dimensions.X *= -1f;
-					location = position + (dimensions * .5f * scale);
+					else if (frame.Width <= 32 || frame.Height <= 32)
+					{
+						scale = 32f / Math.Max(frame.Width, frame.Height) * Main.inventoryScale;
+					}
 
-					spriteBatch.Draw(texture2, location, frame3, colour, 0, frame3.Size() / 2f, Main.inventoryScale * .5f * imbueScale, SpriteEffects.None, 1f);
+					Color colour;
+					var imbueScale = 52f / Math.Max(frame2.Width, frame2.Height);
+					Vector2 dimensions = new(Math.Max(frame.Width, frame.Height));
+					Vector2 location = position + (dimensions * .5f * scale);
+
+					colour = Color.White;
+					if ((Imbue is MagicType magic && ImbueID.Sets.HasVariants[magic.ID] && !ImbueID.Sets.VariantsUseSprites[magic.ID]) || Imbue.ID == ImbueID.Spirit)
+					{
+						colour = Imbue.Colour;
+					}
+					spriteBatch.Draw(texture, location, frame2, colour, 0, frame2.Size() / 2f, Main.inventoryScale * .5f * imbueScale, SpriteEffects.None, 1f);
+
+					if (Imbue is IBarrableImbue fs)
+					{
+						var textScale = Main.inventoryScale * .75f;
+						colour = Imbue.Colour;
+						spriteBatch.DrawString(FontAssets.ItemStack.Value, $"{fs.BarValue.Round()}%", location, colour, 0f, FontAssets.ItemStack.Value.MeasureString($"{fs.BarValue.Round()}%") / 2f, textScale, SpriteEffects.None, 0f);
+					}
+
+					if (SecondImbue is not null)
+					{
+						Main.GetItemDrawFrame(SecondImbue.Type, out var texture2, out var frame3);
+						colour = Color.White;
+						if ((SecondImbue is MagicType magical && ImbueID.Sets.HasVariants[magical.ID] && !ImbueID.Sets.VariantsUseSprites[magical.ID]) || SecondImbue.ID == ImbueID.Spirit)
+						{
+							colour = SecondImbue.Colour;
+						}
+						imbueScale = 52f / Math.Max(frame3.Width, frame3.Height);
+						dimensions.X *= -1f;
+						location = position + (dimensions * .5f * scale);
+
+						spriteBatch.Draw(texture2, location, frame3, colour, 0, frame3.Size() / 2f, Main.inventoryScale * .5f * imbueScale, SpriteEffects.None, 1f);
+					}
 				}
 			}
 		}
@@ -538,7 +534,7 @@ namespace ArcaneOdyssey.GlobalTypes
 				var speed = ApplySpeed(1f);
 				if (player.HasSigil())
 				{
-					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSpeed(player, item, ref speed);
+					item.GetSigilEffect()?.ModifyWeaponSpeed(player, item, ref speed);
 				}
 				velocity *= speed;
 			}
@@ -586,7 +582,7 @@ namespace ArcaneOdyssey.GlobalTypes
 			if (player.HasSigil())
 			{
 				var mult = 1f;
-				ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSize(player, item, ref mult);
+				item.GetSigilEffect()?.ModifyWeaponSize(player, item, ref mult);
 				knockback *= mult;
 			}
 
@@ -627,7 +623,7 @@ namespace ArcaneOdyssey.GlobalTypes
 				return;
 
 			if (player.HasSigil())
-				ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponDamage(player, item, ref damage);
+				item.GetSigilEffect()?.ModifyWeaponDamage(player, item, ref damage);
 
 			if (item.ModItem is Scroll)
 			{
@@ -681,7 +677,7 @@ namespace ArcaneOdyssey.GlobalTypes
 				if (item.ModItem is null or BaseItem || ArcaneOdysseyConfig.Instance.AffectsOtherMods) // do not touch items from other mods
 				{
 					if (player.HasSigil())
-						ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSize(player, item, ref scale);
+						item.GetSigilEffect()?.ModifyWeaponSize(player, item, ref scale);
 					scale = ApplySize(scale);
 				}
 			}
@@ -704,7 +700,7 @@ namespace ArcaneOdyssey.GlobalTypes
 			{
 				if (player.HasSigil() && !item.DamageType.Name.Contains("NoSpeed"))
 				{
-					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSpeed(player, item, ref mult);
+					item.GetSigilEffect()?.ModifyWeaponSpeed(player, item, ref mult);
 				}
 
 				if (item.ModItem is Imbuable imbue)
@@ -927,7 +923,7 @@ namespace ArcaneOdyssey.GlobalTypes
 
 			if (player.HasSigil())
 			{
-				ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.OnHit(player, item, target, damageDone);
+				item.GetSigilEffect()?.OnHit(player, item, target, damageDone);
 			}
 
 			if (Imbue is SpiritEnergy) // not a gimmick, since all relics have this
@@ -995,7 +991,7 @@ namespace ArcaneOdyssey.GlobalTypes
 				var debuff = weap.WeaponDebuff;
 				if (player.HasSigil())
 				{
-					ArcaneOdysseyMod.Sets.SigilEffect[weap.Type]?.ModifyDebuff(player, item, ref debuff);
+					weap.Sigil?.ModifyDebuff(player, item, ref debuff);
 				}
 				if (debuff.HasValue)
 				{
@@ -1007,7 +1003,7 @@ namespace ArcaneOdyssey.GlobalTypes
 				Debuff? debuff = null;
 				if (player.HasSigil())
 				{
-					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyDebuff(player, item, ref debuff);
+					item.GetSigilEffect()?.ModifyDebuff(player, item, ref debuff);
 				}
 				if (debuff.HasValue)
 				{
@@ -1250,7 +1246,7 @@ namespace ArcaneOdyssey.GlobalTypes
 
 			if (Main.LocalPlayer.HasSigil())
 			{
-				var sigil = ArcaneOdysseyMod.Sets.SigilEffect[item.type];
+				var sigil = item.GetSigilEffect();
 				if (sigil is not null)
 				{
 					var colour = sigil.Colour;

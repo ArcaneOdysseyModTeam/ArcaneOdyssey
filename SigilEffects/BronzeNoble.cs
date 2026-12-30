@@ -9,14 +9,14 @@ namespace ArcaneOdyssey.SigilEffects
 		{
 			if (AOUtils.Singleplayer)
 			{
-				var count = player.CountUniqueItemInInventory(e => ArcaneOdysseyMod.Sets.SigilEffect[e.type] is BronzeLegion or BronzeKing or BronzeNoble);
+				var count = player.CountUniqueItemInInventory(e => e.GetSigilEffect() is BronzeLegion or BronzeKing or BronzeNoble);
 
 				if (count > 0)
 					size += MathF.Log10(count) / 3f;
 			}
 			else
 			{
-				var count = AOUtils.PlayersThatMeetCondition(e => e.whoAmI != Main.myPlayer && ArcaneOdysseyMod.Sets.SigilEffect[e.PlayerItem().type] is BronzeLegion or BronzeKing or BronzeNoble);
+				var count = AOUtils.PlayersThatMeetCondition(e => e.whoAmI != Main.myPlayer && e.PlayerItem()?.GetSigilEffect() is BronzeLegion or BronzeKing or BronzeNoble);
 
 				if (count > 0)
 					size += MathF.Log10(count) / AOUtils.PlayerCount;

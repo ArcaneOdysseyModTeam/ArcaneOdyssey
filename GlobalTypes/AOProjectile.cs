@@ -398,7 +398,7 @@ namespace ArcaneOdyssey.GlobalTypes
 			{
 				if (projectile.TryGetOwner(out var player) && player.HasSigil())
 				{
-					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSize(player, item, ref mult);
+					item.GetSigilEffect()?.ModifyWeaponSize(player, item, ref mult);
 				}
 			}
 
@@ -457,9 +457,9 @@ namespace ArcaneOdyssey.GlobalTypes
 
 			if (projectile.TryGetOwner(out var owner))
 			{
-				if (sourceItem is not null && owner.HasSigil())
+				if (owner.HasSigil())
 				{
-					ArcaneOdysseyMod.Sets.SigilEffect[sourceItem.type]?.OnHit(owner, projectile, target, damageDone);
+					sourceItem?.GetSigilEffect()?.OnHit(owner, projectile, target, damageDone);
 				}
 
 				if (Imbue is SpiritEnergy)

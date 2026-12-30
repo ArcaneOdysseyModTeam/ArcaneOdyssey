@@ -32,7 +32,7 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		public override void SetStaticDefaults()
 		{
 			base.SetStaticDefaults();
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
+			Sigil = ModContent.GetInstance<BronzeLegion>();
 		}
 
 		public override void AddRecipes()

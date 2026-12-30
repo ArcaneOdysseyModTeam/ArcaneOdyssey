@@ -6,16 +6,22 @@ namespace ArcaneOdyssey.AOPlayers
 {
 	public partial class AOPlayer
 	{
+		private int pageCheckCD = 0;
 		public override void PostUpdateEquips()
 		{
 			if (Main.myPlayer == Player.whoAmI)
 			{
-				foreach (var page in AvailablePages())
+				pageCheckCD--;
+				if (pageCheckCD <= 0)
 				{
-					if (!unlockedPages.Contains(page.FullName))
+					pageCheckCD = 60 * 5; // checks every 5 seconds
+					foreach (var page in AvailablePages())
 					{
-						Main.NewText(Mod.CustomLocalization("Guidebook.NewGuide", page.DisplayName.Value).Value);
-						unlockedPages.Add(page.FullName);
+						if (!unlockedPages.Contains(page.FullName))
+						{
+							Main.NewText(Mod.CustomLocalization("Guidebook.NewGuide", page.DisplayName.Value).Value);
+							unlockedPages.Add(page.FullName);
+						}
 					}
 				}
 			}

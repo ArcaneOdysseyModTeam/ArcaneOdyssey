@@ -51,14 +51,26 @@ FightingStyles: {
 	DisplayName: Fighting Styles
 }
 
-ForgingBronze: {
+AboutOdysseySystem: {
 	Text:
 		'''
-		[i:ArcaneOdyssey/BronzeBar] Bronze is a material used primarily by a certain nation. It combines [i:20]/[i:703], [i:19]/[i:706], and [i:86]/[i:1329] at a [i:221] Hellforge.
+		As you progress, it becomes possible to travel beyond your home continent to the seas beyond. To do so, talk to the Shipmaster.
 
-		Old weapons can be upgraded using [i:ArcaneOdyssey/BronzeBar] to add abilities, and [i:ArcaneOdyssey/RavennaChest] heavy armour can be forged with it.
+		While on islands, your wings and hook are disabled, and you are limited to one double jump. To travel these lands, try using [i:976] climbing accessories and a [i:857] strong double jump.
 		'''
-	DisplayName: Forging Bronze
+	DisplayName: Odyssey System
+}
+
+TheWarriorsSigil: {
+	Text:
+		'''
+		The [i:ArcaneOdyssey/WarriorsSigil] Warrior's Sigil is an pledge, to never use an imbue. The effects of the sigil are active as long as it's in your inventory.
+
+		In exchange for having no imbues, many weapons, both melee and ranged, are granted special effects. Affected items will have an icon in the corner, and a description of the ability in their tooltip.
+
+		Attempting to obtain another imbue will either destory the imbue, or disable the sigil. If you want to be rid of the sigil, try using an [i:ArcaneOdyssey/Acrimony] Acrimony.
+		'''
+	DisplayName: The Warrior's Sigil
 }
 
 Imbuing: {

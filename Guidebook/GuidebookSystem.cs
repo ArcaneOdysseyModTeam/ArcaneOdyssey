@@ -22,7 +22,7 @@
 		[ReinitializeDuringResizeArrays]
 		public static class Sets
 		{
-			public static SetFactory Factory = new(PageCount, nameof(GuidebookSystem), i => GuidebookPage.Get(i).Name);
+			public static SetFactory Factory = new(PageCount, nameof(GuidebookSystem), i => GuidebookPage.Get(i).FullName);
 			public static bool[] AthenaPage = Factory.CreateBoolSet();
 		}
 	}

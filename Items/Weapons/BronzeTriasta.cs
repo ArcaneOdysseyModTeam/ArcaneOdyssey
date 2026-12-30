@@ -6,7 +6,6 @@ using ArcaneOdyssey.Projectiles.Magic.Effects;
 using ArcaneOdyssey.Projectiles.Weapons.Bronze;
 using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
-using static System.Net.Mime.MediaTypeNames;
 
 
 namespace ArcaneOdyssey.Items.Weapons
@@ -18,7 +17,7 @@ namespace ArcaneOdyssey.Items.Weapons
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
 			ArcaneOdysseyMod.Sets.cold[Type] = false;
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeKing>();
+			Sigil = ModContent.GetInstance<BronzeKing>();
 		}
 
 		public override float Damage => 0.9f;

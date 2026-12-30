@@ -44,7 +44,7 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		{
 			base.SetStaticDefaults();
 			ArcaneOdysseyMod.Sets.staff[Type] = true;
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
+			Sigil = ModContent.GetInstance<BronzeLegion>();
 		}
 	}
 }
