@@ -51,5 +51,7 @@ namespace ArcaneOdyssey.SigilEffects.Base
 		public virtual void ModifyWeaponDamage(Player player, Item item, ref StatModifier damage) { }
 
 		public virtual void ModifyDebuff(Player player, Item item, ref Debuff? debuff) { }
+
+		public virtual void OnHit(Player player, Entity source, NPC target, int damage) { }
 	}
 }

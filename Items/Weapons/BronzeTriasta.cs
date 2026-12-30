@@ -2,9 +2,11 @@
 using ArcaneOdyssey.Buffs.MagicMarks;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles.Base;
+using ArcaneOdyssey.Projectiles.Magic.Effects;
 using ArcaneOdyssey.Projectiles.Weapons.Bronze;
 using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
+using static System.Net.Mime.MediaTypeNames;
 
 
 namespace ArcaneOdyssey.Items.Weapons
@@ -16,8 +18,9 @@ namespace ArcaneOdyssey.Items.Weapons
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
 			ArcaneOdysseyMod.Sets.cold[Type] = false;
-			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeKing>();
 		}
+
 		public override float Damage => 0.9f;
 		public override float Size => 1.1f;
 		public override float Speed => 1.1f;
@@ -69,6 +72,10 @@ namespace ArcaneOdyssey.Items.Weapons
 		public override void OnStart(Player player)
 		{
 			SoundEngine.PlaySound(SoundID.Item67);
+			if (player.HasSigil())
+			{
+				Projectile.NewProjectile(Source.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<AetherExplosion>(), ((Item)Source).damage / 4, 0, player.whoAmI, .75f);
+			}
 		}
 
 		public override void DashEffect(Player player)

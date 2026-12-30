@@ -290,6 +290,8 @@ namespace ArcaneOdyssey.GlobalTypes
 			modifiers = AOUtils.CalculateImbueDamage(SecondImbue, target, modifiers);
 		}
 
+		public Item sourceItem = null;
+
 		public override void OnSpawn(Projectile projectile, IEntitySource source)
 		{
 			thisProjectile = projectile;
@@ -300,6 +302,12 @@ namespace ArcaneOdyssey.GlobalTypes
 			if (source is EntitySource_ItemUse { Item: Item weap })
 			{
 				OriginWeaponType = ArcaneOdysseyMod.Sets.weaponType[weap.type];
+				sourceItem = weap;
+			}
+			else if (source is EntitySource_Parent { Entity: Item sourcething })
+			{
+				OriginWeaponType = ArcaneOdysseyMod.Sets.weaponType[sourcething.type];
+				sourceItem = sourcething;
 			}
 
 			if (AOUtils.ImbueClassCheck(projectile))
@@ -449,6 +457,11 @@ namespace ArcaneOdyssey.GlobalTypes
 
 			if (projectile.TryGetOwner(out var owner))
 			{
+				if (sourceItem is not null && owner.HasSigil())
+				{
+					ArcaneOdysseyMod.Sets.SigilEffect[sourceItem.type]?.OnHit(owner, projectile, target, damageDone);
+				}
+
 				if (Imbue is SpiritEnergy)
 				{
 					if (!target.immortal)

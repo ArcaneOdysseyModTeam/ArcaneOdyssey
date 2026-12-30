@@ -924,6 +924,12 @@ namespace ArcaneOdyssey.GlobalTypes
 			}
 			if (CannotBeAffected)
 				return;
+
+			if (player.HasSigil())
+			{
+				ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.OnHit(player, item, target, damageDone);
+			}
+
 			if (Imbue is SpiritEnergy) // not a gimmick, since all relics have this
 			{
 				if (!target.immortal)

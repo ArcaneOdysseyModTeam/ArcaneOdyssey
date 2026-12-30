@@ -499,6 +499,7 @@ SigilEffects: {
 	BronzeLegion: {
 		DisplayName: Bronze Legion
 		Description: Size is increased for each unique item with this effect in your inventory
+		DescriptionAlt: Size is increased for each other player using an item with this effect
 	}
 
 	JaggedRust: {
@@ -509,5 +510,15 @@ SigilEffects: {
 	ReinforcedWeapons: {
 		DisplayName: Reinforced Weapons
 		Description: Mimics/Enhances this material's armour set bonus
+	}
+
+	BronzeKing: {
+		DisplayName: Bronze King
+		Description: Effects of Bronze Legion, and your attacks have aftershocks
+	}
+
+	BronzeNoble: {
+		DisplayName: Bronze Noble
+		Description: Effects of Bronze Legion, but your attack speed is increased instead
 	}
 }

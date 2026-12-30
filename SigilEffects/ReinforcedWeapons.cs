@@ -120,11 +120,14 @@ namespace ArcaneOdyssey.SigilEffects
 				if (player.crystalLeaf)
 				{
 					player.petalTimer /= 2;
+					player.crystalLeafCooldown /= 2;
 				}
 				else if (player.petalTimer <= 0)
 				{
 					player.petalTimer = 50;
-					Projectile.NewProjectile(player.GetProjectileSource_SetBonus(6), player.Center, player.SafeDirectionTo(new Vector2(x, y)), ProjectileID.CrystalLeafShot, Player.crystalLeafDamage / 2, Player.crystalLeafKB / 2f, player.whoAmI);
+					Projectile.NewProjectile(player.GetProjectileSource_SetBonus(6), player.Center, player.SafeDirectionTo(new Vector2(x, y)) * 10f, ProjectileID.CrystalLeafShot, Player.crystalLeafDamage / 2, Player.crystalLeafKB / 2f, player.whoAmI);
+					//player.crystalLeaf = true;
+					//Projectile.NewProjectile(player.GetProjectileSource_SetBonus(6), player.Center - (Vector2.UnitY * 30f), Vector2.Zero, ProjectileID.CrystalLeaf, 0, 0, player.whoAmI);
 				}
 			}
 

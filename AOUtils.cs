@@ -385,6 +385,21 @@ namespace ArcaneOdyssey
 			return tooltips.IndexOf(toAdd);
 		}
 
+		public static int PlayersThatMeetCondition(Predicate<Player> condition)
+		{
+			int count = 0;
+
+			foreach (var player in Main.ActivePlayers)
+			{
+				if (condition(player))
+				{
+					count++;
+				}
+			}
+
+			return count;
+		}
+
 		/// <summary>
 		/// Scales a rectangle
 		/// </summary>
