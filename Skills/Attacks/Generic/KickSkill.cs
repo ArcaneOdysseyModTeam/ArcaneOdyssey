@@ -1,6 +1,5 @@
 ﻿using ArcaneOdyssey.Imbues;
 using ArcaneOdyssey.Imbues.Base;
-using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 
 namespace ArcaneOdyssey.Skills.Attacks.Generic
 {

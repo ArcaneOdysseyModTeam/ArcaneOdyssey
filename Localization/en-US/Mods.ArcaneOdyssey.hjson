@@ -494,3 +494,20 @@ MagicVariants: {
 	EbonVariant.DisplayName: Ebon Variant
 	ShadeVariant.DisplayName: Shade Variant
 }
+
+SigilEffects: {
+	BronzeLegion: {
+		DisplayName: Bronze Legion
+		Description: Size is increased for each unique item with this effect in your inventory
+	}
+
+	JaggedRust: {
+		DisplayName: Jagged Rust
+		Description: Inflicts Severe Bleeding
+	}
+
+	ReinforcedWeapons: {
+		DisplayName: Reinforced Weapons
+		Description: Mimics/Enhances this material's armour set bonus
+	}
+}

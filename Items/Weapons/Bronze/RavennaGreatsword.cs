@@ -3,6 +3,7 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Materials;
 using ArcaneOdyssey.Items.Weapons.Old;
 using ArcaneOdyssey.Projectiles.Abilities;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.DataStructures;
 
 namespace ArcaneOdyssey.Items.Weapons.Bronze
@@ -25,15 +26,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.shoot = ModContent.ProjectileType<MountainWind>();
 			Item.shootSpeed = 5f * .9f;
 		}
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
-		}
 
 		public override void SetStaticDefaults()
 		{
 			base.SetStaticDefaults();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 			ArcaneOdysseyMod.Sets.greatsword[Type] = true;
 		}
 

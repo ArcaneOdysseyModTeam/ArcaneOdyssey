@@ -101,7 +101,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 							break;
 						}
 						itemCounter++;
-						int tempItemID = Item.NewItem(self.GetItemSource_Misc(8), (int)self.position.X, (int)self.position.Y, self.width, self.height, item);
+						int tempItemID = Item.NewItem(self.GetItemSource_Misc(ItemSourceID.Shimmer), (int)self.position.X, (int)self.position.Y, self.width, self.height, item);
 						Item tempItem = Main.item[tempItemID];
 						tempItem.shimmerTime = 1f;
 						tempItem.shimmered = true;
@@ -142,7 +142,7 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 							break;
 						}
 						itemCounter++;
-						int tempItemID = Item.NewItem(self.GetItemSource_Misc(8), (int)self.position.X, (int)self.position.Y, self.width, self.height, item);
+						int tempItemID = Item.NewItem(self.GetItemSource_Misc(ItemSourceID.Shimmer), (int)self.position.X, (int)self.position.Y, self.width, self.height, item);
 						Item tempItem = Main.item[tempItemID];
 						tempItem.shimmerTime = 1f;
 						tempItem.shimmered = true;
@@ -186,11 +186,6 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 					}
 				}
 			}
-		}
-
-		public override void Unload()
-		{
-			On_Item.GetShimmered -= ShimmerSkills;
 		}
 	}
 }

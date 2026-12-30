@@ -10,13 +10,10 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		public override void SetStaticDefaults()
 		{
 			base.SetStaticDefaults();
-			ImbueID.Sets.AuraPower[ID] = 1.25f; 
+			ImbueID.Sets.AuraPower[ID] = 1.25f;
 			ImbueID.Sets.KBMulti[ID] = 2f;
-			if (Main.netMode != NetmodeID.Server)
-			{
-				EquipLoader.GetEquipSlot(Mod, Name, EquipType.HandsOn);
-				EquipLoader.GetEquipSlot(Mod, Name, EquipType.HandsOff);
-			}
+			EquipLoader.GetEquipSlot(Mod, Name, EquipType.HandsOn);
+			EquipLoader.GetEquipSlot(Mod, Name, EquipType.HandsOff);
 		}
 
 		public override Color ImbueColour => Color.Red;
@@ -31,11 +28,8 @@ namespace ArcaneOdyssey.Imbues.FightingStyles.Normal
 		public override void Load()
 		{
 			base.Load();
-			if (Main.netMode != NetmodeID.Server)
-			{
-				EquipLoader.AddEquipTexture(Mod, $"{Texture}_{EquipType.HandsOn}", EquipType.HandsOn, this);
-				EquipLoader.AddEquipTexture(Mod, $"{Texture}_{EquipType.HandsOff}", EquipType.HandsOff, this);
-			}
+			EquipLoader.AddEquipTexture(Mod, $"{Texture}_{EquipType.HandsOn}", EquipType.HandsOn, this);
+			EquipLoader.AddEquipTexture(Mod, $"{Texture}_{EquipType.HandsOff}", EquipType.HandsOff, this);
 		}
 
 		public override SynergyEffects Effects => new(

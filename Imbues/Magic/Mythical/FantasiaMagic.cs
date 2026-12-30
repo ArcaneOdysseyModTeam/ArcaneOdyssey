@@ -9,7 +9,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 {
 	public class FantasiaMagic : MagicType<FantasiaRifts>
 	{
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Mythical;
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Singularity;
 		public override float DashSpeed => 1.2f; // burst
@@ -21,7 +21,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 		}
 		public override SoundStyle? ImbueSound => SoundID.NPCHit52;
 		public override Debuff[] ImbueDebuffs => [Debuff.Create<HeavyBleed>()];
-		
+
 		public override Color ImbueColour => Color.Teal;
 		public override Color? DefaultAnimatedColour => Color.PaleVioletRed;
 		public override float ScrollSpeed => 1.25f;

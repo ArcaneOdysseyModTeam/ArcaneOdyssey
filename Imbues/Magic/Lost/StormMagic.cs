@@ -22,7 +22,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 		public override SoundStyle? ImbueSound => SoundID.Thunder with { Volume = .6f }; // PORT change to InstantThunder
 		public override Color ImbueColour => Color.DarkGray;
 		public override Color? DefaultAnimatedColour => Color.Purple;
-		
+
 		public override float ScrollSpeed => 1.275f;
 		public override float ScrollSize => 1.265f;
 		public override float ScrollDamage => .95f;
@@ -65,7 +65,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			]
 			);
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

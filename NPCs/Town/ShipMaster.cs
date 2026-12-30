@@ -118,7 +118,7 @@ namespace ArcaneOdyssey.NPCs.Town
 			{
 				// change to cycle first button later?
 				// unbox sealed crates
-				
+
 				if (Main.LocalPlayer.ArcaneOdyssey().DarkSealed > 0)
 				{
 					Main.LocalPlayer.QuickSpawnItem(NPC.GetSource_GiftOrReward(), ModContent.ItemType<UnlockedDarkSealedChest>(), Main.LocalPlayer.ArcaneOdyssey().DarkSealed);

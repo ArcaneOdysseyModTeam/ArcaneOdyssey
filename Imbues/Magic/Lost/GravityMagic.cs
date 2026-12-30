@@ -23,7 +23,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			ImbueID.Sets.AuraPower[ID] = 1f;
 			ImbueID.Sets.Bright[ID] = true;
 		}
-		
+
 		public override float ScrollSpeed => 1.1f;
 		public override float ScrollSize => 1.2f;
 		public override float ScrollDamage => 1f;
@@ -50,7 +50,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			]
 			);
 
-		
+
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Singularity;
 

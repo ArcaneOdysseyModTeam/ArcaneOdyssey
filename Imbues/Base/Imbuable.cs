@@ -5,8 +5,6 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Consumable;
 using ArcaneOdyssey.Items.Debug;
 using ArcaneOdyssey.Items.Scrolls;
-using ArcaneOdyssey.Items.Scrolls.Dashes.Common;
-using ArcaneOdyssey.Items.Scrolls.Passive.Common;
 using ArcaneOdyssey.MagicVariants.Base;
 using ArcaneOdyssey.Projectiles;
 using ArcaneOdyssey.Projectiles.Base;
@@ -678,7 +676,7 @@ namespace ArcaneOdyssey.Imbues.Base
 			ItemID.Sets.IgnoresEncumberingStone[Type] = true;
 			ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
 			ItemID.Sets.LockOnIgnoresCollision[Type] = true;
-			
+
 			_ = PrettyAttackPrefix;
 			_ = PrettySpellPrefix;
 

@@ -3,6 +3,7 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Materials;
 using ArcaneOdyssey.Items.Weapons.Old;
 using ArcaneOdyssey.Projectiles.Abilities;
+using ArcaneOdyssey.SigilEffects;
 using ReLogic.Utilities;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -31,21 +32,17 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.useStyle = ItemUseStyleID.Swing;
 			Item.autoReuse = true;
 		}
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+
+		public override void SetStaticDefaults()
 		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
+			base.SetStaticDefaults();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
+			ArcaneOdysseyMod.Sets.greataxe[Type] = true;
 		}
 
 		public override void AddRecipes()
 		{
 			CreateRecipe().AddIngredient<BronzeBar>(10).AddIngredient<OldGreataxe>().AddTile(TileID.Anvils).Register();
-		}
-
-		public override void SetStaticDefaults()
-		{
-			base.SetStaticDefaults();
-			ArcaneOdysseyMod.Sets.greataxe[Type] = true;
 		}
 
 		public override bool AltFunctionUse(Player player) => true;

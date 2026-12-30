@@ -20,7 +20,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 		public override float DashSpeed => 1.2f; // burst
 		public override Color ImbueColour => Color.OrangeRed;
 		public override Color? DefaultAnimatedColour => Color.Orange;
-		
+
 		public override SoundStyle? ImbueSound => SoundID.Item20;
 
 		public override void SetStaticDefaults()
@@ -69,7 +69,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			]
 			);
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

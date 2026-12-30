@@ -1,5 +1,4 @@
 ﻿using ArcaneOdyssey.Items.Armour.Centurion;
-using ArcaneOdyssey.Items.Scrolls;
 using System;
 
 namespace ArcaneOdyssey.AOPlayers

@@ -46,7 +46,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 			]
 			);
 
-		
+
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Imperial;
 

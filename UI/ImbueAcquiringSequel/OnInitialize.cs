@@ -1,5 +1,4 @@
-﻿using ArcaneOdyssey.Imbues;
-using ArcaneOdyssey.Imbues.Base;
+﻿using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.FightingStyles.Normal;
 using ArcaneOdyssey.UI._BaseImbueUI;
 using System.Collections.Generic;

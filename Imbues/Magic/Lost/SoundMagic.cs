@@ -10,7 +10,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 	{
 		public override Color ImbueColour => new(94, 236, 255);
 		public override Color? DefaultAnimatedColour => Color.White;
-		
+
 		public override bool ImmuneDash => true; // instant
 		public override SoundStyle? ImbueSound => SoundID.Roar;
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
@@ -38,7 +38,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 				Synergy.Create<Frozen>(1.2f),
 			]);
 
-		
+
 
 		public const int DustCount = 30;
 		protected override void BaseKillEffects(Rectangle area, Entity source = null)

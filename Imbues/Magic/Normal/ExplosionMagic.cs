@@ -20,9 +20,9 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 		public override float DashSpeed => 1.2f; // burst
 
 		public override void SetStaticDefaults()
-		{ 
+		{
 			base.SetStaticDefaults();
-			ArcaneOdysseyMod.Sets.cold[Type] = false; 
+			ArcaneOdysseyMod.Sets.cold[Type] = false;
 		}
 
 		public override Color ImbueColour => new(235, 146, 52);

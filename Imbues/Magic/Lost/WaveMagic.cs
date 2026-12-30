@@ -25,7 +25,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 
 		public override SoundStyle? ImbueSound => SoundID.Item91;
 
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
 		public override float DashSpeed => 1.2f;
 
@@ -35,7 +35,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			ImbueID.Sets.AuraPower[ID] = .4f;
 			ImbueID.Sets.Bright[ID] = true;
 		}
-		
+
 
 		public override void RegisterMutations()
 		{

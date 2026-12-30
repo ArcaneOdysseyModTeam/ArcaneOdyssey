@@ -84,7 +84,8 @@ WarriorSigil: {
 	Tooltip: ""
 	AttackPrefix: ""
 	SpellPrefix: ""
-	Ability: Empowers weapons with unique effects, but is incompatibile with other imbues
+	Ability: Empowers weapons with unique effects while in inventory, but is incompatibile with imbues
+	InactiveNotice: Inactive due to the presence of an imbue
 }
 
 Enemies: {

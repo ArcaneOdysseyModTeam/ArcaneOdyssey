@@ -177,6 +177,7 @@ Consumable: {
 	PoseidonSpirit: {
 		DisplayName: Poseidon's Spirit
 		Tooltip: Can be focused upon to grant power or knowledge
+		HasSigil: Cannot be used due to the Warrior's Sigil
 	}
 
 	EagleLegacy: {

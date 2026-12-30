@@ -339,20 +339,20 @@ namespace ArcaneOdyssey.GlobalTypes
 					}
 					Cold ??= ArcaneOdysseyMod.Sets.cold[item1.type];
 				}
-				else if (source is EntitySource_ItemUse { Item: Item item })
+				else if (source is EntitySource_ItemUse { Item: Item sourceitem })
 				{
-					if (item.ModItem is Imbuable relic)
+					if (sourceitem.ModItem is Imbuable relic)
 					{
 						Imbue ??= relic;
 						SecondImbue ??= relic.Imbue;
 						Cold = ArcaneOdysseyMod.Sets.cold[relic.Type];
 					}
-					else if (item.TryGetGlobalItem<AOItem>(out var aOItem))
+					else if (sourceitem.TryGetGlobalItem<AOItem>(out var aOItem))
 					{
 						Imbue ??= aOItem.Imbue;
 						SecondImbue ??= aOItem.SecondImbue;
 					}
-					Cold ??= ArcaneOdysseyMod.Sets.cold[item.type];
+					Cold ??= ArcaneOdysseyMod.Sets.cold[sourceitem.type];
 				}
 				else if (source is EntitySource_Parent { Entity: Player player })
 				{
@@ -385,6 +385,15 @@ namespace ArcaneOdyssey.GlobalTypes
 			}
 
 			var mult = ApplySize(1f);
+
+			if (source is EntitySource_ItemUse { Item: Item item })
+			{
+				if (projectile.TryGetOwner(out var player) && player.HasSigil())
+				{
+					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSize(player, item, ref mult);
+				}
+			}
+
 			if (projectile.ModProjectile is null or BaseProjectile || ArcaneOdysseyConfig.Instance.AffectsOtherMods)
 			{
 				projectile.Hitbox = projectile.Hitbox.Scaled(mult);

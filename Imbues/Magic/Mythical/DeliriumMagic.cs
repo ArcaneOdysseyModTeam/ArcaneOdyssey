@@ -3,20 +3,20 @@ using Terraria.Audio;
 
 namespace ArcaneOdyssey.Imbues.Magic.Mythical
 {
-    public class DeliriumMagic : MagicType
-    {
-        public override Color ImbueColour => Color.White;
+	public class DeliriumMagic : MagicType
+	{
+		public override Color ImbueColour => Color.White;
 		public override Color? DefaultAnimatedColour => Color.Black;
-		
-        public override float ScrollDamage => 0.5f;
-        public override float ScrollSize => 5f;
-        public override float ScrollSpeed => 2.3f;
-        public override ImbuableTiers ImbuableTier => ImbuableTiers.Mythical;
-        public override Debuff[] ImbueDebuffs => [new(BuffID.Confused, 60)];
+
+		public override float ScrollDamage => 0.5f;
+		public override float ScrollSize => 5f;
+		public override float ScrollSpeed => 2.3f;
+		public override ImbuableTiers ImbuableTier => ImbuableTiers.Mythical;
+		public override Debuff[] ImbueDebuffs => [new(BuffID.Confused, 60)];
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Demonic;
 
-		
+
 
 		protected override void BaseLingeringEffects(Rectangle area, Vector2? direction = null, Entity source = null)
 		{

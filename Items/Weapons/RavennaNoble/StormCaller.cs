@@ -1,6 +1,7 @@
 ﻿using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Projectiles.Abilities;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
@@ -21,6 +22,7 @@ namespace ArcaneOdyssey.Items.Weapons.RavennaNoble
 		{
 			base.SetStaticDefaults();
 			ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 
 		public override void SetDefaults()

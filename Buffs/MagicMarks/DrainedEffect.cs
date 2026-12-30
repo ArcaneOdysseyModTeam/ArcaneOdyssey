@@ -40,10 +40,10 @@ namespace ArcaneOdyssey.Buffs.MagicMarks
 
 			if (AOUtils.ServerOrSingleplayer)
 				if (npc.HasBuff(BuffID.Confused))
-			{
-				npc.DelBuff(buffIndex);
-				buffIndex--;
-			}
+				{
+					npc.DelBuff(buffIndex);
+					buffIndex--;
+				}
 		}
 
 		public override bool ReApply(NPC npc, int time, int buffIndex)

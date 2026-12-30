@@ -1,5 +1,4 @@
 ﻿using ArcaneOdyssey.Buffs.DOT;
-using ArcaneOdyssey.Imbues;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Items.Debug;
 using System;
@@ -78,15 +77,9 @@ namespace ArcaneOdyssey.Items.Base
 		public virtual Debuff? WeaponDebuff => Debuff.Create<Bleeding>(5 * 60);
 		public abstract Color Motif { get; }
 
-		public Color Colour => Imbue is WarriorSigil ? Motif : (Imbue?.Colour ?? Motif);
+		public Color Colour => Imbue?.Colour ?? Motif;
 
 		public virtual SoundStyle UseSound => SoundID.Item71;
-
-		public virtual bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = null;
-			return false;
-		}
 
 		public override void SetDefaults()
 		{

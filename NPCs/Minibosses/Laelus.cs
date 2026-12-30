@@ -13,7 +13,7 @@ using Terraria.GameContent.ItemDropRules;
 namespace ArcaneOdyssey.NPCs.Minibosses
 {
 	[AutoloadBossHead]
-	public class Laelus : Miniboss,IImbueNPC
+	public class Laelus : Miniboss, IImbueNPC
 	{
 
 		public Imbuable Imbue => ModContent.GetInstance<LaelusBand>();

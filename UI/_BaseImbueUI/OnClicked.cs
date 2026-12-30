@@ -1,7 +1,5 @@
 ﻿using ArcaneOdyssey.Imbues;
 using ArcaneOdyssey.Imbues.Base;
-using ArcaneOdyssey.MagicVariants.Base;
-using System.Collections.Generic;
 using System.Linq;
 using Terraria.Audio;
 using Terraria.UI;
@@ -61,7 +59,7 @@ public abstract partial class BaseImbueUI : UIState
 			var fulltext = abiliytext;
 			if (imbue is not WarriorSigil)
 			{
-				fulltext += "\n" + 
+				fulltext += "\n" +
 					$"Size: {imbue.ScrollSize}\n" +
 					$"Speed: {imbue.ScrollSpeed}\n" +
 					$"Damage: {imbue.ScrollDamage}\n" +

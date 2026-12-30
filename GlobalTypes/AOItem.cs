@@ -19,6 +19,7 @@ using ArcaneOdyssey.Projectiles;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -359,7 +360,7 @@ namespace ArcaneOdyssey.GlobalTypes
 			{
 				return Imbue is SpiritEnergy;
 			}
-			
+
 			return true;
 		}
 
@@ -437,26 +438,48 @@ namespace ArcaneOdyssey.GlobalTypes
 		{
 			thisItem = item;
 
+			Texture2D texture;
+			Rectangle frame2;
+
+			if (!CannotBeAffected)
+			{
+				if (Main.LocalPlayer.HasSigil())
+				{
+					var sigil = ArcaneOdysseyMod.Sets.SigilEffect[item.type];
+					if (sigil is not null)
+					{
+						frame2 = sigil.SigilSprite.Frame();
+						texture = sigil.SigilSprite.Value;
+
+						if (ItemID.Sets.ItemIconPulse[item.type])
+						{
+							scale = frame.Width > 32 || frame.Height > 32 ? 32f / Math.Max(frame.Width, frame.Height) : Math.Max(frame.Width, frame.Height) / 32f;
+							scale *= Main.inventoryScale;
+						}
+						else if (frame.Width <= 32 || frame.Height <= 32)
+						{
+							scale = 32f / Math.Max(frame.Width, frame.Height) * Main.inventoryScale;
+						}
+
+						var imbueScale = 52f / Math.Max(frame2.Width, frame2.Height);
+						Vector2 dimensions = new(Math.Max(frame.Width, frame.Height));
+						Vector2 location = position + (dimensions * .5f * scale);
+
+						spriteBatch.Draw(texture, location, frame2, sigil.Colour, 0, frame2.Size() / 2f, Main.inventoryScale * .5f * imbueScale, SpriteEffects.None, 1f);
+					}
+				}
+			}
+
 			if (Imbue is null || CannotBeAffected)
 				return;
 
 			if (Imbue.Type != item.type)
 			{
-				Texture2D texture;
-				Rectangle frame2;
-				if (Imbue is WarriorSigil && item.ModItem is Weapon weap && weap.TryGetSigilIcon(out var tex))
-				{
-					// certain items might have special icon sprites for sigil, like a ravenna shield for bronze items
-					texture = tex.Value;
-					frame2 = tex.Frame();
-				}
-				else
-				{
-					var ogtex = TextureAssets.Item[Imbue.Type];
-					TextureAssets.Item[Imbue.Type] = Imbue.Sprite;
-					Main.GetItemDrawFrame(Imbue.Type, out texture, out frame2);
-					TextureAssets.Item[Imbue.Type] = ogtex;
-				}
+				var ogtex = TextureAssets.Item[Imbue.Type];
+				TextureAssets.Item[Imbue.Type] = Imbue.Sprite;
+				Main.GetItemDrawFrame(Imbue.Type, out texture, out frame2);
+				TextureAssets.Item[Imbue.Type] = ogtex;
+
 				if (ItemID.Sets.ItemIconPulse[item.type])
 				{
 					scale = frame.Width > 32 || frame.Height > 32 ? 32f / Math.Max(frame.Width, frame.Height) : Math.Max(frame.Width, frame.Height) / 32f;
@@ -510,32 +533,14 @@ namespace ArcaneOdyssey.GlobalTypes
 			if (CannotBeAffected)
 				return;
 
-			if (item.ModItem is Imbuable imbue)
+			if (!item.DamageType.Name.Contains("NoSpeed"))
 			{
-				if (!item.DamageType.Name.Contains("NoSpeed"))
+				var speed = ApplySpeed(1f);
+				if (player.HasSigil())
 				{
-					velocity *= imbue.ScrollSpeed;
-					if (imbue.Imbue is not null)
-						velocity *= imbue.Imbue.ImbueSpeed;
+					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSpeed(player, item, ref speed);
 				}
-			}
-			else if (Imbue is not null)
-			{
-				if (!item.DamageType.Name.Contains("NoSpeed"))
-				{
-					if (BenifitsFromScrollStats.GetValueOrDefault())
-					{
-						velocity *= Imbue.ScrollSpeed;
-						if (SecondImbue is not null)
-							velocity *= SecondImbue.ImbueSpeed;
-					}
-					else if (item.ModItem is null or BaseItem || ArcaneOdysseyConfig.Instance.AffectsOtherMods)
-					{
-						velocity *= Imbue.ImbueSpeed;
-						if (SecondImbue is not null)
-							velocity *= SecondImbue.ImbueSpeed;
-					}
-				}
+				velocity *= speed;
 			}
 		}
 
@@ -578,6 +583,13 @@ namespace ArcaneOdyssey.GlobalTypes
 			if (CannotBeAffected)
 				return;
 
+			if (player.HasSigil())
+			{
+				var mult = 1f;
+				ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSize(player, item, ref mult);
+				knockback *= mult;
+			}
+
 			if (item.ModItem is Imbuable imbue)
 			{
 				knockback *= imbue.ScrollSize.Pow();
@@ -613,6 +625,10 @@ namespace ArcaneOdyssey.GlobalTypes
 			owner = player;
 			if (CannotBeAffected)
 				return;
+
+			if (player.HasSigil())
+				ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponDamage(player, item, ref damage);
+
 			if (item.ModItem is Scroll)
 			{
 				damage += ((item.damage + (AOUtils.BossesKilled * 2f)) / item.damage) - 1;
@@ -664,6 +680,8 @@ namespace ArcaneOdyssey.GlobalTypes
 			{
 				if (item.ModItem is null or BaseItem || ArcaneOdysseyConfig.Instance.AffectsOtherMods) // do not touch items from other mods
 				{
+					if (player.HasSigil())
+						ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSize(player, item, ref scale);
 					scale = ApplySize(scale);
 				}
 			}
@@ -684,6 +702,11 @@ namespace ArcaneOdyssey.GlobalTypes
 			float mult = 1f;
 			if (CannotBeAffected)
 			{
+				if (player.HasSigil() && !item.DamageType.Name.Contains("NoSpeed"))
+				{
+					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyWeaponSpeed(player, item, ref mult);
+				}
+
 				if (item.ModItem is Imbuable imbue)
 				{
 					mult *= imbue.ScrollSpeed;
@@ -757,7 +780,7 @@ namespace ArcaneOdyssey.GlobalTypes
 			if (!player.ItemAnimationActive || player.PlayerItem()?.ModItem is Imbuable)
 			{
 				List<Imbuable> options = [null, .. player.GetAllImbues()];
-				options.RemoveAll(e => !item.CanHaveImbue(e));
+				options.RemoveAll(e => e is WarriorSigil || !item.CanHaveImbue(e));
 				bool justchangedspecificimbue = false;
 				bool settodefault = false;
 
@@ -963,9 +986,26 @@ namespace ArcaneOdyssey.GlobalTypes
 
 			if (item.ModItem is Weapon weap)
 			{
-				if (weap.WeaponDebuff.HasValue)
+				var debuff = weap.WeaponDebuff;
+				if (player.HasSigil())
 				{
-					target.AddBuff(weap.WeaponDebuff.Value.debuffID, weap.WeaponDebuff.Value.debuffDuration);
+					ArcaneOdysseyMod.Sets.SigilEffect[weap.Type]?.ModifyDebuff(player, item, ref debuff);
+				}
+				if (debuff.HasValue)
+				{
+					target.AddBuff(debuff.Value.debuffID, debuff.Value.debuffDuration);
+				}
+			}
+			else
+			{
+				Debuff? debuff = null;
+				if (player.HasSigil())
+				{
+					ArcaneOdysseyMod.Sets.SigilEffect[item.type]?.ModifyDebuff(player, item, ref debuff);
+				}
+				if (debuff.HasValue)
+				{
+					target.AddBuff(debuff.Value.debuffID, debuff.Value.debuffDuration);
 				}
 			}
 
@@ -1202,20 +1242,43 @@ namespace ArcaneOdyssey.GlobalTypes
 				}
 			}
 
+			if (Main.LocalPlayer.HasSigil())
+			{
+				var sigil = ArcaneOdysseyMod.Sets.SigilEffect[item.type];
+				if (sigil is not null)
+				{
+					var colour = sigil.Colour;
+					if (item.ModItem is Weapon ep && colour == Color.White)
+					{
+						colour = ep.Colour;
+					}
+					var text = $"[i:{ModContent.ItemType<WarriorSigil>()}] [c/{colour.Hex3()}:{sigil.DisplayName}]: {sigil.Description}";
+					tooltips.AddTooltip(new(ArcaneOdysseyMod.Instance, "SigilEffectText", text));
+				}
+			}
+
 			if (item.ArcaneOdyssey().WeaponsType != WeaponType.Normal)
 			{
 				tooltips.AddTooltip(new TooltipLine(Mod, "WeaponTypeIndicator", Mod.CustomLocalization($"WeaponTypeIndicators.{item.ArcaneOdyssey().WeaponsType}").Value));
 			}
 		}
 
+		public override void PostDrawTooltip(Item item, ReadOnlyCollection<DrawableTooltipLine> lines)
+		{
+			AOUtils.tooltipSorting = AOUtils.tooltipSortingDefault.ToList();
+		}
+
 		public override bool PreDrawInWorld(Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
 		{
 			if (item.ModItem is Imbuable imbue && ImbueID.Sets.Bright[imbue.ID])
 			{
-				Main.GetItemDrawFrame(item.type, out var itemTexture, out var itemFrame);
-				Vector2 drawOrigin = itemFrame.Size() / 2f;
-				Vector2 drawPosition = item.Bottom - Main.screenPosition - new Vector2(0, drawOrigin.Y);
-				spriteBatch.Draw(itemTexture, drawPosition, itemFrame, item.GetAlpha(Color.White), rotation, drawOrigin, scale, SpriteEffects.None, 0f);
+				Main.GetItemDrawFrame(item.type, out var itemTexture, out var frame);
+
+				var origin = frame.Size() / 2f;
+				var offset = new Vector2((item.width / 2) - origin.X, item.height - frame.Height);
+				var drawPos = item.position - Main.screenPosition + origin + offset;
+
+				spriteBatch.Draw(itemTexture, drawPos, frame, item.GetAlpha(ImbueID.Sets.HasVariants[imbue.ID] && !ImbueID.Sets.VariantsUseSprites[imbue.ID] ? imbue.Colour : Color.White), rotation, origin, scale, SpriteEffects.None, 0f);
 				return false;
 			}
 			return base.PreDrawInWorld(item, spriteBatch, lightColor, alphaColor, ref rotation, ref scale, whoAmI);

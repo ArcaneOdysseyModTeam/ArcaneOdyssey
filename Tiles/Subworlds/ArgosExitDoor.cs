@@ -1,5 +1,4 @@
-﻿using ArcaneOdyssey.Items.Pickups;
-using Terraria.ObjectData;
+﻿using Terraria.ObjectData;
 
 namespace ArcaneOdyssey.Tiles.Subworlds
 {

@@ -1,9 +1,9 @@
 ﻿using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Buffs.MagicMarks;
 using ArcaneOdyssey.Items.Base;
-using ArcaneOdyssey.Items.Weapons.Bronze;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Projectiles.Weapons.Bronze;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
 
 
@@ -16,6 +16,7 @@ namespace ArcaneOdyssey.Items.Weapons
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
 			ArcaneOdysseyMod.Sets.cold[Type] = false;
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 		public override float Damage => 0.9f;
 		public override float Size => 1.1f;
@@ -37,11 +38,6 @@ namespace ArcaneOdyssey.Items.Weapons
 			Item.noUseGraphic = true;
 			Item.width = Item.height = 52;
 			Item.shoot = ModContent.ProjectileType<BronzeTriastaProjectile>();
-		}
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
 		}
 
 		public override bool AltFunctionUse(Player player) => true;

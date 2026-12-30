@@ -19,7 +19,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Ancient
 		public override SoundStyle? ImbueSound => SoundID.NPCHit54;
 		public override Color ImbueColour => new(0, 200, 150);
 		public override Color? DefaultAnimatedColour => Color.Black;
-		
+
 		public override float ScrollSpeed => 1f;
 		public override float ScrollSize => 1.2f;
 		public override float ScrollDamage => 1.5f;
@@ -27,7 +27,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Ancient
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Ancient;
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

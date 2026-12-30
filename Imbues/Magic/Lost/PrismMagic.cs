@@ -27,7 +27,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 
 		public override Color ImbueColour => new(217, 0, 255);
 		public override Color? DefaultAnimatedColour => new(0, 196, 52);
-		
+
 
 		public override float ScrollSpeed => 1.1f;
 		public override float ScrollDamage => 1.125f;
@@ -54,7 +54,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Penta;
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

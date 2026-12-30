@@ -37,10 +37,10 @@ namespace ArcaneOdyssey.Buffs.MagicMarks
 
 			if (AOUtils.ServerOrSingleplayer)
 				if (npc.HasBuff(BuffID.Confused))
-			{
-				npc.DelBuff(buffIndex);
-				buffIndex--;
-			}
+				{
+					npc.DelBuff(buffIndex);
+					buffIndex--;
+				}
 		}
 
 		public void GetVFXInfo(NPC npc)
@@ -127,7 +127,7 @@ namespace ArcaneOdyssey.Buffs.MagicMarks
 
 		public override void PostDraw(SpriteBatch spriteBatch, int buffIndex, BuffDrawParams drawParams)
 		{
-			if (dustColour != new Color(255, 255, 0) && AOUtils.RequestIfExists(Texture + "_Glow", ref GlowTexture)) 
+			if (dustColour != new Color(255, 255, 0) && AOUtils.RequestIfExists(Texture + "_Glow", ref GlowTexture))
 			{
 				if (GlowTexture.IsLoaded)
 				{

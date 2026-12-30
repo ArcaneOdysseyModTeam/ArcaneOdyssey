@@ -21,7 +21,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			ImbueID.Sets.AuraPower[ID] = 1.5f;
 			ImbueID.Sets.Solid[ID] = true;
 		}
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
 		public override SoundStyle? ImbueSound => SoundID.Shatter;
 		public override Debuff[] ImbueDebuffs => [Debuff.Create<Bleeding>()];
@@ -41,7 +41,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Collision;
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

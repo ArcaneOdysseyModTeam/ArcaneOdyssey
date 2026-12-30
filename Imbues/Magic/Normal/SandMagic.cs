@@ -56,7 +56,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Reminiscent;
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
-		{	
+		{
 			for (int n = 0; n < 3; n++)
 			{
 				Dust spawnedDust = Main.dust[Dust.NewDust(area.TopLeft(), area.Width, area.Height, DustID.Sand, direction.X * 2f, direction.Y * 2f, Scale: 3f * area.RelativeScale())];
@@ -66,13 +66,13 @@ namespace ArcaneOdyssey.Imbues.Magic.Normal
 
 		protected override void BaseLingeringEffects(Rectangle area, Vector2? direction = null, Entity source = null)
 		{
-			
+
 			Dust.NewDust(area.TopLeft(), area.Width, area.Height, DustID.Sand, Scale: 1f * area.RelativeScale());
 		}
 
 		protected override void BaseExplosionEffects(Vector2 position, float intensity = 1f)
 		{
-			
+
 			for (int n = 0; n < 3; n++)
 			{
 				Dust spawnedDust = Main.dust[Dust.NewDust(position, 0, 0, DustID.Sand, (Main.rand.NextFloat() - 0.5f) * (20f * intensity), (Main.rand.NextFloat() - 0.5f) * (15f * intensity), Scale: 3f * intensity)];

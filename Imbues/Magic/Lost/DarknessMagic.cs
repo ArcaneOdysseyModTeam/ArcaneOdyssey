@@ -29,7 +29,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 		public override SoundStyle? ImbueSound => SoundID.Item8;
 		public override Color ImbueColour => Color.Black;
 		public override Color? DefaultAnimatedColour => Color.DarkRed;
-		
+
 		public override float ScrollSpeed => 1.2f;
 		public override float ScrollSize => 1.3f;
 		public override float ScrollDamage => .85f;
@@ -46,7 +46,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Singularity;
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

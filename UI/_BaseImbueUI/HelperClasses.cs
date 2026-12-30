@@ -2,8 +2,6 @@
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.MagicVariants.Base;
 using ArcaneOdyssey.UI.MutateThyMagic;
-using Humanizer;
-using Microsoft.Build.Tasks.Deployment.Bootstrapper;
 using System;
 using Terraria.Audio;
 using Terraria.GameContent;

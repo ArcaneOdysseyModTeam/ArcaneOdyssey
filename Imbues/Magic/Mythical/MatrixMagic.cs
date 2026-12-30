@@ -17,7 +17,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 			base.SetStaticDefaults();
 			ImbueID.Sets.Bright[ID] = true;
 		}
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Mythical;
 		public override float ScrollSpeed => MatrixSpeed;
 		public override float ScrollSize => MatrixSize;
@@ -29,7 +29,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 		public static SynergyEffects MatrixEffects = new();
 		public static ImbueGimmick MatrixGimmick = null;
 		public override ImbueGimmick Gimmick => MatrixGimmick is not BarGimmick ? MatrixGimmick : null;
-		
+
 
 		public override SynergyEffects Effects => MatrixEffects;
 

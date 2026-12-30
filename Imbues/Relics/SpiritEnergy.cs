@@ -176,7 +176,7 @@ namespace ArcaneOdyssey.Imbues.Relics
 		public override void SetStaticDefaults()
 		{
 			base.SetStaticDefaults();
-			ImbueID.Sets.Bright[ID] = true; 
+			ImbueID.Sets.Bright[ID] = true;
 			if (IsSpiritEnergy)
 			{
 				ItemID.Sets.ItemNoGravity[Type] = true;

@@ -11,7 +11,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 	{
 		public override Color ImbueColour => Color.DarkGray;
 		public override Color? DefaultAnimatedColour => Color.LightGray;
-		
+
 		public override SoundStyle? ImbueSound => SoundID.Grass;
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
 
@@ -38,7 +38,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 				Synergy.Create<Scorched>( 0.8f),
 			]);
 
-		
+
 
 		public override void UpdateProjectile(Projectile Projectile)
 		{

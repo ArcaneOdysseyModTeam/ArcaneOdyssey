@@ -1,4 +1,5 @@
 ﻿using ArcaneOdyssey.Items.Base;
+using ArcaneOdyssey.SigilEffects;
 
 
 namespace ArcaneOdyssey.Items.Weapons.Old
@@ -17,6 +18,7 @@ namespace ArcaneOdyssey.Items.Weapons.Old
 			base.SetStaticDefaults();
 			ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<WoodenStaff>();
 			ArcaneOdysseyMod.Sets.OldWeapon[Type] = true;
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<JaggedRust>();
 		}
 
 		public override void SetDefaults()

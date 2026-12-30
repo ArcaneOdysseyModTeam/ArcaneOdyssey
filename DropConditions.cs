@@ -150,10 +150,15 @@ namespace ArcaneOdyssey
 						var item = Item.NewItem(info.npc.GetSource_Loot(), info.npc.Center, itemId, 1, true, -1);
 						Main.timeItemSlotCannotBeReusedFor[item] = 60 * 60 * 5;
 						foreach (var player in Main.ActivePlayers)
-							NetMessage.SendData(MessageID.InstancedItem, player.whoAmI, -1, null, item);
+						{
+							if (itemId != ModContent.ItemType<PoseidonSpirit>() || !player.HasSigil())
+							{
+								NetMessage.SendData(MessageID.InstancedItem, player.whoAmI, -1, null, item);
+							}
+						}
 						Main.item[item].active = false;
 					}
-					else
+					else if (itemId != ModContent.ItemType<PoseidonSpirit>() || !Main.LocalPlayer.HasSigil())
 						CommonCode.DropItem(info, itemId, 1);
 				}
 				result.State = ItemDropAttemptResultState.Success;

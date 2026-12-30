@@ -21,7 +21,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.Personalities;
 using Terraria.ModLoader.Config;
@@ -52,7 +51,39 @@ namespace ArcaneOdyssey
 
 		public static bool IsNullOrWhiteSpace(this string text) => string.IsNullOrWhiteSpace(text);
 
-		internal static List<string> options = [
+		internal static List<string> tooltipSorting = [
+			"Terraria/FavoriteDesc",
+			"Terraria/NoTransfer",
+			"Terraria/SocialDesc",
+			"Terraria/Damage",
+			"Terraria/CritChance",
+			"Terraria/Speed",
+			"Terraria/NoSpeedScaling",
+			"Terraria/SpecialSpeedScaling",
+			"Terraria/Knockback",
+			"Terraria/FishingPower",
+			"Terraria/NeedsBait",
+			"Terraria/BaitPower",
+			"Terraria/Equipable",
+			"Terraria/WandConsumes",
+			"Terraria/Quest",
+			"Terraria/Vanity",
+			"Terraria/Defense",
+			"Terraria/PickPower",
+			"Terraria/AxePower",
+			"Terraria/HammerPower",
+			"Terraria/TileBoost",
+			"Terraria/HealLife",
+			"Terraria/HealMana",
+			"Terraria/UseMana",
+			"Terraria/Placeable",
+			"Terraria/Ammo",
+			"Terraria/Consumable",
+			"Terraria/Material",
+			"Terraria/Tooltip",
+		];
+
+		internal readonly static string[] tooltipSortingDefault = [
 			"Terraria/FavoriteDesc",
 			"Terraria/NoTransfer",
 			"Terraria/SocialDesc",
@@ -130,41 +161,6 @@ namespace ArcaneOdyssey
 				}
 			}
 		}
-
-		public static int GetShimmerEquivalentType(this Item item)
-		{
-			if (ItemID.Sets.ShimmerCountsAsItem[item.type] != -1)
-			{
-				return ItemID.Sets.ShimmerCountsAsItem[item.type];
-			}
-			return item.type;
-		}
-
-		public static int FindDecraftAmount(this Item item)
-		{
-			int decraftingRecipeIndex = ShimmerTransforms.GetDecraftingRecipeIndex(item.GetShimmerEquivalentType());
-			if (decraftingRecipeIndex < 0)
-			{
-				return -1;
-			}
-			return item.stack / Main.recipe[decraftingRecipeIndex].createItem.stack;
-		}
-
-		public static IEntitySource GetItemSource_Misc(this Item item, int itemSourceId) => item.GetSource_Misc(ToContextString(itemSourceId));
-
-		public static string ToContextString(int itemSourceId) => itemSourceId switch
-		{
-			1 => "SetBonus_Nebula",
-			2 => "LuckyCoin",
-			4 => "ThrowItem",
-			5 => "GrandDesignOrMultiColorWrench",
-			6 => "TorchGod",
-			7 => "SortingWithNoSpace",
-			8 => "Shimmer",
-			9 => "Digesting",
-			_ => "",
-		};
-
 
 		public static void ReadFlagsRef(this BinaryReader reader, ref bool b0)
 		{
@@ -327,10 +323,13 @@ namespace ArcaneOdyssey
 		public class SkyBiome : IShoppingBiome, ILoadable
 		{
 			public bool IsInBiome(Player player) => player.ZoneSkyHeight;
-			public string NameKey => ExternalModSupport.HasFargos ? "Mods.Fargowiltas.Biome.Sky" : ArcaneOdysseyMod.Instance.GetLocalizationKey("Biomes.Sky");
+			public string NameKey => ExternalModSupport.HasFargos ? FargosSkyBiome.NameKey : ArcaneOdysseyMod.Instance.GetLocalizationKey("Biomes.Sky");
 			void ILoadable.Load(Mod mod) { }
 			void ILoadable.Unload() { }
 		}
+
+		[JITWhenModsEnabled("Fargowiltas")]
+		public static IShoppingBiome FargosSkyBiome => ModContent.GetInstance<Fargowiltas.Content.Biomes.SkyBiome>();
 
 
 		public static bool? ToNullableBool(this int value)
@@ -357,18 +356,18 @@ namespace ArcaneOdyssey
 		{
 			toAdd.OverrideColor = colour;
 			tooltips.Reverse();
-			options.Reverse();
+			tooltipSorting.Reverse();
 
 			bool found = false;
-			foreach (var option in options)
+			foreach (var option in tooltipSorting)
 			{
 				var index = tooltips.FindIndex((TooltipLine e) => e.FullName.StartsWith(option) || e.FullName == option);
 				if (index != -1)
 				{
 					tooltips.Insert(index, toAdd);
-					options.Reverse();
-					if (!options.Contains(toAdd.FullName))
-						options.Add(toAdd.FullName);
+					tooltipSorting.Reverse();
+					if (!tooltipSorting.Contains(toAdd.FullName))
+						tooltipSorting.Add(toAdd.FullName);
 					found = true;
 					break;
 				}
@@ -379,9 +378,9 @@ namespace ArcaneOdyssey
 			if (!found)
 			{
 				tooltips.Add(toAdd);
-				options.Reverse();
-				if (!options.Contains(toAdd.FullName))
-					options.Add(toAdd.FullName);
+				tooltipSorting.Reverse();
+				if (!tooltipSorting.Contains(toAdd.FullName))
+					tooltipSorting.Add(toAdd.FullName);
 			}
 			return tooltips.IndexOf(toAdd);
 		}
@@ -1242,10 +1241,6 @@ namespace ArcaneOdyssey
 				{
 					return CanHaveImbue(item, steam.Imbue);
 				}
-				if (imbue is WarriorSigil)
-				{
-					return item.DamageType.CountsAsClass(DamageClass.Melee);
-				}
 				if (imbue is null)
 				{
 					return true;
@@ -1308,7 +1303,7 @@ namespace ArcaneOdyssey
 			return false;
 		}
 
-		public static bool WithinBounds(this int index, int cap) => index >= 0 && index < cap;
+		public static bool WithinBounds(this int index, int cap, int min = 0) => index >= min && index < cap;
 
 		public static ModDamageHelper CalculateImbueDamage(Imbuable imbue, NPC target, ModDamageHelper modifiers)
 		{
@@ -1500,7 +1495,7 @@ namespace ArcaneOdyssey
 		public static int FromAODefense(this short val) => (int)Math.Round(val / 15f);
 		public static int FromAODefense(this ushort val) => (int)Math.Round(val / 15f);
 
-		public static int IndexOf<T>(this Array array, T item) => Array.IndexOf(array, item);
+		public static int IndexOf(this Array array, object item) => Array.IndexOf(array, item);
 
 		public static bool TryGetImbue(this Item item, out Imbuable imbue)
 		{
@@ -1920,6 +1915,131 @@ namespace ArcaneOdyssey
 			return false;
 		}
 
+		public static int CountTypeInInventory<T>(this Player player, Predicate<T> check = null) where T : class
+		{
+			int count = 0;
+
+			List<Item> no = [.. player.inventory, player.trashItem];
+
+			if (player.useVoidBag())
+			{
+				no.AddRange(player.bank4.item);
+			}
+
+			no.RemoveAll(e => e.ModItem is null);
+
+			foreach (var item in no)
+			{
+				if (item.ModItem is T)
+				{
+					if (check is not null)
+					{
+						if (check(item.ModItem as T))
+						{
+							count++;
+						}
+					}
+					else
+					{
+						count++;
+					}
+				}
+			}
+
+			return count;
+		}
+
+		public static bool HasSigil(this Player player) => player.HasTypeInInventory<WarriorSigil>() && !player.HasTypeInInventory<Imbuable>(e => e is not WarriorSigil);
+
+		public static int CountUniqueTypeInInventory<T>(this Player player, Predicate<T> check = null) where T : class
+		{
+			int count = 0;
+
+			List<Item> no = [.. player.inventory, player.trashItem];
+
+			if (player.useVoidBag())
+			{
+				no.AddRange(player.bank4.item);
+			}
+
+			no.RemoveAll(e => e.ModItem is null);
+
+			List<int> dupes = [];
+
+			foreach (var item in no)
+			{
+				if (item.ModItem is T && !dupes.Contains(item.type))
+				{
+					if (check is not null)
+					{
+						if (check(item.ModItem as T))
+						{
+							count++;
+							dupes.Add(item.type);
+						}
+					}
+					else
+					{
+						count++;
+						dupes.Add(item.type);
+					}
+				}
+			}
+
+			return count;
+		}
+
+		public static int CountItemInInventory(this Player player, Predicate<Item> check)
+		{
+			var count = 0;
+
+			List<Item> no = [.. player.inventory, player.trashItem];
+
+			if (player.useVoidBag())
+			{
+				no.AddRange(player.bank4.item);
+			}
+
+			no.RemoveAll(e => e.IsAir || !e.active);
+
+			foreach (var item in no)
+			{
+				if (check(item))
+				{
+					count++;
+				}
+			}
+
+			return count;
+		}
+
+		public static int CountUniqueItemInInventory(this Player player, Predicate<Item> check)
+		{
+			var count = 0;
+
+			List<Item> no = [.. player.inventory, player.trashItem];
+
+			if (player.useVoidBag())
+			{
+				no.AddRange(player.bank4.item);
+			}
+
+			no.RemoveAll(e => e.IsAir || !e.active);
+
+			List<int> dupes = [];
+
+			foreach (var item in no)
+			{
+				if (check(item) && !dupes.Contains(item.type))
+				{
+					count++;
+					dupes.Add(item.type);
+				}
+			}
+
+			return count;
+		}
+
 		public static bool HasItemInInventory(this Player player, Predicate<Item> check)
 		{
 			List<Item> no = [.. player.inventory, player.trashItem];
@@ -2081,7 +2201,7 @@ namespace ArcaneOdyssey
 	public struct SetBonusHelper(ModItem moditem, params string[] otherItems)
 	{
 		public string[] OtherItems = otherItems;
-		public static string Key(ModItem item) => $"Mods.{item.Mod.Name}.{item.LocalizationCategory}.{item.Name}.Set";
+		public static string Key(ModItem item) => item.GetLocalizationKey("Set");
 
 		public LocalizedText LocalizedDescription = Language.GetOrRegister(Key(moditem), () => Key(moditem));
 
@@ -2345,7 +2465,7 @@ namespace ArcaneOdyssey
 		public float Rotation { get; } = rotation;
 	}
 
-	public enum MagicCircleTypes
+	public enum MagicCircleTypes : byte
 	{
 		Ancient,
 		Collision,
@@ -2376,6 +2496,6 @@ namespace ArcaneOdyssey
 
 	public interface ISkillCompatible : ILocalizedModType
 	{
-		public bool CanHaveSkill(ModSkill skill);
+		bool CanHaveSkill(ModSkill skill);
 	}
 }

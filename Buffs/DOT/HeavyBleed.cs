@@ -30,7 +30,7 @@ namespace ArcaneOdyssey.Buffs.DOT
 					npc.DelBuff(buffIndex);
 					buffIndex--;
 				}
-					SoundEngine.PlaySound(SoundID.NPCDeath21, npc.Center);
+				SoundEngine.PlaySound(SoundID.NPCDeath21, npc.Center);
 			}
 		}
 

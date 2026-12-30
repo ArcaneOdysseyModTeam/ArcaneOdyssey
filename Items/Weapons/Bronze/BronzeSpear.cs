@@ -4,6 +4,7 @@ using ArcaneOdyssey.Items.Materials;
 using ArcaneOdyssey.Projectiles.Abilities;
 using ArcaneOdyssey.Projectiles.Base;
 using ArcaneOdyssey.Projectiles.Weapons.Bronze;
+using ArcaneOdyssey.SigilEffects;
 
 namespace ArcaneOdyssey.Items.Weapons.Bronze
 {
@@ -22,11 +23,7 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		{
 			base.SetStaticDefaults();
 			ItemID.Sets.Spears[Type] = true;
-		}
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 
 		public override void SetDefaults()

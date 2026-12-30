@@ -21,7 +21,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			ImbueID.Sets.AuraPower[ID] = .8f;
 			ImbueID.Sets.Solid[ID] = true;
 		}
-		
+
 		public override Debuff[] ImbueDebuffs => [Debuff.Create<Poisoned>(60 * 10),];
 		public override SoundStyle? ImbueSound => SoundID.Grass;
 		public override float ScrollSpeed => 1.05f;
@@ -39,7 +39,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 				Synergy.Create<Tangled>(.9f),
 			]);
 
-		
+
 
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Demonic;
 

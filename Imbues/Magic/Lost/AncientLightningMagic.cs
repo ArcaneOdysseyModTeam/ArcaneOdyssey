@@ -16,7 +16,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 		public override SoundStyle? ImbueSound => SoundID.DD2_LightningBugZap with { Volume = 2.25f };
 		public override Color ImbueColour => Color.Red;
 		public override Color? DefaultAnimatedColour => Color.DarkRed;
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
 		public override float ScrollSpeed => 1.4f;
 		public override float ScrollSize => 1.1f;

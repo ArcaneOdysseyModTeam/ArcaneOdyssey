@@ -2,6 +2,7 @@
 using ArcaneOdyssey.Items.Materials;
 using ArcaneOdyssey.Items.Weapons.Old;
 using ArcaneOdyssey.Projectiles.Abilities;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
@@ -27,10 +28,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.DamageType = DamageClass.Melee;
 			Item.useStyle = ItemUseStyleID.Thrust;
 		}
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+
+		public override void SetStaticDefaults()
 		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
+			base.SetStaticDefaults();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 
 		public override void AddRecipes()

@@ -52,7 +52,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 			]
 			);
 
-		
+
 		public override void UpdateProjectile(Projectile Projectile)
 		{
 			Projectile.rotation += 0.1f * Projectile.direction;

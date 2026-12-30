@@ -7,13 +7,13 @@ global using Terraria.ID;
 global using Terraria.Localization;
 global using Terraria.ModLoader;
 using ArcaneOdyssey.Biomes;
-using ArcaneOdyssey.Buffs;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Relics;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Scrolls.Passive.Rare;
 using ArcaneOdyssey.MainMenu;
 using ArcaneOdyssey.NPCs.Bosses;
+using ArcaneOdyssey.SigilEffects.Base;
 using ArcaneOdyssey.Subworlds.Base;
 using ArcaneOdysseyMusic;
 using System;
@@ -350,6 +350,8 @@ namespace ArcaneOdyssey
 				ItemID.MoltenGreaves, 5,
 				ItemID.MoltenHelmet, 3
 			);
+
+			public static SigilEffect[] SigilEffect = ItemID.Sets.Factory.CreateCustomSet<SigilEffect>(defaultState: null);
 
 			public static bool[] toggleablePulse = ItemID.Sets.Factory.CreateBoolSet();
 

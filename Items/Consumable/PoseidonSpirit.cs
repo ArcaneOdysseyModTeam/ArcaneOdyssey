@@ -1,7 +1,9 @@
 ﻿using ArcaneOdyssey.GodSouls;
+using ArcaneOdyssey.Imbues;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.UI;
 using System;
+using System.Collections.Generic;
 using Terraria.ModLoader.IO;
 
 namespace ArcaneOdyssey.Items.Consumable;
@@ -24,13 +26,20 @@ public class PoseidonSpirit : BaseItem
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();
+		this.GetLocalization("HasSigil", () => "Cannot be used due to the Warrior's Sigil");
 		ItemID.Sets.ItemIconPulse[Type] = true;
 		ItemID.Sets.ItemNoGravity[Type] = true;
 	}
 
 	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
 	{
-		spriteBatch.Draw(Sprite.Value, Item.Center - Main.screenPosition, null, Item.GetAlpha(Color.White), rotation, Sprite.Size() / 2f, scale, SpriteEffects.None, 0f);
+		Main.GetItemDrawFrame(Type, out var itemTexture, out var frame);
+
+		var origin = frame.Size() / 2f;
+		var offset = new Vector2((Item.width / 2) - origin.X, Item.height - frame.Height);
+		var drawPos = Item.position - Main.screenPosition + origin + offset;
+
+		spriteBatch.Draw(itemTexture, drawPos, frame, Item.GetAlpha(Color.White), rotation, origin, scale, SpriteEffects.None, 0f);
 		return false;
 	}
 
@@ -39,13 +48,22 @@ public class PoseidonSpirit : BaseItem
 		player.ArcaneOdyssey().AddSoul(ModContent.GetInstance<PoseidonSoul>());
 	}
 
+	public override void ModifyTooltips(List<TooltipLine> tooltips)
+	{
+		base.ModifyTooltips(tooltips);
+		if (Main.LocalPlayer.HasTypeInInventory<WarriorSigil>())
+		{
+			tooltips.AddTooltip(new(Mod, "WarriorSigilNotice", this.GetLocalizedValue("HasSigil")), Color.Yellow);
+		}
+	}
+
 	#region UI system
 	public override bool CanUseItem(Player player)
 	{
 		try
 		{
 			//Main.NewText($"Can use item {!ModContent.GetInstance<ImbueAnythingUISystem>().CanShowImbueSequelAcquire()}");
-			return !ModContent.GetInstance<ModUISystem>().CanShowImbueSequelAcquire();
+			return !(player.HasTypeInInventory<WarriorSigil>() || ModContent.GetInstance<ModUISystem>().CanShowImbueSequelAcquire());
 		}
 		catch (Exception ex)
 		{

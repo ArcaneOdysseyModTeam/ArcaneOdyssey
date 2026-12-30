@@ -1,5 +1,6 @@
 ﻿using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Skills.Base;
+using System.Collections.Generic;
 
 namespace ArcaneOdyssey.Imbues
 {
@@ -19,24 +20,21 @@ namespace ArcaneOdyssey.Imbues
 
 		public override Imbuable Imbue { get => null; set { } }
 
-		protected override void BaseConeEffects(Vector2 coneCenter, float coneLength, float coneRotation, float maximumAngle = 0)
-		{
-			// none
-		}
-
 		public override bool CanHaveSkill(ModSkill skill) => false;
 
-		public override void UseAnimation(Player player)
+		public override bool CanUseItem(Player player) => false;
+
+		public override void SetStaticDefaults()
 		{
-			if (player.AltUse())
-			{
-				if (player.HasTypeInInventory<Imbuable>(out var what,e => e is not WarriorSigil))
-				{
-					Main.NewText($"Cannot use other imbues with the {DisplayName}");
-					return;
-				}
-				base.UseAnimation(player);
-			}
+			base.SetStaticDefaults();
+			this.GetLocalization("InactiveNotice", () => "Inactive due to the presence of an imbue");
+		}
+
+		public override void ModifyTooltips(List<TooltipLine> tooltips)
+		{
+			base.ModifyTooltips(tooltips);
+			if (Main.LocalPlayer.HasTypeInInventory<Imbuable>(e => e is not WarriorSigil))
+				tooltips.AddTooltip(new(Mod, "InactiveNotice", this.GetLocalizedValue("InactiveNotice")), Color.Yellow);
 		}
 	}
 }

@@ -15,9 +15,11 @@ namespace ArcaneOdyssey.Buffs.MagicMarks
 		{
 			if (npc.wet && !npc.lavaWet)
 			{
-				if (AOUtils.ServerOrSingleplayer) {
+				if (AOUtils.ServerOrSingleplayer)
+				{
 					npc.DelBuff(buffIndex);
-					buffIndex--;}
+					buffIndex--;
+				}
 				return;
 			}
 			npc.oiled = true;

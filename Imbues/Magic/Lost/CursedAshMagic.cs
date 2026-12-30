@@ -13,7 +13,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 		public override float DashSpeed => 1.2f; // burst
 		public override Color ImbueColour => Color.Violet;
 		public override Color? DefaultAnimatedColour => Color.PaleVioletRed;
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
 		public override ImbueGimmick Gimmick => ModContent.GetInstance<AshClouds>();
 
@@ -36,7 +36,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 
 		public override Combo[] CombinedDebuffs => AOUtils.CopyCombosFromImbue<AshMagic>();
 
-		
+
 
 		public override void RegisterMutations()
 		{

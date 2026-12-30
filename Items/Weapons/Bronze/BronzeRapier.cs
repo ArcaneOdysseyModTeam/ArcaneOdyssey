@@ -2,6 +2,7 @@
 using ArcaneOdyssey.Items.Materials;
 using ArcaneOdyssey.Items.Weapons.Old;
 using ArcaneOdyssey.Projectiles.Abilities;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.DataStructures;
 
 
@@ -17,15 +18,11 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		public override ItemRarities Rarity => ItemRarities.Uncommon;
 
 		public override Color Motif => Color.Orange;
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
-		}
 
 		public override void SetStaticDefaults()
 		{
 			base.SetStaticDefaults();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 			ArcaneOdysseyMod.Sets.rapier[Type] = true;
 		}
 

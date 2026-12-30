@@ -4,7 +4,6 @@ using ArcaneOdyssey.Buffs.Stuns;
 using ArcaneOdyssey.Imbues.Base;
 using ArcaneOdyssey.Imbues.Magic.Ancient;
 using ArcaneOdyssey.Imbues.Magic.Normal;
-using ArcaneOdyssey.Items.Accessories.Helpers;
 using ArcaneOdyssey.MagicVariants.Base;
 using ArcaneOdyssey.MagicVariants.Lost.Phoenix;
 using ArcaneOdyssey.Skills.Base;

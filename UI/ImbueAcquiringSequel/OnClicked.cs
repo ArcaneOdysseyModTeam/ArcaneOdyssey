@@ -18,9 +18,9 @@ public partial class ImbueAcquireSequelUI : BaseImbueUI
 
 			if (player.HasTypeInInventory<WarriorSigil>(out var sigil))
 			{
-				Main.NewText($"You cannot have an imbue when you have [i:{sigil.Mod.Name}/{sigil.Name}]{sigil.DisplayName}");
-				player.inventory[acrIndex].TurnToAir();
+				Main.NewText($"You cannot have an imbue when you have [i:{sigil.Type}]{sigil.DisplayName}");
 				YoungMan_KillYourself();
+				player.inventory[acrIndex].TurnToAir();
 				return;
 			}
 

@@ -14,13 +14,13 @@ namespace ArcaneOdyssey.Imbues.Magic.Mythical
 		public override float ScrollSpeed => 2.5f;
 		public override float ScrollSize => 1.8f;
 
-		
+
 
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Mythical;
 
 		public override SynergyEffects Effects => base.Effects + AOUtils.CopySynergiesFromImbue<AncientLightningMagic>();
 
-		
+
 
 		protected override void BaseLingeringEffects(Rectangle area, Vector2? direction = null, Entity source = null)
 		{

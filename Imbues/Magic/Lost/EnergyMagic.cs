@@ -30,7 +30,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			base.SetStaticDefaults();
 			ImbueID.Sets.Bright[ID] = true;
 		}
-		
+
 		public override ImbuableTiers ImbuableTier => ImbuableTiers.Lost;
 		public override float ScrollSpeed => 1.275f;
 		public override float ScrollSize => 1.15f;
@@ -61,7 +61,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			]
 			);
 
-		
+
 
 		protected override void BaseSpawningEffects(Rectangle area, Vector2 direction)
 		{

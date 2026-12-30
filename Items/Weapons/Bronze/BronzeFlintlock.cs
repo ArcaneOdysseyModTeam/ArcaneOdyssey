@@ -1,6 +1,7 @@
 ﻿using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Materials;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
@@ -18,9 +19,10 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 
 		public override ItemRarities Rarity => ItemRarities.Uncommon;
 
-		public override void Load()
+		public override void SetStaticDefaults()
 		{
-			sigilsprite = AOUtils.Request(AOUtils.BlockTexture, ref sigilsprite);
+			base.SetStaticDefaults();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 
 		public override void SetDefaults()
@@ -42,13 +44,6 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		}
 
 		public override bool AltFunctionUse(Player player) => true;
-
-		public static Asset<Texture2D> sigilsprite = null;
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = sigilsprite;
-			return true;
-		}
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{

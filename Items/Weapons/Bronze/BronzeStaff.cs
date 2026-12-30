@@ -2,6 +2,7 @@ using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Materials;
 using ArcaneOdyssey.Items.Weapons.Old;
 using ArcaneOdyssey.Projectiles.Weapons.Bronze;
+using ArcaneOdyssey.SigilEffects;
 
 namespace ArcaneOdyssey.Items.Weapons.Bronze
 {
@@ -28,11 +29,6 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 			Item.noUseGraphic = true;
 			Item.reuseDelay = 120;
 		}
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
-		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
-		}
 
 		public override void AddRecipes()
 		{
@@ -48,6 +44,7 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 		{
 			base.SetStaticDefaults();
 			ArcaneOdysseyMod.Sets.staff[Type] = true;
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 	}
 }

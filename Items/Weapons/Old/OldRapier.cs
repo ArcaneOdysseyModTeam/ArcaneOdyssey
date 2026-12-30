@@ -1,4 +1,5 @@
 ﻿using ArcaneOdyssey.Items.Base;
+using ArcaneOdyssey.SigilEffects;
 
 
 namespace ArcaneOdyssey.Items.Weapons.Old
@@ -44,6 +45,7 @@ namespace ArcaneOdyssey.Items.Weapons.Old
 			ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OldSword>();
 			ArcaneOdysseyMod.Sets.rapier[Type] = true;
 			ArcaneOdysseyMod.Sets.OldWeapon[Type] = true;
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<JaggedRust>();
 		}
 	}
 }

@@ -1,6 +1,7 @@
 ﻿using ArcaneOdyssey.AOPlayers;
 using ArcaneOdyssey.Items.Base;
 using ArcaneOdyssey.Items.Materials;
+using ArcaneOdyssey.SigilEffects;
 using Terraria.Audio;
 
 namespace ArcaneOdyssey.Items.Weapons.Bronze
@@ -15,13 +16,14 @@ namespace ArcaneOdyssey.Items.Weapons.Bronze
 
 		public override Color Motif => Color.Orange;
 
-		public override bool TryGetSigilIcon(out Asset<Texture2D> tex)
+		public override ItemRarities Rarity => ItemRarities.Uncommon;
+
+		public override void SetStaticDefaults()
 		{
-			tex = BronzeFlintlock.sigilsprite;
-			return true;
+			base.SetStaticDefaults();
+			ArcaneOdysseyMod.Sets.SigilEffect[Type] = ModContent.GetInstance<BronzeLegion>();
 		}
 
-		public override ItemRarities Rarity => ItemRarities.Uncommon;
 		public override void SetDefaults()
 		{
 			base.SetDefaults();

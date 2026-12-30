@@ -55,7 +55,7 @@ namespace ArcaneOdyssey.Imbues
 			public static bool[] Solid = Factory.CreateBoolSet(Crystal, Earth, Glass, Ice, Metal, Wood);
 			public static bool[] Bright = Factory.CreateBoolSet(Ash, Fire, Light, Lightning, Magma, Plasma, Spirit);
 
-			public static int[] DefaultVariant = Factory.CreateIntSet(-1, 
+			public static int[] DefaultVariant = Factory.CreateIntSet(-1,
 					Acid, MagicVariant.GetID<MeltingVariant>(),
 					Crystal, MagicVariant.GetID<RubyVariant>(),
 					Light, MagicVariant.GetID<StarlightVariant>(),
@@ -156,7 +156,7 @@ namespace ArcaneOdyssey.Imbues
 						{
 							Assets.annihilationSprites[ID] = MagicVariant.GetFromID(DefaultVariant[ID]).Annihilation;
 						}
-						else if(ArcaneOdysseyMod.DevMode)
+						else if (ArcaneOdysseyMod.DevMode)
 						{
 							ArcaneOdysseyMod.NoticeQueue.Add(imbue.FullName + " is missing annihilation sprite");
 						}

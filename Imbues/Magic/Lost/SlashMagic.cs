@@ -24,7 +24,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 		public override MagicCircleTypes CircleType => MagicCircleTypes.Reminiscent;
 		public override Color ImbueColour => new(0, 255, 0);
 		public override Color? DefaultAnimatedColour => new(0, 120, 0);
-		
+
 		public override Debuff[] ImbueDebuffs => [Debuff.Create<HeavyBleed>()];
 		public override SoundStyle? ImbueSound => SoundID.Item71;
 		public override SynergyEffects Effects => new(
@@ -42,7 +42,7 @@ namespace ArcaneOdyssey.Imbues.Magic.Lost
 			]
 			);
 
-		
+
 
 		protected override void BaseLingeringEffects(Rectangle area, Vector2? direction = null, Entity source = null)
 		{
