@@ -36,7 +36,6 @@ namespace ArcaneOdyssey.NPCs.Bosses
 			NPC.DeathSound = SoundID.NPCDeath1;
 			NPC.friendly = false;
 			NPC.boss = true;
-			NPC.aiStyle = NPCAIStyleID.BrainOfCthulhu; // placeholder
 			SpawnModBiomes = [AOUtils.BiomeType<TalosBiome>()];
 		}
 
